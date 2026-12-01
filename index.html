@@ -24,12 +24,12 @@
       --bg-outer: #E7E2D8;
       --bg-app: #FAF7F2;
       --surface: #FFFFFF;
-      --surface-subtle: #FAFAF9;
+      --surface-subtle: #F8F7F4;
       --border: #E2DDD5;
       --text-primary: #1C1917;
       --text-secondary: #57534E;
       --text-muted: #78716C;
-      --shadow-card: 0 1px 3px rgba(28, 25, 23, 0.05);
+      --shadow-card: 0 1px 3px rgba(28, 25, 23, 0.06);
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -278,11 +278,6 @@
       transition: border-color 0.15s ease;
     }
 
-    .form-select {
-      font-size: 14px;
-      padding: 10px 10px;
-    }
-
     .form-input:focus, .form-textarea:focus, .form-select:focus {
       outline: none;
       border-color: #166534;
@@ -291,13 +286,6 @@
     .form-textarea {
       resize: vertical;
       min-height: 80px;
-    }
-
-    .filter-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
     }
 
     /* Botoes */
@@ -408,7 +396,315 @@
       background-color: #166534;
     }
 
-    /* Lista de Desejos e Cards Amazon */
+    /* =====================================================================
+       LOCALIZADOR DE PRESENTES (ESTILO DRAW NAMES - LIMITE ATE R$ 100)
+       ===================================================================== */
+    .dn-search-box {
+      display: flex;
+      align-items: stretch;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background-color: var(--surface);
+      overflow: hidden;
+      margin-bottom: 10px;
+      transition: border-color 0.15s ease;
+    }
+
+    .dn-search-box:focus-within {
+      border-color: #14532D;
+    }
+
+    .dn-search-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 16px;
+      padding: 10px 12px;
+      min-width: 0;
+    }
+
+    .dn-search-input:focus {
+      outline: none;
+    }
+
+    .dn-clear-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      padding: 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .dn-submit-btn {
+      width: 46px;
+      background-color: #14532D;
+      border: none;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .dn-submit-btn:active {
+      background-color: #B91C1C;
+    }
+
+    /* Barra Horizontal de Filtros */
+    .dn-filter-strip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+
+    .dn-filter-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .dn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background-color: var(--surface-subtle);
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .dn-pill.active {
+      border: 1.5px solid #B91C1C;
+      background-color: var(--red-light);
+      color: var(--red-dark);
+    }
+
+    .dn-pill.count-active {
+      border: 1.5px solid #166534;
+      background-color: var(--green-light);
+      color: var(--green-main);
+    }
+
+    .dn-clear-all {
+      background: none;
+      border: none;
+      color: #B91C1C;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      padding: 0 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .dn-clear-all {
+      color: #FCA5A5;
+    }
+
+    .dn-popover {
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .dn-popover-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .dn-option-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .dn-opt-chip {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .dn-opt-chip.selected {
+      background-color: #14532D;
+      border-color: #14532D;
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .dn-disclaimer {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      line-height: 1.35;
+    }
+
+    /* Grelha de Produtos 2 Colunas */
+    .dn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .dn-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .dn-card:active {
+      transform: scale(0.98);
+      border-color: #B91C1C;
+    }
+
+    .dn-card-media {
+      position: relative;
+      width: 100%;
+      height: 138px;
+      background-color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dn-card-media svg {
+      width: 96px;
+      height: 96px;
+      display: block;
+    }
+
+    .dn-promo-tag {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      background-color: #FEE2E2;
+      color: #991B1B;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .dn-fab-arrow {
+      position: absolute;
+      right: 8px;
+      bottom: -15px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: #B91C1C;
+      color: #FFFFFF;
+      border: 2px solid var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      z-index: 2;
+    }
+
+    .dn-card-body {
+      padding: 12px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .dn-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px;
+      padding-right: 26px;
+    }
+
+    .dn-price-now {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .dn-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .dn-price-old {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .dn-likes {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #B91C1C;
+    }
+
+    [data-theme="dark"] .dn-likes {
+      color: #FCA5A5;
+    }
+
+    .dn-card-title {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .dn-custom-banner {
+      border: 1.5px solid #B91C1C;
+      border-radius: 12px;
+      padding: 12px;
+      background-color: var(--surface-subtle);
+      margin-bottom: 12px;
+    }
+
+    /* Lista de Desejos Salva */
     .wish-item {
       display: flex;
       align-items: flex-start;
@@ -464,40 +760,6 @@
       font-size: 12px;
       font-weight: 600;
       text-decoration: none;
-    }
-
-    .finder-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px;
-      background-color: var(--surface-subtle);
-      margin-bottom: 10px;
-    }
-
-    .finder-card.highlight {
-      border: 1.5px solid #B91C1C;
-      background-color: var(--surface);
-    }
-
-    .finder-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .finder-price {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--green-main);
-      white-space: nowrap;
-    }
-
-    .finder-meta {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-bottom: 10px;
     }
 
     .icon-btn {
@@ -925,38 +1187,51 @@
     };
 
     /* =====================================================================
-       3. CATALOGO DE IDEIAS PARA O LOCALIZADOR AMAZON.COM.BR
+       3. CATALOGO VISUAL DE PRESENTES AMAZON.COM.BR (TETO MAXIMO DE R$ 100)
        ===================================================================== */
     const AMAZON_CATALOG = [
-      { id: 'amz1', title: 'Fone de Ouvido Bluetooth JBL Tune 520BT', category: 'Eletronicos e Games', gender: 'Unissex', age: 'Jovem', priceRange: '150-300', priceLabel: 'R$ 229,00', query: 'Fone de Ouvido Bluetooth JBL Tune 520BT' },
-      { id: 'amz2', title: 'Kindle 11a Geracao (Tela Antirreflexo)', category: 'Eletronicos e Games', gender: 'Unissex', age: 'Adulto', priceRange: '300+', priceLabel: 'R$ 499,00', query: 'Kindle 11 geracao' },
-      { id: 'amz3', title: 'Echo Pop Smart Speaker com Alexa', category: 'Eletronicos e Games', gender: 'Unissex', age: 'Adulto', priceRange: '150-300', priceLabel: 'R$ 279,00', query: 'Echo Pop Alexa' },
-      { id: 'amz4', title: 'Garrafa Termica Stanley Flip Straw', category: 'Esporte e Lazer', gender: 'Unissex', age: 'Adulto', priceRange: '150-300', priceLabel: 'R$ 199,00', query: 'Garrafa Termica Stanley' },
-      { id: 'amz5', title: 'Kit Skincare Hidratacao Facial Principia', category: 'Beleza e Perfumaria', gender: 'Feminino', age: 'Adulto', priceRange: '50-150', priceLabel: 'R$ 119,00', query: 'Kit Skincare Principia' },
-      { id: 'amz6', title: 'Perfume Masculino Nautica Voyage Eau de Toilette', category: 'Beleza e Perfumaria', gender: 'Masculino', age: 'Adulto', priceRange: '150-300', priceLabel: 'R$ 169,00', query: 'Perfume Nautica Voyage 100ml' },
-      { id: 'amz7', title: 'Perfume Feminino Gabriella Sabatini Eau de Toilette', category: 'Beleza e Perfumaria', gender: 'Feminino', age: 'Adulto', priceRange: '150-300', priceLabel: 'R$ 159,00', query: 'Perfume Gabriela Sabatini' },
-      { id: 'amz8', title: 'Camisa Polo Basica Algodao', category: 'Moda e Acessorios', gender: 'Masculino', age: 'Adulto', priceRange: '50-150', priceLabel: 'R$ 79,90', query: 'Camisa Polo Masculina Algodao' },
-      { id: 'amz9', title: 'Bolsa Tiracolo Feminina Casual', category: 'Moda e Acessorios', gender: 'Feminino', age: 'Adulto', priceRange: '50-150', priceLabel: 'R$ 99,90', query: 'Bolsa Tiracolo Feminina' },
-      { id: 'amz10', title: 'Relogio Digital Esportivo Casio Vintage', category: 'Moda e Acessorios', gender: 'Unissex', age: 'Jovem', priceRange: '150-300', priceLabel: 'R$ 189,00', query: 'Relogio Casio Vintage' },
-      { id: 'amz11', title: 'Cafeteira Eletrica Inox 15 Xicaras', category: 'Casa e Cozinha', gender: 'Unissex', age: 'Adulto', priceRange: '50-150', priceLabel: 'R$ 129,90', query: 'Cafeteira Eletrica Inox' },
-      { id: 'amz12', title: 'Fritadeira Sem Oleo Air Fryer 4L', category: 'Casa e Cozinha', gender: 'Unissex', age: 'Adulto', priceRange: '300+', priceLabel: 'R$ 349,00', query: 'Air Fryer 4 Litros' },
-      { id: 'amz13', title: 'Jogo de Tacas de Cristal para Vinho 6 Pecas', category: 'Casa e Cozinha', gender: 'Unissex', age: 'Idoso', priceRange: '50-150', priceLabel: 'R$ 115,00', query: 'Jogo Tacas Cristal Vinho 6 pecas' },
-      { id: 'amz14', title: 'Manta Microfibra Casal Toque Macio', category: 'Casa e Cozinha', gender: 'Unissex', age: 'Idoso', priceRange: '50-150', priceLabel: 'R$ 69,90', query: 'Manta Microfibra Casal' },
-      { id: 'amz15', title: 'Livro: A Biblioteca da Meia-Noite', category: 'Livros e Papelaria', gender: 'Unissex', age: 'Adulto', priceRange: '0-50', priceLabel: 'R$ 39,90', query: 'Livro A Biblioteca da Meia Noite' },
-      { id: 'amz16', title: 'Livro: Habitos Atomicos', category: 'Livros e Papelaria', gender: 'Unissex', age: 'Adulto', priceRange: '0-50', priceLabel: 'R$ 44,90', query: 'Livro Habitos Atomicos' },
-      { id: 'amz17', title: 'Kit Canetas Marca-Texto Pastel + Caderno Inteligente', category: 'Livros e Papelaria', gender: 'Feminino', age: 'Jovem', priceRange: '50-150', priceLabel: 'R$ 89,90', query: 'Caderno Inteligente Medio' },
-      { id: 'amz18', title: 'Jogo de Tabuleiro Perfil ou War Grow', category: 'Brinquedos e Jogos', gender: 'Unissex', age: 'Jovem', priceRange: '50-150', priceLabel: 'R$ 99,90', query: 'Jogo de Tabuleiro War Grow' },
-      { id: 'amz19', title: 'Caixa LEGO Classic Pecas Criativas', category: 'Brinquedos e Jogos', gender: 'Unissex', age: 'Infantil', priceRange: '50-150', priceLabel: 'R$ 129,90', query: 'LEGO Classic Caixa Criativa' },
-      { id: 'amz20', title: 'Boneca Barbie Profissoes ou Fashionista', category: 'Brinquedos e Jogos', gender: 'Feminino', age: 'Infantil', priceRange: '50-150', priceLabel: 'R$ 69,90', query: 'Boneca Barbie' },
-      { id: 'amz21', title: 'Kit Carrinhos Hot Wheels 5 Unidades', category: 'Brinquedos e Jogos', gender: 'Masculino', age: 'Infantil', priceRange: '0-50', priceLabel: 'R$ 49,90', query: 'Kit Hot Wheels 5 carrinhos' },
-      { id: 'amz22', title: 'Chinelo Havaianas Top Classico', category: 'Moda e Acessorios', gender: 'Unissex', age: 'Idoso', priceRange: '0-50', priceLabel: 'R$ 34,90', query: 'Chinelo Havaianas Top' },
-      { id: 'amz23', title: 'Carteira Masculina Couro Slim', category: 'Moda e Acessorios', gender: 'Masculino', age: 'Idoso', priceRange: '50-150', priceLabel: 'R$ 64,90', query: 'Carteira Masculina Couro Slim' },
-      { id: 'amz24', title: 'Kit Barba e Pos-Barba Bozzano ou Nivea Men', category: 'Beleza e Perfumaria', gender: 'Masculino', age: 'Adulto', priceRange: '0-50', priceLabel: 'R$ 45,90', query: 'Kit Barba Nivea Men' },
-      { id: 'amz25', title: 'Mochila Executiva Impermeavel para Notebook', category: 'Moda e Acessorios', gender: 'Unissex', age: 'Adulto', priceRange: '50-150', priceLabel: 'R$ 119,90', query: 'Mochila Notebook Impermeavel' },
-      { id: 'amz26', title: 'Bola de Futebol de Campo Costurada', category: 'Esporte e Lazer', gender: 'Masculino', age: 'Infantil', priceRange: '50-150', priceLabel: 'R$ 79,90', query: 'Bola de Futebol Campo' },
-      { id: 'amz27', title: 'Tapete de Yoga Antiderrapante com Alca', category: 'Esporte e Lazer', gender: 'Feminino', age: 'Adulto', priceRange: '50-150', priceLabel: 'R$ 69,90', query: 'Tapete Yoga Antiderrapante' },
-      { id: 'amz28', title: 'Smartwatch Relogio Inteligente Monitor Cardiaco', category: 'Eletronicos e Games', gender: 'Unissex', age: 'Idoso', priceRange: '150-300', priceLabel: 'R$ 219,00', query: 'Smartwatch Monitor Cardiaco' }
+      { id: 'amz1', title: 'O massacre da familia Hope', category: 'Livros', gender: 'Unissex', age: 'Adulto', priceRange: '0-50', priceNow: 'R$ 38,57*', priceOld: 'R$ 69,90', promo: 'Oferta', likes: '2.8K', art: 'book-hope', query: 'Livro O massacre da familia Hope Riley Sager' },
+      { id: 'amz2', title: 'A hora da estrela: Edicao comemorativa', category: 'Livros', gender: 'Unissex', age: 'Adulto', priceRange: '0-50', priceNow: 'R$ 29,03*', priceOld: 'R$ 44,90', promo: 'Oferta', likes: '2.3K', art: 'book-clarice', query: 'Livro A hora da estrela Clarice Lispector' },
+      { id: 'amz3', title: 'Jantar secreto - Raphael Montes', category: 'Livros', gender: 'Unissex', age: 'Adulto', priceRange: '0-50', priceNow: 'R$ 34,90*', priceOld: 'R$ 59,90', promo: 'Oferta', likes: '3.1K', art: 'book-jantar', query: 'Livro Jantar Secreto Raphael Montes' },
+      { id: 'amz4', title: 'A cabeca do santo - Socorro Acioli', category: 'Livros', gender: 'Unissex', age: 'Jovem', priceRange: '0-50', priceNow: 'R$ 32,40*', priceOld: 'R$ 49,90', promo: 'Oferta', likes: '1.9K', art: 'book-santo', query: 'Livro A cabeca do santo Socorro Acioli' },
+      { id: 'amz5', title: 'Escova Secadora Britania Soft Bec07r', category: 'Beleza', gender: 'Feminino', age: 'Adulto', priceRange: '50-100', priceNow: 'R$ 79,90*', priceOld: 'R$ 157,07', promo: 'Oferta', likes: '4.6K', art: 'brush', query: 'Escova Secadora Britania' },
+      { id: 'amz6', title: 'Kit Banho Premium Melancia Hidratante', category: 'Beleza', gender: 'Feminino', age: 'Jovem', priceRange: '50-100', priceNow: 'R$ 63,90*', priceOld: 'R$ 72,90', promo: 'Oferta', likes: '2.6K', art: 'skincare', query: 'Kit Banho Hidratante Corporal' },
+      { id: 'amz7', title: 'Mochila Executiva Impermeavel Notebook', category: 'Moda e Acessorios', gender: 'Unissex', age: 'Adulto', priceRange: '50-100', priceNow: 'R$ 89,90*', priceOld: 'R$ 139,90', promo: '', likes: '3.4K', art: 'backpack', query: 'Mochila Executiva Impermeavel Notebook' },
+      { id: 'amz8', title: 'Luminaria de Leitura LED Recarregavel', category: 'Livros', gender: 'Unissex', age: 'Jovem', priceRange: '0-50', priceNow: 'R$ 39,90*', priceOld: 'R$ 54,90', promo: '', likes: '2.1K', art: 'lamp', query: 'Luminaria de Leitura Clip LED' },
+      { id: 'amz9', title: 'Fone de Ouvido Sem Fio Philips TAT1108', category: 'Eletronicos', gender: 'Unissex', age: 'Jovem', priceRange: '50-100', priceNow: 'R$ 89,90*', priceOld: 'R$ 129,90', promo: 'Destaque', likes: '5.2K', art: 'earbuds', query: 'Fone de Ouvido Bluetooth Philips TAT1108' },
+      { id: 'amz10', title: 'Lampada Inteligente Wi-Fi RGB Alexa', category: 'Eletronicos', gender: 'Unissex', age: 'Adulto', priceRange: '0-50', priceNow: 'R$ 44,90*', priceOld: 'R$ 69,90', promo: 'Oferta', likes: '4.4K', art: 'bulb', query: 'Lampada Inteligente Wi-Fi Positivo' },
+      { id: 'amz11', title: 'Garrafa Termica Inox Parede Dupla 500ml', category: 'Esporte e Lazer', gender: 'Unissex', age: 'Adulto', priceRange: '50-100', priceNow: 'R$ 59,90*', priceOld: 'R$ 89,90', promo: 'Oferta', likes: '3.8K', art: 'tumbler', query: 'Garrafa Termica Inox 500ml' },
+      { id: 'amz12', title: 'Kit Barba e Pos-Barba Nivea Men', category: 'Beleza', gender: 'Masculino', age: 'Adulto', priceRange: '0-50', priceNow: 'R$ 45,90*', priceOld: 'R$ 64,90', promo: 'Oferta', likes: '3.5K', art: 'skincare', query: 'Kit Barba Nivea Men' },
+      { id: 'amz13', title: 'Caneca Termica Inox com Tampa 450ml', category: 'Casa e Cozinha', gender: 'Unissex', age: 'Idoso', priceRange: '50-100', priceNow: 'R$ 54,90*', priceOld: 'R$ 79,90', promo: '', likes: '2.7K', art: 'mug', query: 'Caneca Termica Inox com Tampa' },
+      { id: 'amz14', title: 'Manta Microfibra Casal Toque Macio', category: 'Casa e Cozinha', gender: 'Unissex', age: 'Idoso', priceRange: '50-100', priceNow: 'R$ 69,90*', priceOld: 'R$ 99,90', promo: 'Oferta', likes: '4.1K', art: 'blanket', query: 'Manta Microfibra Casal' },
+      { id: 'amz15', title: 'Jogo de Tabuleiro Perfil Express Grow', category: 'Brinquedos e Jogos', gender: 'Unissex', age: 'Infantil', priceRange: '50-100', priceNow: 'R$ 64,90*', priceOld: 'R$ 89,90', promo: '', likes: '3.3K', art: 'boardgame', query: 'Jogo de Tabuleiro Perfil Express' },
+      { id: 'amz16', title: 'Carteira Masculina Couro Slim', category: 'Moda e Acessorios', gender: 'Masculino', age: 'Idoso', priceRange: '50-100', priceNow: 'R$ 64,90*', priceOld: 'R$ 89,90', promo: 'Oferta', likes: '2.9K', art: 'wallet', query: 'Carteira Masculina Couro Slim' },
+      { id: 'amz17', title: 'Camisa Polo Basica Algodao Masculina', category: 'Moda e Acessorios', gender: 'Masculino', age: 'Adulto', priceRange: '50-100', priceNow: 'R$ 79,90*', priceOld: 'R$ 99,90', promo: '', likes: '2.4K', art: 'polo', query: 'Camisa Polo Masculina Algodao' },
+      { id: 'amz18', title: 'Kit Carrinhos Hot Wheels 5 Unidades', category: 'Brinquedos e Jogos', gender: 'Masculino', age: 'Infantil', priceRange: '0-50', priceNow: 'R$ 49,90*', priceOld: 'R$ 64,90', promo: 'Oferta', likes: '3.9K', art: 'toycar', query: 'Kit Hot Wheels 5 carrinhos' }
     ];
+
+    function getProductArtSVG(art) {
+      const arts = {
+        'book-hope': `<svg viewBox="0 0 100 100"><rect x="22" y="8" width="56" height="84" rx="4" fill="#1E293B"/><rect x="22" y="8" width="6" height="84" fill="#0F172A"/><text x="53" y="25" text-anchor="middle" fill="#EF4444" font-size="7" font-weight="700" font-family="Inter">RILEY SAGER</text><text x="53" y="42" text-anchor="middle" fill="#93C5FD" font-size="7.5" font-weight="700" font-family="Inter">MASSACRE</text><text x="53" y="51" text-anchor="middle" fill="#93C5FD" font-size="6.5" font-weight="700" font-family="Inter">DA FAMILIA</text><text x="53" y="66" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter">HOPE</text><path d="M28 82 L44 74 L60 80 L78 72 L78 92 L28 92 Z" fill="#020617"/></svg>`,
+        'book-clarice': `<svg viewBox="0 0 100 100"><rect x="22" y="8" width="56" height="84" rx="4" fill="#D97706"/><rect x="22" y="8" width="6" height="84" fill="#92400E"/><circle cx="54" cy="36" r="16" fill="#FDE68A" opacity="0.85"/><text x="53" y="56" text-anchor="middle" fill="#1C1917" font-size="12" font-weight="700" font-family="Inter">clarice</text><text x="53" y="68" text-anchor="middle" fill="#FEF3C7" font-size="6" font-weight="600" font-family="Inter">A HORA DA ESTRELA</text></svg>`,
+        'book-jantar': `<svg viewBox="0 0 100 100"><rect x="22" y="8" width="56" height="84" rx="4" fill="#F8FAFC" stroke="#E2E8F0"/><circle cx="52" cy="52" r="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><text x="52" y="45" text-anchor="middle" fill="#334155" font-size="7.5" font-weight="700" font-family="Inter">JANTAR</text><text x="52" y="54" text-anchor="middle" fill="#334155" font-size="7.5" font-weight="700" font-family="Inter">SECRETO</text><text x="52" y="64" text-anchor="middle" fill="#B91C1C" font-size="5.5" font-weight="700" font-family="Inter">RAPHAEL MONTES</text><circle cx="64" cy="24" r="7" fill="#B91C1C"/></svg>`,
+        'book-santo': `<svg viewBox="0 0 100 100"><rect x="22" y="8" width="56" height="84" rx="4" fill="#EAB308"/><rect x="22" y="8" width="6" height="84" fill="#A16207"/><text x="53" y="26" text-anchor="middle" fill="#1C1917" font-size="6.5" font-weight="700" font-family="Inter">A CABECA</text><text x="53" y="34" text-anchor="middle" fill="#1C1917" font-size="6.5" font-weight="700" font-family="Inter">DO SANTO</text><path d="M44 64 C44 48, 62 48, 62 64 Z" fill="#B91C1C"/><text x="53" y="80" text-anchor="middle" fill="#1C1917" font-size="5.5" font-weight="700" font-family="Inter">SOCORRO ACIOLI</text></svg>`,
+        'brush': `<svg viewBox="0 0 100 100"><g transform="rotate(-38 50 50)"><rect x="42" y="10" width="16" height="38" rx="8" fill="#334155"/><line x1="39" y1="16" x2="61" y2="16" stroke="#94A3B8" stroke-width="2"/><line x1="39" y1="22" x2="61" y2="22" stroke="#94A3B8" stroke-width="2"/><line x1="39" y1="28" x2="61" y2="28" stroke="#94A3B8" stroke-width="2"/><line x1="39" y1="34" x2="61" y2="34" stroke="#94A3B8" stroke-width="2"/><line x1="39" y1="40" x2="61" y2="40" stroke="#94A3B8" stroke-width="2"/><rect x="43" y="48" width="14" height="34" rx="5" fill="#E7D3C5"/><circle cx="50" cy="62" r="2.5" fill="#B91C1C"/><path d="M50 82 L50 94" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/></g></svg>`,
+        'skincare': `<svg viewBox="0 0 100 100"><rect x="18" y="32" width="16" height="52" rx="4" fill="#FB7185"/><rect x="22" y="22" width="8" height="10" fill="#1E293B"/><rect x="38" y="36" width="16" height="48" rx="4" fill="#FDA4AF"/><rect x="42" y="26" width="8" height="10" fill="#1E293B"/><rect x="58" y="54" width="26" height="30" rx="5" fill="#FECDD3"/><rect x="58" y="48" width="26" height="6" rx="2" fill="#1E293B"/></svg>`,
+        'backpack': `<svg viewBox="0 0 100 100"><path d="M36 22 C36 12, 64 12, 64 22" fill="none" stroke="#1E293B" stroke-width="5"/><rect x="26" y="22" width="48" height="64" rx="14" fill="#1E293B"/><rect x="32" y="50" width="36" height="28" rx="7" fill="#334155"/><line x1="34" y1="58" x2="66" y2="58" stroke="#94A3B8" stroke-width="2"/></svg>`,
+        'lamp': `<svg viewBox="0 0 100 100"><rect x="24" y="72" width="28" height="12" rx="4" fill="#CBD5E1"/><path d="M38 72 C34 45, 44 26, 66 26" fill="none" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/><ellipse cx="70" cy="26" rx="12" ry="6" fill="#FDE047" stroke="#CBD5E1" stroke-width="2"/><polygon points="60,32 80,32 88,68 52,68" fill="#FEF9C3" opacity="0.7"/></svg>`,
+        'earbuds': `<svg viewBox="0 0 100 100"><rect x="26" y="24" width="48" height="54" rx="16" fill="#1E293B"/><line x1="26" y1="44" x2="74" y2="44" stroke="#475569" stroke-width="2"/><circle cx="40" cy="34" r="5" fill="#F8FAFC"/><circle cx="60" cy="34" r="5" fill="#F8FAFC"/><circle cx="50" cy="60" r="3" fill="#22C55E"/></svg>`,
+        'bulb': `<svg viewBox="0 0 100 100"><path d="M34 42 C34 24, 66 24, 66 42 C66 52, 58 58, 58 66 L42 66 C42 58, 34 52, 34 42 Z" fill="#FDE047" stroke="#EAB308" stroke-width="2"/><rect x="42" y="66" width="16" height="12" rx="2" fill="#94A3B8"/><rect x="45" y="78" width="10" height="5" rx="2" fill="#475569"/></svg>`,
+        'tumbler': `<svg viewBox="0 0 100 100"><rect x="36" y="14" width="28" height="10" rx="3" fill="#1E293B"/><rect x="44" y="8" width="12" height="6" rx="2" fill="#94A3B8"/><path d="M35 24 L65 24 L61 86 L39 86 Z" fill="#14532D"/><rect x="37" y="46" width="26" height="12" fill="#FFFFFF" opacity="0.2"/></svg>`,
+        'mug': `<svg viewBox="0 0 100 100"><path d="M66 36 L78 36 C83 36, 83 64, 78 64 L66 64" fill="none" stroke="#334155" stroke-width="6"/><rect x="26" y="26" width="42" height="54" rx="6" fill="#1E293B"/><rect x="24" y="20" width="46" height="7" rx="3" fill="#94A3B8"/></svg>`,
+        'blanket': `<svg viewBox="0 0 100 100"><rect x="20" y="26" width="60" height="48" rx="8" fill="#B91C1C"/><rect x="20" y="38" width="60" height="10" fill="#14532D"/><rect x="20" y="56" width="60" height="6" fill="#FAF7F2" opacity="0.4"/></svg>`,
+        'boardgame': `<svg viewBox="0 0 100 100"><rect x="18" y="22" width="64" height="56" rx="6" fill="#14532D"/><rect x="26" y="30" width="48" height="40" rx="4" fill="#FAF7F2"/><circle cx="40" cy="46" r="6" fill="#B91C1C"/><circle cx="60" cy="54" r="6" fill="#EAB308"/></svg>`,
+        'wallet': `<svg viewBox="0 0 100 100"><rect x="20" y="28" width="60" height="44" rx="8" fill="#44403C"/><rect x="56" y="42" width="26" height="16" rx="4" fill="#292524"/><circle cx="64" cy="50" r="3" fill="#D6D3D1"/></svg>`,
+        'polo': `<svg viewBox="0 0 100 100"><path d="M32 22 L16 36 L24 46 L32 40 L32 82 L68 82 L68 40 L76 46 L84 36 L68 22 L56 26 L44 26 Z" fill="#14532D"/><path d="M42 22 L50 32 L58 22" fill="none" stroke="#FFFFFF" stroke-width="2.5"/></svg>`,
+        'toycar': `<svg viewBox="0 0 100 100"><path d="M18 60 L26 42 L66 42 L82 56 L82 68 L18 68 Z" fill="#DC2626"/><polygon points="32,45 48,45 48,54 28,54" fill="#BAE6FD"/><polygon points="52,45 64,45 72,54 52,54" fill="#BAE6FD"/><circle cx="32" cy="68" r="9" fill="#1E293B"/><circle cx="32" cy="68" r="4" fill="#CBD5E1"/><circle cx="68" cy="68" r="9" fill="#1E293B"/><circle cx="68" cy="68" r="4" fill="#CBD5E1"/></svg>`
+      };
+      return arts[art] || arts['book-hope'];
+    }
 
     /* =====================================================================
        ESTADO GLOBAL E PERSISTENCIA
@@ -1091,25 +1366,22 @@
       return `${day}/${month} as ${hour}:${min}`;
     }
 
+    /* Gera URL oficial na Amazon.com.br sempre respeitando o limite maximo de R$ 100 */
     function buildAmazonUrl(queryText, priceRange) {
       const base = `https://www.amazon.com.br/s?k=${encodeURIComponent(queryText.trim())}`;
       const priceMap = {
         '0-50': '&rh=p_36%3A-5000',
-        '50-150': '&rh=p_36%3A5000-15000',
-        '150-300': '&rh=p_36%3A15000-30000',
-        '300+': '&rh=p_36%3A30000-'
+        '50-100': '&rh=p_36%3A5000-10000'
       };
-      return base + (priceMap[priceRange] || '');
+      return base + (priceMap[priceRange] || '&rh=p_36%3A-10000');
     }
 
     function formatPriceLabel(priceRange) {
       const labels = {
-        '0-50': 'Ate R$ 50',
-        '50-150': 'R$ 50 a R$ 150',
-        '150-300': 'R$ 150 a R$ 300',
-        '300+': 'Acima de R$ 300'
+        '0-50': 'R$ 0 - R$ 50',
+        '50-100': 'R$ 50 - R$ 100'
       };
-      return labels[priceRange] || '';
+      return labels[priceRange] || 'Ate R$ 100';
     }
 
     /* =====================================================================
@@ -1320,119 +1592,238 @@
     }
 
     /* =====================================================================
-       LOCALIZADOR DE PRESENTES AMAZON.COM.BR (INSPIRADO NO DRAW NAMES)
+       LOCALIZADOR DE PRESENTES (LAYOUT DRAW NAMES - LIMITE MAXIMO R$ 100)
        ===================================================================== */
     function openAmazonGiftFinderSheet(onSaveGift) {
       let searchTerm = '';
+      let filterPrice = 'Todos';
       let filterGender = 'Todos';
       let filterAge = 'Todas';
-      let filterPrice = 'Todos';
       let filterCategory = 'Todas';
+      let openPopover = null;
+
+      function getActiveFilterCount() {
+        let count = 0;
+        if (filterPrice !== 'Todos') count++;
+        if (filterGender !== 'Todos') count++;
+        if (filterAge !== 'Todas') count++;
+        if (filterCategory !== 'Todas') count++;
+        return count;
+      }
 
       function renderCatalogStep() {
         const termLower = searchTerm.trim().toLowerCase();
+        const activeCount = getActiveFilterCount();
 
         const filtered = AMAZON_CATALOG.filter((item) => {
           const matchText = !termLower ||
             item.title.toLowerCase().includes(termLower) ||
-            item.category.toLowerCase().includes(termLower);
+            item.category.toLowerCase().includes(termLower) ||
+            item.query.toLowerCase().includes(termLower);
+          const matchPrice = filterPrice === 'Todos' || item.priceRange === filterPrice;
           const matchGender = filterGender === 'Todos' || item.gender === filterGender || item.gender === 'Unissex';
           const matchAge = filterAge === 'Todas' || item.age === filterAge;
-          const matchPrice = filterPrice === 'Todos' || item.priceRange === filterPrice;
           const matchCat = filterCategory === 'Todas' || item.category === filterCategory;
-          return matchText && matchGender && matchAge && matchPrice && matchCat;
+          return matchText && matchPrice && matchGender && matchAge && matchCat;
         });
 
-        const customSearchCard = termLower ? `
-          <div class="finder-card highlight">
-            <div class="finder-header">
-              <div class="wish-title">Pesquisar "${escapeHTML(searchTerm.trim())}" na Amazon.com.br</div>
-              <span class="badge badge-red">Busca Direta</span>
+        let popoverHTML = '';
+        if (openPopover === 'price') {
+          const opts = [
+            { val: 'Todos', label: 'Todos (ate R$ 100)' },
+            { val: '0-50', label: 'R$ 0 - R$ 50' },
+            { val: '50-100', label: 'R$ 50 - R$ 100' }
+          ];
+          popoverHTML = `
+            <div class="dn-popover">
+              <div class="dn-popover-title"><span>Faixa de Preco (Limite R$ 100)</span><button type="button" class="dn-clear-all" id="close-pop">Fechar</button></div>
+              <div class="dn-option-grid">
+                ${opts.map((o) => `<button type="button" class="dn-opt-chip ${filterPrice === o.val ? 'selected' : ''}" data-set-price="${o.val}">${o.label}</button>`).join('')}
+              </div>
             </div>
-            <div class="finder-meta">Busca personalizada no catalogo oficial amazon.com.br ${filterPrice !== 'Todos' ? '(' + formatPriceLabel(filterPrice) + ')' : ''}</div>
+          `;
+        } else if (openPopover === 'gender') {
+          const opts = ['Todos', 'Feminino', 'Masculino', 'Unissex'];
+          popoverHTML = `
+            <div class="dn-popover">
+              <div class="dn-popover-title"><span>Genero</span><button type="button" class="dn-clear-all" id="close-pop">Fechar</button></div>
+              <div class="dn-option-grid">
+                ${opts.map((o) => `<button type="button" class="dn-opt-chip ${filterGender === o ? 'selected' : ''}" data-set-gender="${o}">${o}</button>`).join('')}
+              </div>
+            </div>
+          `;
+        } else if (openPopover === 'age') {
+          const opts = [
+            { val: 'Todas', label: 'Todas as idades' },
+            { val: 'Infantil', label: 'Infantil' },
+            { val: 'Jovem', label: 'Jovem' },
+            { val: 'Adulto', label: 'Adulto' },
+            { val: 'Idoso', label: 'Idoso' }
+          ];
+          popoverHTML = `
+            <div class="dn-popover">
+              <div class="dn-popover-title"><span>Faixa Etaria</span><button type="button" class="dn-clear-all" id="close-pop">Fechar</button></div>
+              <div class="dn-option-grid">
+                ${opts.map((o) => `<button type="button" class="dn-opt-chip ${filterAge === o.val ? 'selected' : ''}" data-set-age="${o.val}">${o.label}</button>`).join('')}
+              </div>
+            </div>
+          `;
+        } else if (openPopover === 'category') {
+          const opts = ['Todas', 'Livros', 'Eletronicos', 'Beleza', 'Moda e Acessorios', 'Casa e Cozinha', 'Esporte e Lazer', 'Brinquedos e Jogos'];
+          popoverHTML = `
+            <div class="dn-popover">
+              <div class="dn-popover-title"><span>Categoria</span><button type="button" class="dn-clear-all" id="close-pop">Fechar</button></div>
+              <div class="dn-option-grid">
+                ${opts.map((o) => `<button type="button" class="dn-opt-chip ${filterCategory === o ? 'selected' : ''}" data-set-cat="${o}">${o}</button>`).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        const customBannerHTML = termLower ? `
+          <div class="dn-custom-banner">
+            <div style="font-size:13px; font-weight:700; margin-bottom:4px;">Buscar "${escapeHTML(searchTerm.trim())}" na Amazon.com.br</div>
+            <div style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">A busca ja abre filtrada para produtos de ate R$ 100,00 no site oficial.</div>
             <div class="btn-row">
-              <a href="${escapeHTML(buildAmazonUrl(searchTerm, filterPrice))}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="width:100%;">Abrir na Amazon</a>
-              <button type="button" class="btn btn-primary btn-sm" style="width:100%;" id="btn-pick-custom">Escolher este</button>
+              <a href="${escapeHTML(buildAmazonUrl(searchTerm, filterPrice))}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="width:100%;">Abrir site</a>
+              <button type="button" class="btn btn-primary btn-sm" style="width:100%;" id="btn-pick-custom">Selecionar este</button>
             </div>
           </div>
         ` : '';
 
-        const catalogHTML = filtered.length
-          ? filtered.map((item) => `
-              <div class="finder-card">
-                <div class="finder-header">
-                  <div class="wish-title">${escapeHTML(item.title)}</div>
-                  <span class="finder-price">${escapeHTML(item.priceLabel)}</span>
+        const cardsGridHTML = filtered.length
+          ? `<div class="dn-grid">
+              ${filtered.map((item) => `
+                <div class="dn-card" data-pick-id="${item.id}">
+                  <div class="dn-card-media">
+                    ${getProductArtSVG(item.art)}
+                    ${item.promo ? `<span class="dn-promo-tag">${escapeHTML(item.promo)}</span>` : ''}
+                    <div class="dn-fab-arrow" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="dn-card-body">
+                    <div class="dn-price-row">
+                      <span class="dn-price-now">${escapeHTML(item.priceNow)}</span>
+                    </div>
+                    <div class="dn-meta-row">
+                      <span class="dn-price-old">${escapeHTML(item.priceOld)}</span>
+                      <span class="dn-likes">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                        <span>${escapeHTML(item.likes)}</span>
+                      </span>
+                    </div>
+                    <div class="dn-card-title">${escapeHTML(item.title)}</div>
+                  </div>
                 </div>
-                <div class="finder-meta">${escapeHTML(item.category)} | ${escapeHTML(item.gender)} | ${escapeHTML(item.age)}</div>
-                <div class="btn-row">
-                  <a href="${escapeHTML(buildAmazonUrl(item.query, filterPrice !== 'Todos' ? filterPrice : item.priceRange))}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="width:100%;">Ver na Amazon</a>
-                  <button type="button" class="btn btn-primary btn-sm" style="width:100%;" data-pick-id="${item.id}">Selecionar</button>
-                </div>
-              </div>
-            `).join('')
-          : `<div class="alert alert-neutral">Nenhum item pre-selecionado com essa combinacao. Digite o nome do presente na barra acima para buscar direto na Amazon.com.br.</div>`;
+              `).join('')}
+            </div>`
+          : `<div class="alert alert-neutral">Nenhum item encontrado com esses filtros. Use o botao acima para pesquisar direto na Amazon.com.br (limite de R$ 100,00).</div>`;
 
         openSheet(`
-          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
-            <h3 class="section-heading" style="margin-bottom:0;">Localizador Amazon.com.br</h3>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+            <div>
+              <h3 class="section-heading" style="margin-bottom:2px;">Localizador de Presentes</h3>
+              <span class="badge badge-green">Limite maximo: ate R$ 100,00</span>
+            </div>
             <button type="button" class="btn btn-outline btn-sm" id="btn-close-finder">Fechar</button>
           </div>
-          <p class="section-desc" style="margin-bottom:12px;">Pesquise presentes, aplique filtros e informe tamanho, cor e detalhes para o seu amigo oculto.</p>
 
-          <div class="form-group" style="margin-bottom:10px;">
-            <input class="form-input" type="search" id="finder-search-input" value="${escapeHTML(searchTerm)}" placeholder="Buscar produto na Amazon.com.br..." />
+          <div class="dn-search-box">
+            <input class="dn-search-input" type="text" id="finder-search-input" value="${escapeHTML(searchTerm)}" placeholder="Pesquisar ate R$ 100 na Amazon.com.br..." />
+            ${searchTerm ? `
+              <button type="button" class="dn-clear-btn" id="btn-clear-search" aria-label="Limpar pesquisa">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            ` : ''}
+            <button type="button" class="dn-submit-btn" id="btn-run-search" aria-label="Buscar">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
           </div>
 
-          <div class="filter-grid">
-            <div>
-              <label class="form-label" style="font-size:11px;">Genero</label>
-              <select class="form-select" id="flt-gender">
-                <option value="Todos" ${filterGender === 'Todos' ? 'selected' : ''}>Todos</option>
-                <option value="Feminino" ${filterGender === 'Feminino' ? 'selected' : ''}>Feminino</option>
-                <option value="Masculino" ${filterGender === 'Masculino' ? 'selected' : ''}>Masculino</option>
-                <option value="Unissex" ${filterGender === 'Unissex' ? 'selected' : ''}>Unissex</option>
-              </select>
-            </div>
-            <div>
-              <label class="form-label" style="font-size:11px;">Idade</label>
-              <select class="form-select" id="flt-age">
-                <option value="Todas" ${filterAge === 'Todas' ? 'selected' : ''}>Todas as idades</option>
-                <option value="Infantil" ${filterAge === 'Infantil' ? 'selected' : ''}>Infantil (0-11)</option>
-                <option value="Jovem" ${filterAge === 'Jovem' ? 'selected' : ''}>Jovem (12-17)</option>
-                <option value="Adulto" ${filterAge === 'Adulto' ? 'selected' : ''}>Adulto (18-59)</option>
-                <option value="Idoso" ${filterAge === 'Idoso' ? 'selected' : ''}>Idoso (60+)</option>
-              </select>
-            </div>
-            <div>
-              <label class="form-label" style="font-size:11px;">Faixa de Preco</label>
-              <select class="form-select" id="flt-price">
-                <option value="Todos" ${filterPrice === 'Todos' ? 'selected' : ''}>Qualquer valor</option>
-                <option value="0-50" ${filterPrice === '0-50' ? 'selected' : ''}>Ate R$ 50</option>
-                <option value="50-150" ${filterPrice === '50-150' ? 'selected' : ''}>R$ 50 a R$ 150</option>
-                <option value="150-300" ${filterPrice === '150-300' ? 'selected' : ''}>R$ 150 a R$ 300</option>
-                <option value="300+" ${filterPrice === '300+' ? 'selected' : ''}>Acima de R$ 300</option>
-              </select>
-            </div>
-            <div>
-              <label class="form-label" style="font-size:11px;">Categoria</label>
-              <select class="form-select" id="flt-cat">
-                <option value="Todas" ${filterCategory === 'Todas' ? 'selected' : ''}>Todas</option>
-                <option value="Moda e Acessorios" ${filterCategory === 'Moda e Acessorios' ? 'selected' : ''}>Moda e Acessorios</option>
-                <option value="Eletronicos e Games" ${filterCategory === 'Eletronicos e Games' ? 'selected' : ''}>Eletronicos e Games</option>
-                <option value="Casa e Cozinha" ${filterCategory === 'Casa e Cozinha' ? 'selected' : ''}>Casa e Cozinha</option>
-                <option value="Beleza e Perfumaria" ${filterCategory === 'Beleza e Perfumaria' ? 'selected' : ''}>Beleza e Perfumaria</option>
-                <option value="Livros e Papelaria" ${filterCategory === 'Livros e Papelaria' ? 'selected' : ''}>Livros e Papelaria</option>
-                <option value="Esporte e Lazer" ${filterCategory === 'Esporte e Lazer' ? 'selected' : ''}>Esporte e Lazer</option>
-                <option value="Brinquedos e Jogos" ${filterCategory === 'Brinquedos e Jogos' ? 'selected' : ''}>Brinquedos e Jogos</option>
-              </select>
-            </div>
+          <div class="dn-filter-strip">
+            <button type="button" class="dn-pill ${activeCount > 0 ? 'count-active' : ''}" id="pill-sliders">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="21" x2="4" y2="14"></line>
+                <line x1="4" y1="10" x2="4" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12" y2="3"></line>
+                <line x1="20" y1="21" x2="20" y2="16"></line>
+                <line x1="20" y1="12" x2="20" y2="3"></line>
+                <line x1="1" y1="14" x2="7" y2="14"></line>
+                <line x1="9" y1="8" x2="15" y2="8"></line>
+                <line x1="17" y1="16" x2="23" y2="16"></line>
+              </svg>
+              ${activeCount > 0 ? `<span>(${activeCount})</span>` : ''}
+            </button>
+
+            ${filterPrice !== 'Todos' ? `
+              <button type="button" class="dn-pill active" id="pill-price-clear">
+                <span>${formatPriceLabel(filterPrice)}</span>
+                <span>&times;</span>
+              </button>
+            ` : `
+              <button type="button" class="dn-pill" id="pill-price">
+                <span>R$ 0 - R$ 100</span>
+                <span>&#9662;</span>
+              </button>
+            `}
+
+            ${filterGender !== 'Todos' ? `
+              <button type="button" class="dn-pill active" id="pill-gender-clear">
+                <span>${escapeHTML(filterGender)}</span>
+                <span>&times;</span>
+              </button>
+            ` : `
+              <button type="button" class="dn-pill" id="pill-gender">
+                <span>Genero</span>
+                <span>&#9662;</span>
+              </button>
+            `}
+
+            ${filterAge !== 'Todas' ? `
+              <button type="button" class="dn-pill active" id="pill-age-clear">
+                <span>${escapeHTML(filterAge)}</span>
+                <span>&times;</span>
+              </button>
+            ` : `
+              <button type="button" class="dn-pill" id="pill-age">
+                <span>Idade</span>
+                <span>&#9662;</span>
+              </button>
+            `}
+
+            ${filterCategory !== 'Todas' ? `
+              <button type="button" class="dn-pill active" id="pill-cat-clear">
+                <span>${escapeHTML(filterCategory)}</span>
+                <span>&times;</span>
+              </button>
+            ` : `
+              <button type="button" class="dn-pill" id="pill-cat">
+                <span>Categoria</span>
+                <span>&#9662;</span>
+              </button>
+            `}
+
+            ${activeCount > 0 ? `<button type="button" class="dn-clear-all" id="btn-reset-filters">Limpar todos os filtros</button>` : ''}
           </div>
 
-          <div id="finder-results-list">
-            ${customSearchCard}
-            ${catalogHTML}
-          </div>
+          ${popoverHTML}
+
+          <div class="dn-disclaimer">*Todos os links da Amazon.com.br sao filtrados automaticamente para o limite maximo de R$ 100,00.</div>
+
+          ${customBannerHTML}
+          ${cardsGridHTML}
         `);
 
         const searchInput = document.getElementById('finder-search-input');
@@ -1444,21 +1835,69 @@
           renderCatalogStep();
         });
 
-        document.getElementById('flt-gender').addEventListener('change', (e) => {
-          filterGender = e.target.value;
+        const clearSearchBtn = document.getElementById('btn-clear-search');
+        if (clearSearchBtn) {
+          clearSearchBtn.addEventListener('click', () => {
+            searchTerm = '';
+            renderCatalogStep();
+          });
+        }
+
+        document.getElementById('btn-run-search').addEventListener('click', () => {
           renderCatalogStep();
         });
-        document.getElementById('flt-age').addEventListener('change', (e) => {
-          filterAge = e.target.value;
+
+        document.getElementById('pill-sliders').addEventListener('click', () => {
+          openPopover = openPopover ? null : 'price';
           renderCatalogStep();
         });
-        document.getElementById('flt-price').addEventListener('change', (e) => {
-          filterPrice = e.target.value;
-          renderCatalogStep();
+
+        const pPrice = document.getElementById('pill-price');
+        if (pPrice) pPrice.addEventListener('click', () => { openPopover = openPopover === 'price' ? null : 'price'; renderCatalogStep(); });
+        const pPriceClear = document.getElementById('pill-price-clear');
+        if (pPriceClear) pPriceClear.addEventListener('click', () => { filterPrice = 'Todos'; openPopover = null; renderCatalogStep(); });
+
+        const pGender = document.getElementById('pill-gender');
+        if (pGender) pGender.addEventListener('click', () => { openPopover = openPopover === 'gender' ? null : 'gender'; renderCatalogStep(); });
+        const pGenderClear = document.getElementById('pill-gender-clear');
+        if (pGenderClear) pGenderClear.addEventListener('click', () => { filterGender = 'Todos'; openPopover = null; renderCatalogStep(); });
+
+        const pAge = document.getElementById('pill-age');
+        if (pAge) pAge.addEventListener('click', () => { openPopover = openPopover === 'age' ? null : 'age'; renderCatalogStep(); });
+        const pAgeClear = document.getElementById('pill-age-clear');
+        if (pAgeClear) pAgeClear.addEventListener('click', () => { filterAge = 'Todas'; openPopover = null; renderCatalogStep(); });
+
+        const pCat = document.getElementById('pill-cat');
+        if (pCat) pCat.addEventListener('click', () => { openPopover = openPopover === 'category' ? null : 'category'; renderCatalogStep(); });
+        const pCatClear = document.getElementById('pill-cat-clear');
+        if (pCatClear) pCatClear.addEventListener('click', () => { filterCategory = 'Todas'; openPopover = null; renderCatalogStep(); });
+
+        const resetAllBtn = document.getElementById('btn-reset-filters');
+        if (resetAllBtn) {
+          resetAllBtn.addEventListener('click', () => {
+            filterPrice = 'Todos';
+            filterGender = 'Todos';
+            filterAge = 'Todas';
+            filterCategory = 'Todas';
+            openPopover = null;
+            renderCatalogStep();
+          });
+        }
+
+        const closePopBtn = document.getElementById('close-pop');
+        if (closePopBtn) closePopBtn.addEventListener('click', () => { openPopover = null; renderCatalogStep(); });
+
+        sheetBodyEl.querySelectorAll('[data-set-price]').forEach((b) => {
+          b.addEventListener('click', () => { filterPrice = b.getAttribute('data-set-price'); openPopover = null; renderCatalogStep(); });
         });
-        document.getElementById('flt-cat').addEventListener('change', (e) => {
-          filterCategory = e.target.value;
-          renderCatalogStep();
+        sheetBodyEl.querySelectorAll('[data-set-gender]').forEach((b) => {
+          b.addEventListener('click', () => { filterGender = b.getAttribute('data-set-gender'); openPopover = null; renderCatalogStep(); });
+        });
+        sheetBodyEl.querySelectorAll('[data-set-age]').forEach((b) => {
+          b.addEventListener('click', () => { filterAge = b.getAttribute('data-set-age'); openPopover = null; renderCatalogStep(); });
+        });
+        sheetBodyEl.querySelectorAll('[data-set-cat]').forEach((b) => {
+          b.addEventListener('click', () => { filterCategory = b.getAttribute('data-set-cat'); openPopover = null; renderCatalogStep(); });
         });
 
         document.getElementById('btn-close-finder').addEventListener('click', closeSheet);
@@ -1469,14 +1908,14 @@
             renderConfigureGiftStep({
               title: searchTerm.trim(),
               query: searchTerm.trim(),
-              priceRange: filterPrice !== 'Todos' ? filterPrice : ''
+              priceRange: filterPrice !== 'Todos' ? filterPrice : '0-100'
             });
           });
         }
 
-        sheetBodyEl.querySelectorAll('[data-pick-id]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-pick-id');
+        sheetBodyEl.querySelectorAll('[data-pick-id]').forEach((card) => {
+          card.addEventListener('click', () => {
+            const id = card.getAttribute('data-pick-id');
             const found = AMAZON_CATALOG.find((c) => c.id === id);
             if (found) {
               renderConfigureGiftStep({
@@ -1494,7 +1933,7 @@
 
         openSheet(`
           <h3 class="section-heading">Especificacoes do Presente</h3>
-          <p class="section-desc">Defina tamanho, cor e observacoes para que seu amigo oculto compre exatamente o que voce deseja na Amazon.com.br.</p>
+          <p class="section-desc">Defina tamanho, cor e observacoes. O valor limite combinado da familia e de ate <strong>R$ 100,00</strong>.</p>
 
           <form id="spec-gift-form">
             <div class="form-group">
@@ -1519,7 +1958,7 @@
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="spec-link">Link oficial Amazon.com.br</label>
+              <label class="form-label" for="spec-link">Link oficial Amazon.com.br (ate R$ 100)</label>
               <input class="form-input" type="url" id="spec-link" value="${escapeHTML(defaultLink)}" required />
             </div>
 
@@ -1558,7 +1997,7 @@
             size,
             color,
             specs,
-            priceRange: selected.priceRange || '',
+            priceRange: selected.priceRange || '0-100',
             link
           });
         });
@@ -1689,7 +2128,7 @@
           </div>
           <div class="card card-accent-green">
             <h2 class="section-heading">Participacao no Amigo Oculto</h2>
-            <p class="section-desc">Ola, <strong>${escapeHTML(user.name)}</strong>. Voce deseja participar do sorteio do Amigo Oculto deste Natal?</p>
+            <p class="section-desc">Ola, <strong>${escapeHTML(user.name)}</strong>. Voce deseja participar do sorteio do Amigo Oculto deste Natal (valor limite de ate R$ 100,00)?</p>
 
             <div class="btn-row">
               <button type="button" class="btn btn-outline" id="btn-santa-no">Nao participar</button>
@@ -1717,7 +2156,7 @@
       if (onboardingStep === 2) {
         const listHTML = tempWishlist.length
           ? tempWishlist.map((item, idx) => renderWishlistCardHTML(item, idx)).join('')
-          : `<div class="alert alert-neutral">Nenhum presente adicionado ainda. Use o Localizador Amazon.com.br abaixo ou escreva um item manualmente.</div>`;
+          : `<div class="alert alert-neutral">Nenhum presente adicionado ainda. Abra o Localizador de Presentes abaixo ou escreva um item de ate R$ 100,00.</div>`;
 
         container.innerHTML = `
           <div class="stepper">
@@ -1726,8 +2165,11 @@
             <div class="step-bar"></div>
           </div>
           <div class="card card-accent-red">
-            <h2 class="section-heading">Sua Lista de Presentes</h2>
-            <p class="section-desc">Busque presentes no Localizador Amazon.com.br com filtros de genero, idade e preco, ou escreva o item que voce deseja.</p>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px;">
+              <h2 class="section-heading" style="margin-bottom:0;">Sua Lista de Presentes</h2>
+              <span class="badge badge-green">Ate R$ 100</span>
+            </div>
+            <p class="section-desc">Pesquise presentes da Amazon.com.br no valor maximo de R$ 100,00 ou escreva manualmente o item desejado.</p>
 
             <div id="wish-error" class="alert alert-error hidden"></div>
 
@@ -1736,12 +2178,12 @@
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
-              <span>Abrir Localizador Amazon.com.br</span>
+              <span>Abrir Localizador de Presentes</span>
             </button>
 
             <form id="add-wish-form" style="margin-bottom: 16px; padding-top:12px; border-top:1px solid var(--border);">
               <div class="form-group">
-                <label class="form-label" for="wish-title">Ou escreva um presente manualmente</label>
+                <label class="form-label" for="wish-title">Ou escreva um presente manualmente (ate R$ 100)</label>
                 <input class="form-input" type="text" id="wish-title" placeholder="Ex: Camisa polo tamanho G ou Livro" />
               </div>
               <div class="form-group">
@@ -1778,7 +2220,7 @@
             err.classList.remove('hidden');
             return;
           }
-          tempWishlist.push({ title, link });
+          tempWishlist.push({ title, link, priceRange: '0-100' });
           renderOnboarding(container, user);
         });
 
@@ -2174,7 +2616,10 @@
       if (!state.drawReleased) {
         container.innerHTML = `
           <div class="card card-accent-red">
-            <span class="badge badge-red" style="margin-bottom:10px;">Aguardando liberacao</span>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+              <span class="badge badge-red">Aguardando liberacao</span>
+              <span class="badge badge-green">Limite: ate R$ 100</span>
+            </div>
             <h2 class="section-heading">Sala de Espera do Sorteio</h2>
             <p class="section-desc">Assim que todos da familia se cadastrarem, o administrador vai liberar a roleta para voce realizar o seu sorteio.</p>
 
@@ -2189,7 +2634,7 @@
             </div>
 
             <div style="display:grid; gap:10px;">
-              <button type="button" class="btn btn-red" id="btn-open-finder-tab">Localizador de Presentes Amazon.com.br</button>
+              <button type="button" class="btn btn-red" id="btn-open-finder-tab">Localizador de Presentes (ate R$ 100)</button>
               <button type="button" class="btn btn-outline" id="btn-edit-my-wishlist">Ver ou editar minha lista (${(user.wishlist || []).length})</button>
             </div>
           </div>
@@ -2222,7 +2667,10 @@
           </div>
 
           <div class="card card-accent-green">
-            <h3 class="section-heading">Lista de Desejos de ${escapeHTML(targetName)}</h3>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px;">
+              <h3 class="section-heading" style="margin-bottom:0;">Lista de ${escapeHTML(targetName)}</h3>
+              <span class="badge badge-green">Ate R$ 100</span>
+            </div>
             <p class="section-desc">Apenas voce tem acesso a estas sugestoes. Clique no botao abaixo de cada item para abrir na Amazon.com.br.</p>
 
             ${targetWishlist.length
@@ -2231,7 +2679,7 @@
           </div>
 
           <div style="display:grid; gap:10px;">
-            <button type="button" class="btn btn-red" id="btn-open-finder-tab">Buscar mais presentes na Amazon.com.br</button>
+            <button type="button" class="btn btn-red" id="btn-open-finder-tab">Abrir Localizador de Presentes</button>
             <button type="button" class="btn btn-outline" id="btn-edit-my-wishlist">Atualizar minha propria lista de desejos</button>
           </div>
         `;
@@ -2382,14 +2830,17 @@
           : `<div class="alert alert-neutral">Nenhum item na lista.</div>`;
 
         openSheet(`
-          <h3 class="section-heading">Minha Lista de Presentes</h3>
-          <p class="section-desc">Use o Localizador Amazon.com.br ou adicione itens manualmente para quem tirou voce.</p>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px;">
+            <h3 class="section-heading" style="margin-bottom:0;">Minha Lista de Presentes</h3>
+            <span class="badge badge-green">Ate R$ 100</span>
+          </div>
+          <p class="section-desc">Use o Localizador de Presentes ou adicione itens de ate R$ 100,00 manualmente para quem tirou voce.</p>
 
-          <button type="button" class="btn btn-red" id="sheet-open-amazon" style="margin-bottom:14px;">Buscar no Localizador Amazon.com.br</button>
+          <button type="button" class="btn btn-red" id="sheet-open-amazon" style="margin-bottom:14px;">Abrir Localizador de Presentes</button>
 
           <form id="sheet-wish-form" style="margin-bottom:14px; padding-top:12px; border-top:1px solid var(--border);">
             <div class="form-group">
-              <input class="form-input" type="text" id="sheet-wish-title" placeholder="Ou escreva um presente manualmente" required />
+              <input class="form-input" type="text" id="sheet-wish-title" placeholder="Ou escreva um presente manualmente (ate R$ 100)" required />
             </div>
             <div class="form-group">
               <input class="form-input" type="url" id="sheet-wish-link" placeholder="Link opcional (https://www.amazon.com.br/...)" />
@@ -2417,7 +2868,7 @@
           const t = document.getElementById('sheet-wish-title').value.trim();
           const l = document.getElementById('sheet-wish-link').value.trim();
           if (!t) return;
-          workingList.push({ title: t, link: l });
+          workingList.push({ title: t, link: l, priceRange: '0-100' });
           renderSheetList();
         });
 
