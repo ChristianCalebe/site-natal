@@ -21,20 +21,10 @@
       --red-dark: #991B1B;
       --red-main: #B91C1C;
       --red-light: #FEE2E2;
-      --amz-navy: #131921;
-      --amz-subnav: #232F3E;
-      --amz-orange: #FEBD69;
-      --amz-orange-active: #F3A847;
-      --amz-yellow: #FFD814;
-      --amz-yellow-border: #FCD200;
-      --amz-yellow-active: #F7CA00;
-      --amz-link: #007185;
-      --amz-deal: #CC0C39;
-      --amz-prime: #00A8E1;
       --bg-outer: #E7E2D8;
       --bg-app: #FAF7F2;
       --surface: #FFFFFF;
-      --surface-subtle: #F7F8F8;
+      --surface-subtle: #F3F4F6;
       --border: #D5D9D9;
       --text-primary: #0F1111;
       --text-secondary: #374151;
@@ -51,7 +41,6 @@
       --red-dark: #FCA5A5;
       --red-main: #DC2626;
       --red-light: rgba(185, 28, 28, 0.28);
-      --amz-link: #38BDF8;
       --bg-outer: #090807;
       --bg-app: #141210;
       --surface: #1E1B18;
@@ -188,14 +177,11 @@
       overflow-x: hidden;
       padding: 14px 14px calc(92px + var(--safe-bottom));
       -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
     }
 
     .app-content.no-nav {
       padding-bottom: calc(28px + var(--safe-bottom));
-    }
-
-    .app-content.amazon-mode {
-      padding: 0 0 calc(84px + var(--safe-bottom));
     }
 
     /* Cartoes e Tipografia */
@@ -229,6 +215,44 @@
       color: var(--text-secondary);
       line-height: 1.45;
       margin-bottom: 14px;
+    }
+
+    .divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 16px 0;
+    }
+
+    /* Caixa Instrutiva Passo a Passo */
+    .guide-box {
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-left: 4px solid #F59E0B;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-primary);
+    }
+
+    .guide-box-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .guide-box ol {
+      padding-left: 18px;
+      margin: 0 0 8px 0;
+    }
+
+    .guide-box li {
+      margin-bottom: 2px;
+    }
+
+    .guide-box p {
+      margin: 0;
+      color: var(--text-secondary);
     }
 
     /* Tela de Boas-Vindas / Login */
@@ -293,6 +317,10 @@
       transition: border-color 0.15s ease;
     }
 
+    .form-input::placeholder, .form-textarea::placeholder {
+      color: #9CA3AF;
+    }
+
     .form-input:focus, .form-textarea:focus, .form-select:focus {
       outline: none;
       border-color: #166534;
@@ -342,26 +370,6 @@
       color: #FFFFFF;
     }
 
-    .btn-amz-yellow {
-      background-color: #FFD814;
-      border: 1px solid #FCD200;
-      color: #0F1111;
-      font-weight: 600;
-      border-radius: 99px;
-    }
-
-    .btn-amz-yellow:active {
-      background-color: #F7CA00;
-    }
-
-    .btn-amz-orange {
-      background-color: #FFA41C;
-      border: 1px solid #FF8F00;
-      color: #0F1111;
-      font-weight: 600;
-      border-radius: 99px;
-    }
-
     .btn-outline {
       background-color: var(--surface);
       color: var(--text-primary);
@@ -369,9 +377,9 @@
     }
 
     .btn-sm {
-      min-height: 34px;
+      min-height: 36px;
       font-size: 12.5px;
-      padding: 6px 11px;
+      padding: 6px 12px;
       width: auto;
     }
 
@@ -407,13 +415,7 @@
       background-color: var(--surface-subtle);
       color: var(--text-secondary);
       border: 1px solid var(--border);
-    }
-
-    .alert-store-tip {
-      background-color: var(--surface-subtle);
-      color: var(--text-primary);
-      border: 1px solid var(--border);
-      border-left: 4px solid #FF9900;
+      font-weight: 400;
     }
 
     /* Indicador de Etapas */
@@ -438,427 +440,7 @@
       background-color: #166534;
     }
 
-    /* =====================================================================
-       LOCALIZADOR DE PRESENTES — SOMENTE INFORMACOES (250 ITENS ATE R$ 100)
-       ===================================================================== */
-    .amz-store-wrap {
-      display: flex;
-      flex-direction: column;
-      background-color: var(--bg-app);
-    }
-
-    /* Barra Superior Escura (#131921) */
-    .amz-top-bar {
-      background-color: #131921;
-      padding: 10px 12px 10px;
-      color: #FFFFFF;
-    }
-
-    .amz-brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-    }
-
-    .amz-logo-box {
-      display: inline-flex;
-      align-items: baseline;
-      font-weight: 800;
-      font-size: 17px;
-      letter-spacing: -0.03em;
-      color: #FFFFFF;
-      position: relative;
-      padding-bottom: 4px;
-    }
-
-    .amz-logo-box span.br {
-      font-size: 12px;
-      font-weight: 500;
-      color: #FEBD69;
-      margin-left: 4px;
-    }
-
-    .amz-smile-line {
-      position: absolute;
-      left: 2px;
-      bottom: 0;
-      width: 68px;
-      height: 6px;
-      border-bottom: 2.5px solid #FF9900;
-      border-radius: 50%;
-    }
-
-    .amz-cap-pill {
-      background-color: #232F3E;
-      border: 1px solid #3B4754;
-      color: #FEBD69;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 99px;
-    }
-
-    /* Caixa de Pesquisa */
-    .amz-search-box {
-      display: flex;
-      align-items: stretch;
-      height: 44px;
-      background-color: #FFFFFF;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
-    }
-
-    .amz-search-box:focus-within {
-      box-shadow: 0 0 0 3px #FF9900;
-    }
-
-    .amz-search-input {
-      flex: 1;
-      border: none;
-      background: transparent;
-      color: #0F1111;
-      font-family: inherit;
-      font-size: 16px;
-      padding: 0 12px;
-      min-width: 0;
-    }
-
-    .amz-search-input::placeholder {
-      color: #6B7280;
-      font-size: 13.5px;
-    }
-
-    .amz-search-input:focus {
-      outline: none;
-    }
-
-    .amz-clear-btn {
-      background: none;
-      border: none;
-      color: #565959;
-      padding: 0 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .amz-submit-btn {
-      width: 48px;
-      background-color: #FEBD69;
-      border: none;
-      color: #0F1111;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .amz-submit-btn:active {
-      background-color: #F3A847;
-    }
-
-    /* Sub-barra de Departamentos (#232F3E) */
-    .amz-subnav {
-      background-color: #232F3E;
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .amz-subnav::-webkit-scrollbar {
-      display: none;
-    }
-
-    .amz-dept-chip {
-      background: transparent;
-      border: 1px solid transparent;
-      color: #FFFFFF;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 500;
-      padding: 5px 10px;
-      border-radius: 6px;
-      white-space: nowrap;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .amz-dept-chip.active {
-      border-color: #FFFFFF;
-      background-color: rgba(255, 255, 255, 0.14);
-      font-weight: 700;
-    }
-
-    /* Barra de Status do Catalogo */
-    .amz-location-bar {
-      background-color: #37475A;
-      color: #FFFFFF;
-      padding: 8px 12px;
-      font-size: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .amz-price-strip {
-      background-color: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 9px 12px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .amz-price-strip::-webkit-scrollbar {
-      display: none;
-    }
-
-    .amz-filter-pill {
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 500;
-      padding: 6px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background-color: var(--surface-subtle);
-      color: var(--text-primary);
-      white-space: nowrap;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .amz-filter-pill.selected {
-      background-color: #EDFDFF;
-      border: 1.5px solid #007185;
-      color: #007185;
-      font-weight: 700;
-    }
-
-    [data-theme="dark"] .amz-filter-pill.selected {
-      background-color: rgba(56, 189, 248, 0.16);
-      border-color: #38BDF8;
-      color: #38BDF8;
-    }
-
-    /* Faixa de Aviso para Colar Link da Amazon, Shopee ou TikTok Shop */
-    .amz-universal-banner {
-      margin: 10px 10px 4px;
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid #FF9900;
-      border-radius: 10px;
-      padding: 12px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .amz-results-header {
-      padding: 9px 12px 5px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    /* Grelha de Produtos (Somente Informacoes) */
-    .amz-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      padding: 4px 10px 16px;
-    }
-
-    .amz-card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      transition: border-color 0.15s ease;
-    }
-
-    .amz-card:active {
-      border-color: #FF9900;
-    }
-
-    .amz-card-top-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      padding: 8px 9px 0;
-      min-height: 26px;
-    }
-
-    .amz-dept-label {
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .amz-badge-tag {
-      font-size: 9.5px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 4px;
-      letter-spacing: 0.01em;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .amz-badge-tag.bestseller {
-      background-color: #C7511F;
-      color: #FFFFFF;
-    }
-
-    .amz-badge-tag.deal {
-      background-color: #CC0C39;
-      color: #FFFFFF;
-    }
-
-    .amz-badge-tag.toprated {
-      background-color: #007185;
-      color: #FFFFFF;
-    }
-
-    .amz-badge-tag.dynamic {
-      background-color: #232F3E;
-      color: #FEBD69;
-    }
-
-    .amz-card-body {
-      padding: 7px 9px 10px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 5px;
-    }
-
-    .amz-prod-title {
-      font-size: 13px;
-      font-weight: 600;
-      line-height: 1.35;
-      color: var(--text-primary);
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      min-height: 52px;
-    }
-
-    .amz-rating-row {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11px;
-    }
-
-    .amz-stars {
-      color: #FFA41C;
-      letter-spacing: -0.5px;
-      font-size: 12px;
-    }
-
-    .amz-rev-count {
-      color: var(--amz-link);
-      font-weight: 500;
-    }
-
-    .amz-price-block {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-top: 2px;
-    }
-
-    .amz-price-main {
-      color: var(--text-primary);
-      font-weight: 700;
-      display: inline-flex;
-      align-items: flex-start;
-      line-height: 1;
-    }
-
-    .amz-price-main .sym {
-      font-size: 11px;
-      margin-top: 2px;
-      margin-right: 1px;
-    }
-
-    .amz-price-main .whole {
-      font-size: 19px;
-      letter-spacing: -0.03em;
-    }
-
-    .amz-price-main .cents {
-      font-size: 11px;
-      margin-top: 2px;
-    }
-
-    .amz-price-old {
-      font-size: 11px;
-      color: var(--text-muted);
-      text-decoration: line-through;
-    }
-
-    .amz-prime-row {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .amz-prime-logo {
-      font-weight: 800;
-      font-style: italic;
-      font-size: 11.5px;
-      color: #00A8E1;
-      letter-spacing: -0.02em;
-    }
-
-    .amz-card-cta {
-      margin-top: auto;
-      padding-top: 6px;
-    }
-
-    .amz-mini-add-btn {
-      width: 100%;
-      height: 32px;
-      background-color: #FFD814;
-      border: 1px solid #FCD200;
-      border-radius: 99px;
-      color: #0F1111;
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .amz-mini-add-btn:active {
-      background-color: #F7CA00;
-    }
-
-    /* Lista de Desejos Salva (Somente Informacoes) */
+    /* Lista de Desejos Salva */
     .wish-item {
       display: flex;
       align-items: flex-start;
@@ -901,14 +483,7 @@
       color: #92400E;
     }
 
-    .wish-notes {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      margin-top: 6px;
-      line-height: 1.4;
-    }
-
-    .amazon-cta {
+    .store-link-cta {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -1256,10 +831,6 @@
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .sheet-panel.full-amazon {
-      padding: 0 0 calc(20px + var(--safe-bottom));
-    }
-
     .sheet-backdrop.open .sheet-panel {
       transform: translateY(0);
     }
@@ -1358,353 +929,7 @@
     };
 
     /* =====================================================================
-       3. CATALOGO COM 250 PRODUTOS MAIS BEM AVALIADOS E PROCURADOS (ATE R$ 100)
-       Formato: [titulo, dept, reais, centavos, precoAntigo, selo, avaliacoes, busca]
-       ===================================================================== */
-    const RAW_AMAZON_250 = [
-      // 1. ELETRONICOS (30 itens)
-      ['Fone de Ouvido Sem Fio Bluetooth JBL Tune 520BT Preto', 'Eletrônicos', '94', '90', 'R$ 159,00', 'bestseller', '18.420', 'Fone Bluetooth JBL Tune 520BT'],
-      ['Caixa de Som Bluetooth Portatil JBL Go 3 A Prova Dagua', 'Eletrônicos', '98', '90', 'R$ 149,00', 'bestseller', '22.150', 'Caixa de Som JBL Go 3'],
-      ['Fone Intra-auricular TWS Xiaomi Redmi Buds 6 Play Preto', 'Eletrônicos', '84', '90', 'R$ 119,90', 'bestseller', '14.890', 'Xiaomi Redmi Buds 6 Play'],
-      ['Fone Sem Fio Bluetooth Philips TAT1108BK/00 Preto', 'Eletrônicos', '89', '90', 'R$ 129,90', 'deal', '9.640', 'Fone Bluetooth Philips TAT1108'],
-      ['Fone de Ouvido Com Fio JBL Tune 110 Intra-auricular Preto', 'Eletrônicos', '44', '90', 'R$ 59,90', 'bestseller', '31.200', 'Fone JBL Tune 110'],
-      ['Smart Speaker Echo Pop Compacto com Alexa (Oferta Relampago)', 'Eletrônicos', '99', '90', 'R$ 349,00', 'deal', '42.800', 'Echo Pop Alexa'],
-      ['Fire TV Stick Lite Streaming Full HD com Controle Alexa', 'Eletrônicos', '99', '00', 'R$ 299,00', 'deal', '38.500', 'Fire TV Stick Lite'],
-      ['Mouse Sem Fio Logitech M170 Plug and Play Preto', 'Eletrônicos', '59', '90', 'R$ 79,90', 'bestseller', '24.300', 'Mouse Sem Fio Logitech M170'],
-      ['Mouse Sem Fio Silencioso Logitech M280 Ergonomico Preto', 'Eletrônicos', '89', '90', 'R$ 119,90', 'toprated', '16.720', 'Mouse Logitech M280'],
-      ['Teclado USB Com Fio Logitech K120 Resistente a Respingos', 'Eletrônicos', '69', '90', 'R$ 89,90', 'bestseller', '19.450', 'Teclado Logitech K120'],
-      ['Carregador Portatil Power Bank 10000mAh Carregamento Rapido', 'Eletrônicos', '79', '90', 'R$ 109,90', 'bestseller', '15.320', 'Power Bank 10000mAh'],
-      ['Carregador de Parede Turbo USB-C 20W Homologado Anatel', 'Eletrônicos', '49', '90', 'R$ 69,90', 'bestseller', '12.840', 'Carregador Turbo USB-C 20W'],
-      ['Cabo USB-C Trancado Nylon Reforcado Baseus 100W 2 Metros', 'Eletrônicos', '34', '90', 'R$ 49,90', 'toprated', '11.920', 'Cabo USB-C Baseus 2m'],
-      ['Cabo Lightning Certificado MFi Nylon 2m Carregamento Rapido', 'Eletrônicos', '42', '90', 'R$ 59,90', 'deal', '8.760', 'Cabo Lightning Nylon 2m'],
-      ['Lampada Inteligente Smart Wi-Fi RGB Positivo Casa Inteligente', 'Eletrônicos', '44', '90', 'R$ 69,90', 'bestseller', '27.410', 'Lampada Inteligente Positivo Wi-Fi'],
-      ['Tomada Inteligente Smart Plug Wi-Fi 10A Medidor Consumo Alexa', 'Eletrônicos', '54', '90', 'R$ 79,90', 'bestseller', '18.900', 'Tomada Inteligente Wi-Fi Alexa'],
-      ['Controle Universal Infravermelho Smart Wi-Fi Positivo', 'Eletrônicos', '64', '90', 'R$ 89,90', 'deal', '13.540', 'Controle Universal Smart Positivo'],
-      ['Pen Drive SanDisk Cruzer Blade 64GB USB 2.0 Preto', 'Eletrônicos', '36', '90', 'R$ 49,90', 'bestseller', '34.600', 'Pen Drive SanDisk 64GB'],
-      ['Pen Drive SanDisk Ultra Flair 128GB USB 3.0 Alta Velocidade', 'Eletrônicos', '64', '90', 'R$ 89,90', 'bestseller', '21.800', 'Pen Drive SanDisk 128GB USB 3.0'],
-      ['Cartao de Memoria MicroSD SanDisk Ultra 64GB Classe 10', 'Eletrônicos', '44', '90', 'R$ 64,90', 'bestseller', '29.300', 'Cartao MicroSD SanDisk 64GB'],
-      ['Cartao de Memoria MicroSD SanDisk Ultra 128GB 100MB/s', 'Eletrônicos', '69', '90', 'R$ 99,90', 'toprated', '25.100', 'Cartao MicroSD SanDisk 128GB'],
-      ['Filtro de Linha Protetor Eletrico iClamper Energia 5 Tomadas', 'Eletrônicos', '59', '90', 'R$ 79,90', 'bestseller', '36.700', 'Filtro de Linha iClamper Energia 5'],
-      ['Smartwatch Relogio Inteligente Esportivo Monitor Cardiaco IP68', 'Eletrônicos', '96', '90', 'R$ 149,00', 'deal', '9.430', 'Smartwatch Relogio Inteligente IP68'],
-      ['Pulseira Inteligente Xiaomi Smart Band 8 Active Preta', 'Eletrônicos', '99', '90', 'R$ 159,00', 'bestseller', '14.210', 'Xiaomi Smart Band 8 Active'],
-      ['Suporte Articulado de Mesa Aluminio para Celular e Tablet', 'Eletrônicos', '34', '90', 'R$ 49,90', 'toprated', '8.120', 'Suporte Mesa Celular Aluminio'],
-      ['Ring Light Iluminador LED 10 Polegadas com Tripe de Mesa', 'Eletrônicos', '49', '90', 'R$ 74,90', 'deal', '10.450', 'Ring Light 10 Polegadas Tripe'],
-      ['Microfone de Lapela Sem Fio Duplo Plug and Play USB-C', 'Eletrônicos', '58', '90', 'R$ 89,90', 'deal', '6.890', 'Microfone Lapela Sem Fio USB-C'],
-      ['Hub Adaptador USB 3.0 com 4 Portas Alta Velocidade Slim', 'Eletrônicos', '32', '90', 'R$ 45,90', 'toprated', '9.340', 'Hub USB 3.0 4 Portas'],
-      ['Adaptador Receptor Bluetooth 5.3 USB para PC e Notebook', 'Eletrônicos', '29', '90', 'R$ 42,90', 'bestseller', '11.200', 'Adaptador Bluetooth 5.3 USB'],
-      ['Mini Ventilador Portatil Recarregavel USB Silencioso de Mesa', 'Eletrônicos', '38', '90', 'R$ 54,90', 'deal', '7.650', 'Mini Ventilador Portatil USB'],
-
-      // 2. LIVROS (30 itens)
-      ['Livro Habitos Atomicos: Um Metodo Facil e Comprovado', 'Livros', '44', '90', 'R$ 64,90', 'bestseller', '48.950', 'Livro Habitos Atomicos James Clear'],
-      ['Livro A Biblioteca da Meia-Noite - Matt Haig', 'Livros', '39', '90', 'R$ 59,90', 'bestseller', '35.400', 'Livro A Biblioteca da Meia-Noite'],
-      ['Livro E Assim que Acaba - Colleen Hoover', 'Livros', '37', '90', 'R$ 54,90', 'bestseller', '41.200', 'Livro E Assim que Acaba'],
-      ['Livro O Homem Mais Rico da Babilonia - George S. Clason', 'Livros', '24', '90', 'R$ 39,90', 'bestseller', '52.100', 'Livro O Homem Mais Rico da Babilonia'],
-      ['Livro A Psicologia Financeira - Morgan Housel', 'Livros', '39', '90', 'R$ 59,90', 'bestseller', '33.800', 'Livro A Psicologia Financeira'],
-      ['Livro Cafe com Deus Pai - Porcoes Diarias de Transformacao', 'Livros', '49', '90', 'R$ 69,90', 'bestseller', '29.400', 'Livro Cafe com Deus Pai'],
-      ['Livro Tudo e Rio - Carla Madeira', 'Livros', '42', '90', 'R$ 59,90', 'toprated', '24.600', 'Livro Tudo e Rio Carla Madeira'],
-      ['Livro O Pequeno Principe Edicao Luxo Capa Dura', 'Livros', '22', '90', 'R$ 34,90', 'bestseller', '39.800', 'Livro O Pequeno Principe Capa Dura'],
-      ['Livro A Empregada - Freida McFadden Thriller Psicologico', 'Livros', '39', '90', 'R$ 59,90', 'bestseller', '27.300', 'Livro A Empregada Freida McFadden'],
-      ['Livro Verity - Colleen Hoover Suspense', 'Livros', '38', '90', 'R$ 54,90', 'bestseller', '31.900', 'Livro Verity Colleen Hoover'],
-      ['Livro O Massacre da Familia Hope - Riley Sager', 'Livros', '38', '57', 'R$ 69,90', 'deal', '8.410', 'Livro O Massacre da Familia Hope'],
-      ['Livro Jantar Secreto - Raphael Montes', 'Livros', '34', '90', 'R$ 59,90', 'deal', '14.910', 'Livro Jantar Secreto Raphael Montes'],
-      ['Livro A Hora da Estrela - Clarice Lispector', 'Livros', '29', '03', 'R$ 44,90', 'toprated', '16.760', 'Livro A Hora da Estrela Clarice Lispector'],
-      ['Livro 1984 - George Orwell Edicao Especial', 'Livros', '26', '90', 'R$ 44,90', 'bestseller', '37.200', 'Livro 1984 George Orwell'],
-      ['Livro A Revolucao dos Bichos - George Orwell', 'Livros', '19', '90', 'R$ 32,90', 'bestseller', '44.500', 'Livro A Revolucao dos Bichos'],
-      ['Livro Sapiens: Uma Breve Historia da Humanidade', 'Livros', '54', '90', 'R$ 79,90', 'toprated', '28.900', 'Livro Sapiens Yuval Noah Harari'],
-      ['Livro Mindset: A Nova Psicologia do Sucesso - Carol Dweck', 'Livros', '44', '90', 'R$ 64,90', 'toprated', '22.400', 'Livro Mindset Carol Dweck'],
-      ['Livro Comece pelo Porque - Simon Sinek', 'Livros', '39', '90', 'R$ 59,90', 'toprated', '19.800', 'Livro Comece pelo Porque'],
-      ['Livro Os Segredos da Mente Milionaria - T. Harv Eker', 'Livros', '32', '90', 'R$ 49,90', 'bestseller', '43.100', 'Livro Os Segredos da Mente Milionaria'],
-      ['Livro Pai Rico Pai Pobre - Robert T. Kiyosaki', 'Livros', '44', '90', 'R$ 64,90', 'bestseller', '46.700', 'Livro Pai Rico Pai Pobre'],
-      ['Livro Como Fazer Amigos e Influenciar Pessoas - Dale Carnegie', 'Livros', '39', '90', 'R$ 59,90', 'bestseller', '38.400', 'Livro Como Fazer Amigos e Influenciar Pessoas'],
-      ['Livro Essencialismo: A Disciplinada Busca por Menos', 'Livros', '38', '90', 'R$ 59,90', 'toprated', '21.600', 'Livro Essencialismo Greg McKeown'],
-      ['Livro O Poder do Habito - Charles Duhigg', 'Livros', '46', '90', 'R$ 69,90', 'bestseller', '34.200', 'Livro O Poder do Habito'],
-      ['Livro A Sutil Arte de Ligar o Foda-se - Mark Manson', 'Livros', '34', '90', 'R$ 49,90', 'bestseller', '40.800', 'Livro A Sutil Arte de Ligar o Foda-se'],
-      ['Livro Torto Arado - Itamar Vieira Junior', 'Livros', '44', '90', 'R$ 64,90', 'toprated', '23.900', 'Livro Torto Arado'],
-      ['Livro Capitaes da Areia - Jorge Amado', 'Livros', '36', '90', 'R$ 54,90', 'toprated', '18.500', 'Livro Capitaes da Areia'],
-      ['Livro Dom Casmurro - Machado de Assis Edicao Comentada', 'Livros', '24', '90', 'R$ 39,90', 'toprated', '20.100', 'Livro Dom Casmurro'],
-      ['Livro Harry Potter e a Pedra Filosofal Capa Dura', 'Livros', '42', '90', 'R$ 59,90', 'bestseller', '36.900', 'Livro Harry Potter e a Pedra Filosofal'],
-      ['Livro O Hobbit - J.R.R. Tolkien Capa Dura com Poster', 'Livros', '49', '90', 'R$ 69,90', 'toprated', '29.700', 'Livro O Hobbit Capa Dura'],
-      ['Box Sherlock Holmes 4 Volumes Arthur Conan Doyle', 'Livros', '64', '90', 'R$ 99,90', 'deal', '19.300', 'Box Sherlock Holmes 4 Volumes'],
-
-      // 3. BELEZA (25 itens)
-      ['Locao Hidratante Corporal e Facial CeraVe 473ml', 'Beleza', '84', '90', 'R$ 109,90', 'bestseller', '32.400', 'Locao Hidratante CeraVe 473ml'],
-      ['Gel Hidratante Facial Neutrogena Hydro Boost Water Gel 50g', 'Beleza', '59', '90', 'R$ 79,90', 'bestseller', '28.700', 'Neutrogena Hydro Boost Water Gel'],
-      ['Gel de Limpeza Facial La Roche-Posay Effaclar Concentrado 150g', 'Beleza', '64', '90', 'R$ 84,90', 'bestseller', '24.900', 'La Roche-Posay Effaclar Gel'],
-      ['Serum Facial Principia Mix-01 Niacinamida + Zinco 30ml', 'Beleza', '54', '00', 'R$ 69,90', 'bestseller', '19.800', 'Serum Principia Mix-01'],
-      ['Serum Principia Acido Hialuronico + Vitamina B5 30ml', 'Beleza', '59', '00', 'R$ 74,90', 'toprated', '17.400', 'Serum Principia Acido Hialuronico'],
-      ['Agua Micelar Bioderma Sensibio H2O Pele Sensivel 250ml', 'Beleza', '69', '90', 'R$ 89,90', 'toprated', '16.200', 'Bioderma Sensibio H2O 250ml'],
-      ['Protetor Solar Facial Nivea Sun Toque Seco Antissinais FPS 60', 'Beleza', '44', '90', 'R$ 62,90', 'bestseller', '26.500', 'Protetor Solar Nivea Sun FPS 60'],
-      ['Escova Secadora Britania Soft BEC02 1200W Ions Tourmaline', 'Beleza', '79', '90', 'R$ 149,90', 'deal', '38.900', 'Escova Secadora Britania Soft'],
-      ['Escova Secadora Mondial Golden Rose ES-02 1200W Bivolt', 'Beleza', '89', '90', 'R$ 139,90', 'bestseller', '29.400', 'Escova Secadora Mondial Golden Rose'],
-      ['Prancha Chapinha de Cabelo Taiff Ceramica Bivolt 180 Graus', 'Beleza', '94', '90', 'R$ 129,90', 'bestseller', '22.800', 'Prancha Chapinha Taiff Ceramica'],
-      ['Aparador de Pelos Philips OneBlade QP1424/10 a Prova Dagua', 'Beleza', '98', '90', 'R$ 139,90', 'bestseller', '31.600', 'Philips OneBlade QP1424'],
-      ['Kit Barba e Pos-Barba Refrescante Espuma + Balsamo', 'Beleza', '46', '90', 'R$ 64,90', 'toprated', '7.640', 'Kit Barba e Pos Barba'],
-      ['Kit Pinceis de Maquiagem Profissional 12 Pecas com Estojo', 'Beleza', '39', '90', 'R$ 59,90', 'bestseller', '14.120', 'Kit Pinceis Maquiagem Profissional'],
-      ['Mascara de Cilios Maybelline Lash Sensational Sky High', 'Beleza', '64', '90', 'R$ 84,90', 'bestseller', '21.300', 'Mascara Cilios Maybelline Sky High'],
-      ['Lip Oil Gloss Hidratante Labial Frutas Vermelhas', 'Beleza', '34', '90', 'R$ 46,90', 'bestseller', '15.800', 'Lip Oil Hidratante Labial'],
-      ['Deo Colonia Body Splash Perfumado 200ml Fragrancia Floral', 'Beleza', '69', '90', 'R$ 89,90', 'toprated', '9.980', 'Body Splash Perfume 200ml'],
-      ['Desodorante Colonia Masculino 100ml Amadeirado Intenso', 'Beleza', '79', '90', 'R$ 109,90', 'deal', '11.400', 'Perfume Colonia Masculino 100ml'],
-      ['Oleo Capilar LOreal Paris Elseve Oleo Extraordinario 100ml', 'Beleza', '38', '90', 'R$ 54,90', 'bestseller', '34.700', 'Elseve Oleo Extraordinario 100ml'],
-      ['Mascara Capilar Lola Cosmetics Morte Subita Hidratacao 450g', 'Beleza', '42', '90', 'R$ 59,90', 'bestseller', '27.900', 'Lola Cosmetics Morte Subita 450g'],
-      ['Kit Cronograma Capilar Completo Hidratacao Nutricao Reconstrucao', 'Beleza', '68', '90', 'R$ 94,90', 'deal', '13.200', 'Kit Cronograma Capilar'],
-      ['Esfoliante Corporal Hidratante Pessegueira e Vitamina E 300g', 'Beleza', '29', '90', 'R$ 39,90', 'bestseller', '18.600', 'Esfoliante Corporal 300g'],
-      ['Kit 3 Hidratantes Labiais Carmed Fini Sabores Sortidos', 'Beleza', '49', '90', 'R$ 69,90', 'bestseller', '23.500', 'Kit Carmed Fini 3 Unidades'],
-      ['Creme Hidratante para Maos Karite Nutricao Intensa 75ml', 'Beleza', '44', '90', 'R$ 59,90', 'toprated', '8.900', 'Creme para Maos Karite'],
-      ['Kit Manicure e Pedicure Inox Mundial 5 Pecas com Estojo', 'Beleza', '48', '90', 'R$ 64,90', 'toprated', '12.400', 'Kit Manicure Mundial Inox'],
-      ['Massageador Facial Pedra Jade e Gua Sha Quartzo Rosa', 'Beleza', '28', '90', 'R$ 39,90', 'deal', '9.120', 'Massageador Facial Gua Sha'],
-
-      // 4. CASA E COZINHA (30 itens)
-      ['Copo Termico de Cerveja e Cafe Inox com Tampa 473ml', 'Casa e Cozinha', '59', '90', 'R$ 89,90', 'bestseller', '29.400', 'Copo Termico Inox 473ml'],
-      ['Garrafa Termica Inox Parede Dupla 750ml Conserva Gelado 24h', 'Casa e Cozinha', '64', '90', 'R$ 89,90', 'bestseller', '18.700', 'Garrafa Termica Inox 750ml'],
-      ['Cafeteira Prensa Francesa Vidro Borossilicato e Inox 600ml', 'Casa e Cozinha', '62', '90', 'R$ 84,90', 'toprated', '14.920', 'Cafeteira Prensa Francesa 600ml'],
-      ['Mini Mixer Batedor Portatil Espumador de Leite e Cafe', 'Casa e Cozinha', '24', '90', 'R$ 34,90', 'bestseller', '21.300', 'Mini Mixer Espumador Cafe'],
-      ['Conjunto 6 Potes Hermeticos Mantimentos Cozinha Organizadora', 'Casa e Cozinha', '68', '90', 'R$ 89,90', 'bestseller', '19.310', 'Conjunto Potes Hermeticos Cozinha'],
-      ['Mini Processador Triturador Eletrico de Alimentos USB 250ml', 'Casa e Cozinha', '34', '90', 'R$ 49,90', 'bestseller', '25.600', 'Mini Processador Eletrico USB'],
-      ['Jogo de Facas Tramontina Plenus 6 Pecas Inox Cabo Preto', 'Casa e Cozinha', '54', '90', 'R$ 74,90', 'bestseller', '31.800', 'Jogo de Facas Tramontina Plenus'],
-      ['Frigideira Antiaderente Tramontina Loreto 24cm Vermelha', 'Casa e Cozinha', '59', '90', 'R$ 79,90', 'bestseller', '24.500', 'Frigideira Tramontina Loreto 24cm'],
-      ['Forma Cesto de Silicone Reutilizavel para Air Fryer 20cm', 'Casa e Cozinha', '26', '90', 'R$ 38,90', 'bestseller', '28.900', 'Forma Silicone Air Fryer'],
-      ['Kit 12 Utensilios de Cozinha Silicone Cabo Madeira com Suporte', 'Casa e Cozinha', '69', '90', 'R$ 99,90', 'deal', '17.400', 'Kit Utensilios Silicone 12 Pecas'],
-      ['Balanca Digital de Cozinha Alta Precisao 1g ate 10kg', 'Casa e Cozinha', '24', '90', 'R$ 34,90', 'bestseller', '33.200', 'Balanca Digital Cozinha 10kg'],
-      ['Luminaria de Mesa Articulada LED Touch 3 Niveis de Brilho', 'Casa e Cozinha', '42', '90', 'R$ 64,90', 'deal', '11.920', 'Luminaria de Mesa LED Touch'],
-      ['Luminaria Lua Cheia 3D Touch 16 Cores Controle Remoto', 'Casa e Cozinha', '48', '90', 'R$ 69,90', 'toprated', '14.600', 'Luminaria Lua Cheia 3D'],
-      ['Umidificador de Ar Ultrassonico Aromatizador Difusor LED', 'Casa e Cozinha', '54', '90', 'R$ 79,90', 'bestseller', '19.800', 'Umidificador Aromatizador Ultrassonico'],
-      ['Vela Aromatica Perfumada em Pote de Vidro Baunilha e Canela', 'Casa e Cozinha', '28', '90', 'R$ 39,90', 'toprated', '8.190', 'Vela Aromatica Perfumada Vidro'],
-      ['Kit Difusor de Aromas Varetas Capim Limao + Home Spray', 'Casa e Cozinha', '49', '90', 'R$ 69,90', 'toprated', '7.430', 'Kit Difusor Aromas Capim Limao'],
-      ['Kit 4 Capas de Almofada Decorativas Veludo Macio 45x45cm', 'Casa e Cozinha', '46', '90', 'R$ 64,90', 'bestseller', '15.050', 'Kit 4 Capas de Almofada Veludo'],
-      ['Manta Cobertor Microfibra Casal Toque Macio Antialergica', 'Casa e Cozinha', '49', '90', 'R$ 69,90', 'bestseller', '22.100', 'Manta Microfibra Casal'],
-      ['Travesseiro Viscoelastico Nasa Antiacaro Capa Lavavel', 'Casa e Cozinha', '58', '90', 'R$ 79,90', 'bestseller', '26.400', 'Travesseiro Nasa Viscoelastico'],
-      ['Jogo de Lencol Casal 4 Pecas Micropercal 300 Fios com Elastico', 'Casa e Cozinha', '69', '90', 'R$ 94,90', 'deal', '18.900', 'Jogo de Lencol Casal 300 Fios'],
-      ['Toalha de Banho Gigante 100% Algodao Fio Penteado Macia', 'Casa e Cozinha', '44', '90', 'R$ 59,90', 'toprated', '16.700', 'Toalha de Banho Gigante Algodao'],
-      ['Organizador de Maquiagem e Cosmeticos Acrilico Giratorio 360', 'Casa e Cozinha', '54', '90', 'R$ 74,90', 'toprated', '12.300', 'Organizador Maquiagem Giratorio'],
-      ['Kit 20 Cabides de Veludo Slim Antideslizante Preto', 'Casa e Cozinha', '42', '90', 'R$ 58,90', 'bestseller', '27.800', 'Kit 20 Cabides de Veludo'],
-      ['Tapete Antiderrapante Absorvente de Banheiro Secagem Rapida', 'Casa e Cozinha', '32', '90', 'R$ 44,90', 'bestseller', '14.500', 'Tapete Absorvente Banheiro'],
-      ['Lixeira Inox 5 Litros com Pedal e Balde Interno Removivel', 'Casa e Cozinha', '64', '90', 'R$ 84,90', 'toprated', '13.900', 'Lixeira Inox 5 Litros Pedal'],
-      ['Porta Temperos Giratorio Inox com 12 Potes de Vidro', 'Casa e Cozinha', '79', '90', 'R$ 109,90', 'deal', '16.200', 'Porta Temperos Giratorio 12 Potes'],
-      ['Caneca Termica de Inox com Tampa Vedacao 450ml Cafe e Cha', 'Casa e Cozinha', '49', '90', 'R$ 64,90', 'toprated', '11.180', 'Caneca Termica Inox 450ml'],
-      ['Garrafa Termica para Cafe Invicta 1 Litro Bico Antigotas', 'Casa e Cozinha', '52', '90', 'R$ 69,90', 'bestseller', '23.400', 'Garrafa Termica Invicta 1 Litro'],
-      ['Kit 5 Panos de Prato Atoalhados 100% Algodao Alta Absorcao', 'Casa e Cozinha', '29', '90', 'R$ 39,90', 'bestseller', '19.700', 'Kit Panos de Prato Atoalhados'],
-      ['Espelho de Mesa LED Camarim Touch Rotacao 180 Graus', 'Casa e Cozinha', '44', '90', 'R$ 62,90', 'deal', '9.840', 'Espelho de Mesa LED Camarim'],
-
-      // 5. MODA (22 itens)
-      ['Mochila Executiva Impermeavel para Notebook ate 15.6 Polegadas', 'Moda', '84', '90', 'R$ 119,90', 'bestseller', '18.730', 'Mochila Executiva Impermeavel Notebook'],
-      ['Bolsa Transversal Tiracolo Feminina Compacta Uso Diario', 'Moda', '69', '90', 'R$ 94,90', 'toprated', '11.200', 'Bolsa Transversal Feminina'],
-      ['Necessaire Organizadora de Viagem Impermeavel com Gancho', 'Moda', '38', '90', 'R$ 54,90', 'bestseller', '16.400', 'Necessaire Organizadora Viagem'],
-      ['Carteira Masculina Couro Legitimo Slim Porta Cartoes e CNH', 'Moda', '58', '90', 'R$ 79,90', 'bestseller', '14.140', 'Carteira Masculina Couro Slim'],
-      ['Carteira Feminina Compacta Ziper Porta Cartoes e Moedas', 'Moda', '44', '90', 'R$ 59,90', 'toprated', '9.850', 'Carteira Feminina Porta Cartoes'],
-      ['Oculos de Sol Polarizado Classico Protecao UV400 Unissex', 'Moda', '64', '90', 'R$ 89,90', 'bestseller', '15.310', 'Oculos de Sol Polarizado UV400'],
-      ['Oculos de Sol Aviador Armacao Metal Lentes Polarizadas', 'Moda', '69', '90', 'R$ 94,90', 'toprated', '8.760', 'Oculos de Sol Aviador Polarizado'],
-      ['Relogio Digital Casio Vintage Classico Resistente a Agua', 'Moda', '98', '90', 'R$ 139,90', 'bestseller', '28.900', 'Relogio Casio Vintage'],
-      ['Camiseta Basica Masculina Hering 100% Algodao Conforto', 'Moda', '49', '90', 'R$ 64,90', 'bestseller', '31.400', 'Camiseta Basica Hering Algodao'],
-      ['Kit 3 Camisetas Basicas Algodao Cores Neutras Dia a Dia', 'Moda', '79', '90', 'R$ 109,90', 'deal', '19.200', 'Kit 3 Camisetas Basicas Algodao'],
-      ['Bone Aba Curva Esportivo Ajustavel Unissex 100% Algodao', 'Moda', '39', '90', 'R$ 54,90', 'bestseller', '12.120', 'Bone Aba Curva Ajustavel'],
-      ['Kit 6 Pares de Meias Esportivas Lupo Cano Curto Algodao', 'Moda', '44', '90', 'R$ 59,90', 'bestseller', '26.400', 'Kit 6 Pares Meias Lupo'],
-      ['Chinelo Havaianas Top Classico Unissex Solado Borracha', 'Moda', '34', '90', 'R$ 44,90', 'bestseller', '39.800', 'Chinelo Havaianas Top'],
-      ['Chinelo Havaianas Slim Feminino Tiras Finas', 'Moda', '39', '90', 'R$ 49,90', 'bestseller', '34.100', 'Chinelo Havaianas Slim'],
-      ['Cinto Masculino Social e Casual Couro Dupla Face Fivela Giratoria', 'Moda', '54', '90', 'R$ 74,90', 'toprated', '10.600', 'Cinto Masculino Couro Dupla Face'],
-      ['Pochete Esportiva Impermeavel Slim Corrida e Viagem', 'Moda', '34', '90', 'R$ 48,90', 'bestseller', '13.900', 'Pochete Esportiva Impermeavel'],
-      ['Guarda-Chuva Automatico Reforcado Contra Vento Compacto', 'Moda', '49', '90', 'R$ 69,90', 'bestseller', '17.800', 'Guarda-Chuva Automatico Reforcado'],
-      ['Touca Gorro de Trico Forrado Pelucia Inverno Unissex', 'Moda', '29', '90', 'R$ 39,90', 'toprated', '8.450', 'Touca Gorro Trico Forrado'],
-      ['Kit 3 Cuecas Boxer Lupo Algodao com Elastano Sem Costura', 'Moda', '69', '90', 'R$ 89,90', 'bestseller', '24.700', 'Kit 3 Cuecas Boxer Lupo'],
-      ['Conjunto Pijama Curto Feminino Malha Macia Algodao', 'Moda', '59', '90', 'R$ 79,90', 'toprated', '11.300', 'Conjunto Pijama Curto Algodao'],
-      ['Bolsa Shoulder Bag Transversal Urbana Impermeavel', 'Moda', '48', '90', 'R$ 64,90', 'deal', '9.120', 'Shoulder Bag Transversal'],
-      ['Porta Passaporte e Organizador de Documentos RFID Viagem', 'Moda', '32', '90', 'R$ 44,90', 'toprated', '7.890', 'Porta Passaporte RFID'],
-
-      // 6. ESPORTE E LAZER (20 itens)
-      ['Garrafa Termica Inox Parede Dupla 500ml Conserva 24h', 'Esporte e Lazer', '54', '90', 'R$ 79,90', 'bestseller', '18.190', 'Garrafa Termica Inox 500ml'],
-      ['Garrafa Squeeze Motivacional 2 Litros com Canudo e Alca', 'Esporte e Lazer', '34', '90', 'R$ 49,90', 'bestseller', '21.190', 'Garrafa Squeeze 2 Litros'],
-      ['Kit 5 Faixas Elasticas Mini Band Exercicios Funcional', 'Esporte e Lazer', '26', '90', 'R$ 39,90', 'bestseller', '19.210', 'Kit Mini Band Faixas Elasticas'],
-      ['Tapete de Yoga e Pilates Antiderrapante EVA 6mm com Alca', 'Esporte e Lazer', '49', '90', 'R$ 69,90', 'bestseller', '16.730', 'Tapete de Yoga Antiderrapante'],
-      ['Corda de Pular Profissional Rolamento Aco Academia Treino', 'Esporte e Lazer', '24', '90', 'R$ 34,90', 'bestseller', '15.580', 'Corda de Pular Rolamento Academia'],
-      ['Roda Abdominal Exercicios Core com Tapete Apoio Joelho', 'Esporte e Lazer', '39', '90', 'R$ 54,90', 'toprated', '12.400', 'Roda Abdominal Exercicios'],
-      ['Par de Halteres Emborrachados 2kg Academia Casa', 'Esporte e Lazer', '58', '90', 'R$ 79,90', 'bestseller', '14.300', 'Par de Halteres Emborrachados 2kg'],
-      ['Luva de Academia Musculacao Neoprene Antiderrapante', 'Esporte e Lazer', '29', '90', 'R$ 39,90', 'toprated', '11.800', 'Luva Academia Musculacao'],
-      ['Coqueteleira Shaker Academia 600ml com Mola Misturadora', 'Esporte e Lazer', '22', '90', 'R$ 32,90', 'bestseller', '17.600', 'Coqueteleira Shaker 600ml'],
-      ['Bola de Futebol de Campo Penalty S11 R2 Costurada', 'Esporte e Lazer', '79', '90', 'R$ 109,90', 'bestseller', '13.900', 'Bola de Futebol Penalty'],
-      ['Bola de Volei Oficial Penalty MG 3600 Macia', 'Esporte e Lazer', '84', '90', 'R$ 114,90', 'toprated', '10.200', 'Bola de Volei Penalty'],
-      ['Kit Raquetes de Frescobol Madeira Reforcada + Bola', 'Esporte e Lazer', '54', '90', 'R$ 74,90', 'toprated', '8.760', 'Kit Raquetes Frescobol'],
-      ['Oculos de Natacao Speedo Antiembaçante Protecao UV', 'Esporte e Lazer', '49', '90', 'R$ 69,90', 'bestseller', '16.500', 'Oculos de Natacao Speedo'],
-      ['Kit 11 Pecas Faixas Elasticas Extensor Tubo Musculacao', 'Esporte e Lazer', '64', '90', 'R$ 89,90', 'deal', '14.800', 'Kit Faixas Elasticas Extensor'],
-      ['Par de Munhequeiras Elasticas Crossfit e Musculacao', 'Esporte e Lazer', '34', '90', 'R$ 46,90', 'toprated', '9.340', 'Munhequeira Crossfit Musculacao'],
-      ['Par de Caneleiras de Peso 2kg Treino Pernas e Gluteos', 'Esporte e Lazer', '48', '90', 'R$ 64,90', 'toprated', '10.900', 'Caneleira de Peso 2kg'],
-      ['Lanterna Tatica LED Alta Potencia Recarregavel USB', 'Esporte e Lazer', '36', '90', 'R$ 49,90', 'bestseller', '18.400', 'Lanterna Tatica LED Recarregavel'],
-      ['Canivete Multifuncional Inox 11 Funcoes Camping e Pesca', 'Esporte e Lazer', '38', '90', 'R$ 52,90', 'toprated', '11.200', 'Canivete Multifuncional Inox'],
-      ['Bolsa Termica Marmita Fitness 8 Litros Impermeavel', 'Esporte e Lazer', '44', '90', 'R$ 59,90', 'bestseller', '15.700', 'Bolsa Termica Marmita Fitness'],
-      ['Bomba de Encher Pneu de Bicicleta e Bola Portatil com Manometro', 'Esporte e Lazer', '46', '90', 'R$ 62,90', 'toprated', '9.650', 'Bomba Encher Pneu Bicicleta'],
-
-      // 7. BRINQUEDOS (20 itens)
-      ['Jogo de Cartas UNO Original Mattel Familia e Amigos', 'Brinquedos', '22', '90', 'R$ 29,90', 'bestseller', '44.100', 'Jogo de Cartas UNO Mattel'],
-      ['Jogo de Tabuleiro Perfil 7 Grow Perguntas e Dicas', 'Brinquedos', '79', '90', 'R$ 109,90', 'bestseller', '16.430', 'Jogo Perfil 7 Grow'],
-      ['Jogo de Tabuleiro Imagem & Acao Grow Familia', 'Brinquedos', '84', '90', 'R$ 114,90', 'bestseller', '14.800', 'Jogo Imagem e Acao Grow'],
-      ['Jogo de Tabuleiro Detetive Estrela Classico Investigacao', 'Brinquedos', '74', '90', 'R$ 99,90', 'bestseller', '19.200', 'Jogo Detetive Estrela'],
-      ['Jogo Banco Imobiliario Junior Estrela Familia', 'Brinquedos', '69', '90', 'R$ 94,90', 'toprated', '13.500', 'Jogo Banco Imobiliario Junior'],
-      ['Jogo de Tabuleiro War Grow Estrategia (Oferta)', 'Brinquedos', '89', '90', 'R$ 129,90', 'deal', '21.700', 'Jogo War Grow'],
-      ['Jogo de Cartas Dobble Galapagos Agilidade Visual', 'Brinquedos', '68', '90', 'R$ 89,90', 'toprated', '15.900', 'Jogo Dobble Galapagos'],
-      ['Cubo Magico Profissional 3x3x3 Speed Sem Adesivos', 'Brinquedos', '29', '90', 'R$ 39,90', 'bestseller', '22.400', 'Cubo Magico Profissional 3x3'],
-      ['Kit 5 Carrinhos Hot Wheels Metal Sortidos Mattel', 'Brinquedos', '49', '90', 'R$ 64,90', 'bestseller', '28.910', 'Kit 5 Carrinhos Hot Wheels'],
-      ['Pista Hot Wheels Desafio Loop Radical com 1 Carrinho', 'Brinquedos', '69', '90', 'R$ 94,90', 'deal', '12.800', 'Pista Hot Wheels Loop'],
-      ['LEGO Classic Caixa Criativa Pecas Coloridas 11027', 'Brinquedos', '89', '90', 'R$ 119,90', 'bestseller', '17.340', 'LEGO Classic Caixa Criativa'],
-      ['LEGO Speed Champions Carro de Corrida Colecionavel', 'Brinquedos', '98', '90', 'R$ 149,90', 'toprated', '14.200', 'LEGO Speed Champions'],
-      ['Boneca Barbie Fashionista Vestido Colorido Mattel', 'Brinquedos', '54', '90', 'R$ 74,90', 'bestseller', '24.600', 'Boneca Barbie Fashionista'],
-      ['Boneco Colecionavel Funko Pop Filmes e Series', 'Brinquedos', '89', '90', 'R$ 129,90', 'toprated', '11.400', 'Boneco Funko Pop'],
-      ['Massa de Modelar Play-Doh Kit 10 Potes Coloridos Hasbro', 'Brinquedos', '44', '90', 'R$ 59,90', 'bestseller', '26.300', 'Play-Doh Kit 10 Potes'],
-      ['Quebra-Cabeca 1000 Pecas Paisagem Papelao Alta Qualidade', 'Brinquedos', '49', '90', 'R$ 69,90', 'toprated', '13.100', 'Quebra-Cabeca 1000 Pecas'],
-      ['Jogo Torre de Equilibrio 54 Blocos Madeira Tipo Jenga', 'Brinquedos', '39', '90', 'R$ 54,90', 'bestseller', '15.800', 'Jogo Torre de Equilibrio Madeira'],
-      ['Urso de Pelucia Macio Antialergico 35cm Laco Presente', 'Brinquedos', '45', '90', 'R$ 59,90', 'toprated', '9.890', 'Urso de Pelucia Macio 35cm'],
-      ['Lousa Magica Digital LCD 10 Polegadas Infantil Desenho', 'Brinquedos', '28', '90', 'R$ 39,90', 'bestseller', '23.400', 'Lousa Magica Digital LCD'],
-      ['Jogo Pula Pirata Estrela Classico Infantil e Familia', 'Brinquedos', '59', '90', 'R$ 79,90', 'bestseller', '18.700', 'Jogo Pula Pirata Estrela'],
-
-      // 8. GAMES (18 itens)
-      ['Mouse Gamer Logitech G203 Lightsync RGB 8000 DPI Preto', 'Games', '98', '90', 'R$ 139,90', 'bestseller', '31.400', 'Mouse Gamer Logitech G203'],
-      ['Mouse Gamer Redragon Cobra M711 Chroma RGB 10000 DPI', 'Games', '94', '90', 'R$ 129,90', 'bestseller', '26.800', 'Mouse Gamer Redragon Cobra'],
-      ['Mousepad Gamer Speed Extra Grande 80x30cm Borda Costurada', 'Games', '38', '90', 'R$ 54,90', 'bestseller', '21.300', 'Mousepad Gamer Extra Grande 80x30'],
-      ['Headset Gamer Havit H2002d Multiplataforma Microfone Destacavel', 'Games', '99', '90', 'R$ 149,90', 'bestseller', '24.920', 'Headset Gamer Havit H2002d'],
-      ['Headset Gamer Redragon Ares H120 Stereo P2 PC e Console', 'Games', '79', '90', 'R$ 109,90', 'deal', '14.500', 'Headset Gamer Redragon Ares'],
-      ['Teclado Gamer Semi-Mecanico Iluminado LED RGB ABNT2', 'Games', '74', '90', 'R$ 99,90', 'bestseller', '16.200', 'Teclado Gamer Semi-Mecanico RGB'],
-      ['Controle Joystick Sem Fio Compativel PC Android e Console', 'Games', '89', '90', 'R$ 129,00', 'deal', '11.780', 'Controle Joystick Sem Fio PC'],
-      ['Base Cooler Refrigerador Notebook 2 Coolers LED Azul', 'Games', '54', '90', 'R$ 74,90', 'toprated', '13.400', 'Base Cooler Notebook'],
-      ['Suporte de Mesa para Headset Gamer com Hub USB e RGB', 'Games', '59', '90', 'R$ 79,90', 'toprated', '8.650', 'Suporte Headset Gamer RGB'],
-      ['Kit Capa Silicone + 4 Grips Analogicos Controle PS5/Xbox', 'Games', '29', '90', 'R$ 39,90', 'bestseller', '12.900', 'Capa Silicone Controle PS5'],
-      ['Suporte de Mesa Duplo para Controles Videogame PS5 Xbox', 'Games', '42', '90', 'R$ 58,90', 'toprated', '7.140', 'Suporte Controle Video Game'],
-      ['Microfone Condensador de Mesa USB com Tripe Podcast e Jogos', 'Games', '69', '90', 'R$ 94,90', 'deal', '10.800', 'Microfone Condensador Mesa USB'],
-      ['Fone Intra-auricular Gamer QKZ AK6 Retorno de Palco Graves', 'Games', '34', '90', 'R$ 49,90', 'bestseller', '19.400', 'Fone Gamer QKZ AK6'],
-      ['Cabo HDMI 2.1 Ultra High Speed 4K 120Hz 2 Metros Trancado', 'Games', '39', '90', 'R$ 54,90', 'toprated', '15.100', 'Cabo HDMI 2.1 4K 2m'],
-      ['Apoio de Pulso Ergonomico Espuma Memoria Teclado Gamer', 'Games', '36', '90', 'R$ 49,90', 'toprated', '8.900', 'Apoio de Pulso Teclado'],
-      ['Kit Limpeza Teclado Fones e Tela 7 em 1 Escova Retratil', 'Games', '26', '90', 'R$ 36,90', 'bestseller', '14.200', 'Kit Limpeza Teclado 7 em 1'],
-      ['Cartao Presente Digital PlayStation Store R$ 60', 'Games', '60', '00', '', 'bestseller', '29.800', 'Gift Card PlayStation Store'],
-      ['Cartao Presente Digital Xbox Gift Card R$ 50', 'Games', '50', '00', '', 'bestseller', '25.400', 'Gift Card Xbox'],
-
-      // 9. PAPELARIA (18 itens)
-      ['Kit Canetas Marca-Texto Stabilo Boss Pastel 6 Cores', 'Papelaria', '44', '90', 'R$ 59,90', 'bestseller', '23.120', 'Kit Marca-Texto Stabilo Boss Pastel'],
-      ['Kit 10 Canetas Esferograficas BIC Cristal Ponta Media Cores', 'Papelaria', '19', '90', 'R$ 26,90', 'bestseller', '31.500', 'Kit Canetas BIC Cristal 10 Cores'],
-      ['Kit 12 Canetas Gel Ponta Fina 0.5mm Escrita Macia Coloridas', 'Papelaria', '28', '90', 'R$ 39,90', 'bestseller', '16.400', 'Kit Canetas Gel Ponta Fina 12 Cores'],
-      ['Caderno Inteligente Universitario Capa Dura 80 Folhas', 'Papelaria', '74', '90', 'R$ 95,00', 'bestseller', '18.450', 'Caderno Inteligente Universitario'],
-      ['Caderno Universitario Tilibra 10 Materias Capa Dura 160 Folhas', 'Papelaria', '29', '90', 'R$ 39,90', 'bestseller', '22.900', 'Caderno Universitario Tilibra 10 Materias'],
-      ['Planner Semanal Permanente Capa Dura Organizacao 2026/2027', 'Papelaria', '44', '90', 'R$ 59,90', 'bestseller', '14.320', 'Planner Agenda Capa Dura'],
-      ['Agenda Diaria Executiva Capa Dura Costurada 2027', 'Papelaria', '36', '90', 'R$ 49,90', 'toprated', '11.200', 'Agenda Diaria Executiva'],
-      ['Estojo Escolar Box Grande Organizador 100 Pens Ziper', 'Papelaria', '36', '90', 'R$ 49,90', 'bestseller', '19.890', 'Estojo Escolar Box Grande'],
-      ['Lapis de Cor Faber-Castell EcoLapis 48 Cores Sextavado', 'Papelaria', '54', '90', 'R$ 74,90', 'bestseller', '28.700', 'Lapis de Cor Faber-Castell 48 Cores'],
-      ['Caneta Hidrografica Stabilo Point 88 Estojo 10 Cores 0.4mm', 'Papelaria', '49', '90', 'R$ 64,90', 'toprated', '17.600', 'Stabilo Point 88 10 Cores'],
-      ['Bloco de Notas Adesivas Post-it Cubo 450 Folhas Coloridas', 'Papelaria', '26', '90', 'R$ 34,90', 'bestseller', '25.100', 'Post-it Cubo Colorido'],
-      ['Kit 24 Canetas Brush Pen Ponta Pincel Dupla Lettering', 'Papelaria', '46', '90', 'R$ 64,90', 'deal', '13.800', 'Kit Canetas Brush Pen Lettering'],
-      ['Calculadora Cientifica Casio FX-82MS 240 Funcoes Preta', 'Papelaria', '68', '90', 'R$ 89,90', 'bestseller', '24.300', 'Calculadora Cientifica Casio FX-82MS'],
-      ['Organizador de Mesa Escritorio Aramado Metal 3 Divisorias', 'Papelaria', '34', '90', 'R$ 46,90', 'toprated', '12.400', 'Organizador Mesa Escritorio Aramado'],
-      ['Quadro Branco Magnetico Planejamento Semanal Geladeira', 'Papelaria', '38', '90', 'R$ 52,90', 'toprated', '9.650', 'Quadro Planejamento Semanal Magnetico'],
-      ['Bloco Papel Desenho Canson A4 140g/m2 20 Folhas Brancas', 'Papelaria', '22', '90', 'R$ 29,90', 'bestseller', '18.900', 'Bloco Desenho Canson A4'],
-      ['Kit Geometria Regua Esquadro Transferidor Compasso Metal', 'Papelaria', '29', '90', 'R$ 39,90', 'toprated', '10.500', 'Kit Geometria Compasso Metal'],
-      ['Grampeador de Mesa Metalico Reforcado + Caixa 5000 Grampos', 'Papelaria', '32', '90', 'R$ 44,90', 'bestseller', '14.100', 'Grampeador Mesa Metalico'],
-
-      // 10. PET SHOP (12 itens)
-      ['Cama Pet Acolchoada Lavavel Caes e Gatos Porte P/M', 'Pet Shop', '69', '90', 'R$ 94,90', 'bestseller', '15.190', 'Cama Pet Acolchoada Caes Gatos'],
-      ['Comedouro e Bebedouro Duplo Inox Elevado Antiderrapante', 'Pet Shop', '34', '90', 'R$ 46,90', 'bestseller', '13.840', 'Comedouro Duplo Inox Pet'],
-      ['Fonte Bebedouro Automatica Silenciosa para Gatos 2 Litros', 'Pet Shop', '79', '90', 'R$ 109,90', 'bestseller', '18.400', 'Fonte Bebedouro Automatica Gatos'],
-      ['Arranhador Papelao Ondulado com Catnip para Gatos', 'Pet Shop', '32', '90', 'R$ 44,90', 'bestseller', '14.200', 'Arranhador Papelao Gatos'],
-      ['Kit 5 Brinquedos Interativos Corda e Bolinha para Cachorro', 'Pet Shop', '27', '90', 'R$ 38,00', 'bestseller', '16.610', 'Kit Brinquedos Cachorro Corda'],
-      ['Tapete Gelado Refrescante Pet Dispensa Agua e Energia', 'Pet Shop', '54', '90', 'R$ 74,90', 'deal', '11.900', 'Tapete Gelado Refrescante Pet'],
-      ['Coleira Peitoral Respiravel Ajustavel com Guia para Caes', 'Pet Shop', '39', '90', 'R$ 54,90', 'toprated', '12.300', 'Coleira Peitoral Respiravel Caes'],
-      ['Escova Tira-Pelos Magica Autolimpante Caes e Gatos', 'Pet Shop', '28', '90', 'R$ 39,90', 'bestseller', '21.700', 'Escova Tira Pelos Pet'],
-      ['Tapete Higienico Super Secao 80x60cm Pacote 30 Unidades', 'Pet Shop', '64', '90', 'R$ 84,90', 'bestseller', '29.500', 'Tapete Higienico Super Secao 30'],
-      ['Comedouro Lento Interativo Antivoracidade para Cachorros', 'Pet Shop', '26', '90', 'R$ 36,90', 'toprated', '14.800', 'Comedouro Lento Cachorro'],
-      ['Varinha Interativa com Penas e Guizo para Gatos', 'Pet Shop', '19', '90', 'R$ 26,90', 'bestseller', '13.400', 'Varinha Interativa Gatos'],
-      ['Bolsa Mochila Transporte Pet Visor Transparente Respiravel', 'Pet Shop', '89', '90', 'R$ 119,90', 'deal', '9.850', 'Mochila Transporte Pet'],
-
-      // 11. ALIMENTOS (15 itens)
-      ['Cafe Especial Orfeu Classico Torrado em Graos 250g', 'Alimentos', '26', '90', 'R$ 34,90', 'bestseller', '24.720', 'Cafe Orfeu Classico 250g'],
-      ['Cafe Gourmet Santa Monica Torrado e Moido 250g', 'Alimentos', '24', '90', 'R$ 32,90', 'toprated', '15.300', 'Cafe Gourmet Santa Monica 250g'],
-      ['Kit 30 Capsulas Cafe Espresso Variados Compativel Nespresso', 'Alimentos', '59', '90', 'R$ 79,90', 'bestseller', '19.800', 'Kit 30 Capsulas Cafe Nespresso'],
-      ['Caixa Bombons Suicos Lindt Lindor Ao Leite 200g', 'Alimentos', '64', '90', 'R$ 84,90', 'bestseller', '22.400', 'Caixa Bombons Lindt Lindor 200g'],
-      ['Chocolate Suico Toblerone Ao Leite com Mel e Amendoas 360g', 'Alimentos', '49', '90', 'R$ 64,90', 'bestseller', '18.900', 'Chocolate Toblerone 360g'],
-      ['Caixa Bombons Ferrero Rocher Avela 12 Unidades 150g', 'Alimentos', '36', '90', 'R$ 46,90', 'bestseller', '31.200', 'Ferrero Rocher 12 Unidades'],
-      ['Chocottone Bauducco Gotas de Chocolate Caixa 400g', 'Alimentos', '26', '90', 'R$ 34,90', 'bestseller', '27.600', 'Chocottone Bauducco 400g'],
-      ['Biscoito Amanteigado Dinamarques Lata Decorada 340g', 'Alimentos', '39', '90', 'R$ 52,90', 'toprated', '14.100', 'Biscoito Amanteigado Lata'],
-      ['Azeite de Oliva Extra Virgem Andorinha Vidro 500ml', 'Alimentos', '48', '90', 'R$ 64,90', 'bestseller', '29.400', 'Azeite Extra Virgem Andorinha 500ml'],
-      ['Vinho Tinto Chileno Reservado Cabernet Sauvignon 750ml', 'Alimentos', '42', '90', 'R$ 58,90', 'bestseller', '21.700', 'Vinho Tinto Chileno Cabernet 750ml'],
-      ['Espumante Brasileiro Brut Branco Salton 750ml', 'Alimentos', '44', '90', 'R$ 59,90', 'bestseller', '17.900', 'Espumante Salton Brut 750ml'],
-      ['Caixa Selecao Chas Importados Twinings 20 Saches Sortidos', 'Alimentos', '34', '90', 'R$ 44,90', 'toprated', '12.600', 'Chas Importados Twinings'],
-      ['Mel Silvestre Puro Organico Bisnaga Antigotas 500g', 'Alimentos', '32', '90', 'R$ 42,90', 'toprated', '13.800', 'Mel Silvestre Puro 500g'],
-      ['Mix de Castanhas Nobre Torradas Sem Sal Pacote 500g', 'Alimentos', '46', '90', 'R$ 62,90', 'bestseller', '16.500', 'Mix de Castanhas 500g'],
-      ['Creme de Avela com Cacau Nutella Pote Grande 650g', 'Alimentos', '44', '90', 'R$ 56,90', 'bestseller', '35.400', 'Nutella Pote 650g'],
-
-      // 12. FERRAMENTAS E AUTO (10 itens)
-      ['Jogo de Chaves de Precisao 32 em 1 Magnetico Celular e PC', 'Ferramentas', '34', '90', 'R$ 48,90', 'bestseller', '22.400', 'Jogo Chaves Precisao 32 em 1'],
-      ['Parafusadeira Sem Fio Portatil 4.8V Bateria Recarregavel Kit', 'Ferramentas', '79', '90', 'R$ 109,90', 'bestseller', '19.800', 'Parafusadeira Sem Fio Portatil'],
-      ['Trena Emborrachada 5 Metros Ponta Magnetica Trava Dupla', 'Ferramentas', '24', '90', 'R$ 34,90', 'bestseller', '17.600', 'Trena Emborrachada 5 Metros'],
-      ['Kit Ferramentas Manuais Maleta 40 Pecas Alicate Chave Martelo', 'Ferramentas', '69', '90', 'R$ 94,90', 'deal', '14.900', 'Kit Ferramentas Maleta 40 Pecas'],
-      ['Aspirador de Po Portatil Automotivo e Casa Sem Fio USB', 'Ferramentas', '58', '90', 'R$ 79,90', 'bestseller', '16.200', 'Aspirador Po Portatil Sem Fio'],
-      ['Suporte Celular Veicular Saida de Ar Trava Automatica Gravidade', 'Ferramentas', '29', '90', 'R$ 39,90', 'bestseller', '24.100', 'Suporte Celular Veicular Saida Ar'],
-      ['Carregador Veicular Turbo Duplo USB-C + USB 38W Metal', 'Ferramentas', '38', '90', 'R$ 52,90', 'toprated', '15.700', 'Carregador Veicular Turbo 38W'],
-      ['Kit Limpeza Automotiva Cera Liquida + Pretinho + Microfibra', 'Ferramentas', '44', '90', 'R$ 59,90', 'bestseller', '18.300', 'Kit Limpeza Automotiva'],
-      ['Lanterna de Cabeca LED Recarregavel USB Sensor Movimento', 'Ferramentas', '36', '90', 'R$ 49,90', 'toprated', '12.500', 'Lanterna de Cabeca LED Recarregavel'],
-      ['Multimetro Digital Portatil LCD com Ponta de Prova e Bateria', 'Ferramentas', '39', '90', 'R$ 54,90', 'bestseller', '20.400', 'Multimetro Digital Portatil']
-    ];
-
-    const BADGE_LABELS = {
-      bestseller: 'Mais vendido',
-      deal: 'Oferta',
-      toprated: 'Bem avaliado'
-    };
-
-    /* Hidrata os 250 itens compactos em objetos de informacao do produto */
-    const AMAZON_CATALOG = RAW_AMAZON_250.map((row, idx) => {
-      const [title, dept, whole, cents, oldPrice, badgeType, reviews, query] = row;
-      const numPrice = Number(whole);
-      const priceRange = numPrice < 30 ? '0-30' : (numPrice < 60 ? '30-60' : '60-100');
-      return {
-        id: `p_${idx + 1}`,
-        title,
-        dept,
-        priceRange,
-        whole,
-        cents,
-        oldPrice,
-        badgeType,
-        badgeText: BADGE_LABELS[badgeType] || '',
-        isPromo: Boolean(oldPrice),
-        rating: badgeType === 'toprated' ? '4.9' : '4.8',
-        reviews,
-        prime: true,
-        query
-      };
-    });
-
-    /* =====================================================================
-       GERADOR DINAMICO PARA QUALQUER BUSCA DIGITADA
-       ===================================================================== */
-    function generateDynamicAmazonResults(rawTerm, priceRange, onlyDeals) {
-      const clean = rawTerm.trim();
-      if (!clean) return [];
-      const capitalized = clean.charAt(0).toUpperCase() + clean.slice(1);
-
-      const templates = [
-        { suffix: 'Modelo Original Linha Completa', range: '60-100', whole: '89', cents: '90', old: 'R$ 119,90', promo: true, badgeType: 'bestseller', badgeText: 'Mais vendido', reviews: '8.420' },
-        { suffix: 'Edicao Especial para Presente', range: '30-60', whole: '54', cents: '90', old: 'R$ 74,90', promo: true, badgeType: 'deal', badgeText: 'Oferta', reviews: '4.190' },
-        { suffix: 'Versao Compacta Uso Diario', range: '0-30', whole: '27', cents: '90', old: 'R$ 36,90', promo: true, badgeType: 'deal', badgeText: 'Oferta', reviews: '3.650' },
-        { suffix: 'Kit Completo com Acessorios', range: '60-100', whole: '94', cents: '90', old: '', promo: false, badgeType: 'dynamic', badgeText: 'Sugestao', reviews: '5.110' },
-        { suffix: 'Acabamento Premium Alta Durabilidade', range: '30-60', whole: '46', cents: '90', old: '', promo: false, badgeType: 'dynamic', badgeText: 'Sugestao', reviews: '2.940' },
-        { suffix: 'Opcao Economica Custo-Beneficio', range: '0-30', whole: '22', cents: '90', old: '', promo: false, badgeType: 'dynamic', badgeText: 'Sugestao', reviews: '6.080' }
-      ];
-
-      return templates
-        .filter((tpl) => (priceRange === '0-100' || tpl.range === priceRange) && (!onlyDeals || tpl.promo))
-        .map((tpl, idx) => ({
-          id: `dyn_${idx}_${encodeURIComponent(clean)}`,
-          title: `${capitalized} - ${tpl.suffix}`,
-          dept: 'Busca',
-          priceRange: tpl.range,
-          whole: tpl.whole,
-          cents: tpl.cents,
-          oldPrice: tpl.old,
-          badgeType: tpl.badgeType,
-          badgeText: tpl.badgeText,
-          isPromo: tpl.promo,
-          rating: '4.7',
-          reviews: tpl.reviews,
-          prime: true,
-          query: `${clean} ${tpl.suffix}`
-        }));
-    }
-
-    /* =====================================================================
-       ESTADO GLOBAL E PERSISTENCIA
+       3. ESTADO GLOBAL E PERSISTENCIA
        ===================================================================== */
     const STORAGE_KEY = 'nosso_natal_familia_v6';
     const SESSION_KEY = 'nosso_natal_sessao_v6';
@@ -1725,17 +950,8 @@
     let isSpinning = false;
     let currentWheelAngle = 0;
 
-    /* Estado dos filtros do Localizador de Presentes (250 itens ate R$ 100) */
-    let amazonFilter = {
-      searchTerm: '',
-      dept: 'Todos',
-      priceRange: '0-100',
-      onlyDeals: false,
-      sortMode: 'relevance'
-    };
-
     /* =====================================================================
-       GERENCIAMENTO DE TEMA CLARO / ESCURO
+       4. GERENCIAMENTO DE TEMA CLARO / ESCURO
        ===================================================================== */
     function applyTheme(theme) {
       currentTheme = theme === 'dark' ? 'dark' : 'light';
@@ -1771,8 +987,37 @@
     });
 
     /* =====================================================================
-       INICIALIZACAO DO BANCO DE DADOS E VALIDACAO DE PERMISSAO ADM
+       5. INICIALIZACAO DO BANCO DE DADOS E VALIDACAO DE PERMISSAO ADM
        ===================================================================== */
+    function isAdminRecord(userObj, key = '') {
+      if (!userObj && !key) return false;
+      const lowerKey = (key || (userObj && userObj.name) || '').toLowerCase();
+      return Boolean((userObj && userObj.isAdmin === true) || lowerKey === ADMIN_USERNAME.toLowerCase());
+    }
+
+    /* Garante que o ADM nunca conste na lista da ceia nem fique preso no onboarding */
+    function sanitizeAdminAccount() {
+      const adminKey = ADMIN_USERNAME.toLowerCase();
+      const adm = state.users[adminKey];
+      if (!adm) return false;
+
+      let changed = false;
+      const d = adm.dishes || {};
+      if (d.salgado || d.sobremesa || d.bebida || d.outros) {
+        adm.dishes = { salgado: '', sobremesa: '', bebida: '', outros: '' };
+        changed = true;
+      }
+      if (!adm.setupCompleted) {
+        adm.setupCompleted = true;
+        changed = true;
+      }
+      if (!adm.isAdmin) {
+        adm.isAdmin = true;
+        changed = true;
+      }
+      return changed;
+    }
+
     function initStorage() {
       applyTheme(currentTheme);
       const hasFirebase = Boolean(FIREBASE_CONFIG.databaseURL && FIREBASE_CONFIG.apiKey && window.firebase);
@@ -1788,6 +1033,10 @@
               state.users = val.users || {};
               state.posts = Array.isArray(val.posts) ? val.posts : (val.posts ? Object.values(val.posts) : []);
               state.drawReleased = Boolean(val.drawReleased);
+            }
+            if (sanitizeAdminAccount()) {
+              dbRef.set(state);
+              return;
             }
             renderApp();
           });
@@ -1809,10 +1058,14 @@
       } catch (e) {
         console.error('Erro ao ler localStorage:', e);
       }
+      if (sanitizeAdminAccount()) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
       renderApp();
     }
 
     function saveState() {
+      sanitizeAdminAccount();
       if (dbRef) {
         dbRef.set(state);
       } else {
@@ -1828,15 +1081,9 @@
 
     function isCurrentUserAdmin() {
       const user = getCurrentUser();
-      return Boolean(
-        user &&
-        user.isAdmin === true &&
-        user.name &&
-        user.name.toLowerCase() === ADMIN_USERNAME.toLowerCase()
-      );
+      return isAdminRecord(user, currentUsername || '');
     }
 
-    /* Funcoes administrativas bloqueadas exclusivamente para o ADM */
     function resetAllDrawAssignments() {
       if (!isCurrentUserAdmin()) return false;
       Object.keys(state.users).forEach((k) => {
@@ -1870,7 +1117,7 @@
     function adminDeleteParticipant(targetKey) {
       if (!isCurrentUserAdmin()) return false;
       const targetUser = state.users[targetKey];
-      if (!targetUser || targetUser.isAdmin) return false;
+      if (!targetUser || isAdminRecord(targetUser, targetKey)) return false;
       const wasInSanta = Boolean(targetUser.participatesSecretSanta);
       delete state.users[targetKey];
       if (state.drawReleased && wasInSanta) {
@@ -1905,45 +1152,19 @@
       return `${day}/${month} as ${hour}:${min}`;
     }
 
-    /* Gera URL oficial da Amazon.com.br filtrada pelo teto maximo de R$ 100,00 */
-    function buildAmazonUrl(queryText, priceRange = '0-100', sortMode = 'relevance') {
-      const cleanTerm = (queryText || 'presentes').trim();
-      const base = `https://www.amazon.com.br/s?k=${encodeURIComponent(cleanTerm)}`;
-      const priceMap = {
-        '0-30': '&rh=p_36%3A-3000',
-        '30-60': '&rh=p_36%3A3000-6000',
-        '60-100': '&rh=p_36%3A6000-10000',
-        '0-100': '&rh=p_36%3A-10000'
-      };
-      const sortMap = {
-        'relevance': '',
-        'bestsellers': '&s=exact-aware-popularity-rank',
-        'price_asc': '&s=price-asc-rank',
-        'reviews': '&s=review-rank'
-      };
-      return base + (priceMap[priceRange] || '&rh=p_36%3A-10000') + (sortMap[sortMode] || '');
-    }
-
-    function formatPriceLabel(priceRange) {
-      const labels = {
-        '0-30': 'Ate R$ 30',
-        '30-60': 'R$ 30 a R$ 60',
-        '60-100': 'R$ 60 a R$ 100',
-        '0-100': 'Ate R$ 100'
-      };
-      return labels[priceRange] || 'Ate R$ 100';
-    }
-
-    /* Detecta automaticamente a loja pelo link colado (Amazon, Shopee ou TikTok Shop) */
+    /* Detecta automaticamente a loja pelo link colado */
     function detectStoreFromUrl(urlStr) {
       const lower = (urlStr || '').toLowerCase();
       if (lower.includes('shopee')) return 'Shopee';
       if (lower.includes('tiktok')) return 'TikTok Shop';
-      if (lower.includes('amazon') || lower.includes('amzn')) return 'Amazon.com.br';
+      if (lower.includes('amazon') || lower.includes('amzn')) return 'Amazon';
+      if (lower.includes('mercadolivre') || lower.includes('mercadolibre')) return 'Mercado Livre';
+      if (lower.includes('magazineluiza') || lower.includes('magalu')) return 'Magalu';
+      if (lower.includes('shein')) return 'Shein';
       return 'Loja Online';
     }
 
-    /* Extrai nome legivel de um link colado da Amazon, Shopee ou TikTok Shop */
+    /* Extrai nome legivel de um link colado caso o campo de nome esteja vazio */
     function extractTitleFromStoreUrl(urlStr) {
       try {
         const u = new URL(urlStr.startsWith('http') ? urlStr : 'https://' + urlStr);
@@ -1976,7 +1197,7 @@
     }
 
     /* =====================================================================
-       ALGORITMO DE DESARRANJO (DERANGEMENT) PARA O AMIGO OCULTO
+       6. ALGORITMO DE DESARRANJO (DERANGEMENT) PARA O AMIGO OCULTO
        ===================================================================== */
     function generateDerangement(keys) {
       const n = keys.length;
@@ -2011,7 +1232,7 @@
     }
 
     /* =====================================================================
-       COMPRESSAO DE IMAGENS PARA CELULAR (MURAL DA FAMILIA)
+       7. COMPRESSAO DE IMAGENS PARA CELULAR (MURAL DA FAMILIA)
        ===================================================================== */
     function compressImage(file) {
       return new Promise((resolve, reject) => {
@@ -2042,21 +1263,12 @@
     }
 
     /* =====================================================================
-       CONTROLE DE GAVETAS (BOTTOM SHEETS)
+       8. CONTROLE DE GAVETAS (BOTTOM SHEETS)
        ===================================================================== */
     const backdropEl = document.getElementById('sheet-backdrop');
-    const sheetPanelEl = document.getElementById('sheet-panel');
-    const sheetHandleEl = document.getElementById('sheet-handle');
     const sheetBodyEl = document.getElementById('sheet-body');
 
-    function openSheet(html, fullAmazon = false) {
-      if (fullAmazon) {
-        sheetPanelEl.classList.add('full-amazon');
-        sheetHandleEl.classList.add('hidden');
-      } else {
-        sheetPanelEl.classList.remove('full-amazon');
-        sheetHandleEl.classList.remove('hidden');
-      }
+    function openSheet(html) {
       sheetBodyEl.innerHTML = html;
       backdropEl.classList.add('open');
     }
@@ -2065,8 +1277,6 @@
       backdropEl.classList.remove('open');
       setTimeout(() => {
         sheetBodyEl.innerHTML = '';
-        sheetPanelEl.classList.remove('full-amazon');
-        sheetHandleEl.classList.remove('hidden');
       }, 220);
     }
 
@@ -2075,7 +1285,7 @@
     });
 
     /* =====================================================================
-       LOGOUT INTERATIVO
+       9. LOGOUT INTERATIVO
        ===================================================================== */
     document.getElementById('btn-logout').addEventListener('click', () => {
       const user = getCurrentUser();
@@ -2099,7 +1309,7 @@
     });
 
     /* =====================================================================
-       RENDERIZACAO PRINCIPAL E ROTEAMENTO
+       10. RENDERIZACAO PRINCIPAL E ROTEAMENTO
        ===================================================================== */
     function renderApp() {
       const logoutBtn = document.getElementById('btn-logout');
@@ -2107,8 +1317,6 @@
       const navEl = document.getElementById('bottom-nav');
       const user = getCurrentUser();
       const isAdmin = isCurrentUserAdmin();
-
-      contentEl.classList.remove('amazon-mode');
 
       if (!user) {
         logoutBtn.classList.add('hidden');
@@ -2124,7 +1332,8 @@
         ? `${user.name} (Administrador)`
         : user.name;
 
-      if (!user.setupCompleted) {
+      /* ADM nunca passa pelo onboarding de presentes e ceia */
+      if (!user.setupCompleted && !isAdmin) {
         navEl.classList.add('hidden');
         contentEl.classList.add('no-nav');
         renderOnboarding(contentEl, user);
@@ -2142,7 +1351,6 @@
       if (activeTab === 'mural') {
         renderMuralTab(contentEl, user);
       } else if (activeTab === 'presentes') {
-        contentEl.classList.add('amazon-mode');
         renderPresentesTab(contentEl, user);
       } else if (activeTab === 'amigo') {
         renderAmigoTab(contentEl, user);
@@ -2154,479 +1362,45 @@
     }
 
     /* =====================================================================
-       COMPONENTE: CATALOGO DE PRESENTES — SOMENTE INFORMACOES (250 ITENS)
+       11. COMPONENTE INSTRUTIVO E SIMPLES DA LISTA DE PRESENTES
        ===================================================================== */
-    let currentDisplayedItems = [];
-
-    function buildAmazonStoreHTML(options = {}) {
-      const isModal = Boolean(options.isModal);
-      const term = amazonFilter.searchTerm.trim();
-      const termLower = term.toLowerCase();
-
-      const depts = [
-        'Todos',
-        'Eletrônicos',
-        'Livros',
-        'Beleza',
-        'Casa e Cozinha',
-        'Moda',
-        'Esporte e Lazer',
-        'Brinquedos',
-        'Games',
-        'Papelaria',
-        'Pet Shop',
-        'Alimentos',
-        'Ferramentas'
-      ];
-
-      const prices = [
-        { val: '0-100', label: 'Todos ate R$ 100' },
-        { val: '0-30', label: 'Ate R$ 30' },
-        { val: '30-60', label: 'R$ 30 a R$ 60' },
-        { val: '60-100', label: 'R$ 60 a R$ 100' }
-      ];
-
-      let matched = AMAZON_CATALOG.filter((item) => {
-        const matchText = !termLower ||
-          item.title.toLowerCase().includes(termLower) ||
-          item.dept.toLowerCase().includes(termLower) ||
-          item.query.toLowerCase().includes(termLower);
-        const matchDept = amazonFilter.dept === 'Todos' || item.dept === amazonFilter.dept;
-        const matchPrice = amazonFilter.priceRange === '0-100' || item.priceRange === amazonFilter.priceRange;
-        const matchDeals = !amazonFilter.onlyDeals || item.isPromo;
-        return matchText && matchDept && matchPrice && matchDeals;
-      });
-
-      if (termLower) {
-        const dynamicVariants = generateDynamicAmazonResults(term, amazonFilter.priceRange, amazonFilter.onlyDeals);
-        matched = [...matched, ...dynamicVariants];
-      }
-
-      if (amazonFilter.sortMode === 'price_asc') {
-        matched.sort((a, b) => Number(a.whole) - Number(b.whole));
-      } else if (amazonFilter.sortMode === 'bestsellers') {
-        matched.sort((a, b) => Number(b.reviews.replace(/\./g, '')) - Number(a.reviews.replace(/\./g, '')));
-      }
-
-      currentDisplayedItems = matched;
-
-      const liveSearchQuery = term || (amazonFilter.dept !== 'Todos' ? amazonFilter.dept : 'presentes');
-      const amazonLiveUrl = buildAmazonUrl(liveSearchQuery, amazonFilter.priceRange, amazonFilter.sortMode);
-
-      const liveBannerHTML = `
-        <div class="amz-universal-banner">
-          <div style="margin-bottom:9px;">
-            <div style="font-size:13px; font-weight:700; color:var(--text-primary); line-height:1.35;">
-              Nao achou o que queria nos 250 produtos?
-            </div>
-            <div style="font-size:12px; color:var(--text-secondary); margin-top:3px; line-height:1.45;">
-              Se quiser, voce pode ir no aplicativo da <strong>Amazon</strong>, <strong>Shopee</strong> ou <strong>TikTok Shop</strong>, copiar o link do produto (ate R$ 100,00) e colar aqui que ele fica anexado na sua lista do site.
-            </div>
-          </div>
-          <div class="btn-row">
-            <button type="button" class="btn btn-amz-yellow btn-sm" style="width:100%;" data-amz-action="paste-link">
-              Colar link do produto
-            </button>
-            <a href="${escapeHTML(amazonLiveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="width:100%; border-radius:99px;">
-              Abrir Amazon.com.br
-            </a>
-          </div>
-        </div>
-      `;
-
-      const cardsHTML = matched.length
-        ? `<div class="amz-grid">
-            ${matched.map((item) => `
-              <article class="amz-card" data-amz-card="${escapeHTML(item.id)}">
-                <div class="amz-card-top-meta">
-                  <span class="amz-dept-label">${escapeHTML(item.dept)}</span>
-                  ${item.badgeText ? `<span class="amz-badge-tag ${item.badgeType}">${escapeHTML(item.badgeText)}</span>` : ''}
-                </div>
-
-                <div class="amz-card-body">
-                  <div class="amz-prod-title">${escapeHTML(item.title)}</div>
-
-                  <div class="amz-rating-row">
-                    <span class="amz-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-                    <span class="amz-rev-count">(${escapeHTML(item.reviews)})</span>
-                  </div>
-
-                  <div class="amz-price-block">
-                    <div class="amz-price-main">
-                      <span class="sym">R$</span>
-                      <span class="whole">${escapeHTML(item.whole)}</span>
-                      <span class="cents">,${escapeHTML(item.cents)}</span>
-                    </div>
-                    ${item.oldPrice ? `<span class="amz-price-old">${escapeHTML(item.oldPrice)}</span>` : ''}
-                  </div>
-
-                  <div class="amz-prime-row">
-                    ${item.prime ? `<span class="amz-prime-logo">&#10003;prime</span>` : ''}
-                    <span>Ate R$ 100</span>
-                  </div>
-
-                  <div class="amz-card-cta">
-                    <button type="button" class="amz-mini-add-btn">Adicionar a Lista</button>
-                  </div>
-                </div>
-              </article>
-            `).join('')}
-          </div>`
-        : `<div style="padding:12px;">
-            <div class="alert alert-neutral">Nenhum item encontrado nos 250 produtos com esse filtro. Voce pode ir no aplicativo da <strong>Amazon</strong>, <strong>Shopee</strong> ou <strong>TikTok Shop</strong> e colar o link do produto no botao <strong>Colar link do produto</strong> acima.</div>
-          </div>`;
-
+    function buildSimpleWishlistGuideHTML() {
       return `
-        <div class="amz-store-wrap">
-          <!-- Cabecalho Escuro (#131921) -->
-          <div class="amz-top-bar">
-            <div class="amz-brand-row">
-              <div class="amz-logo-box">
-                Presentes<span class="br">250 Itens</span>
-                <div class="amz-smile-line"></div>
-              </div>
-              <div style="display:flex; align-items:center; gap:6px;">
-                <span class="amz-cap-pill">Teto: ate R$ 100,00</span>
-                ${isModal ? `<button type="button" class="btn-header" style="height:26px; font-size:11px; padding:0 8px;" data-amz-action="close-modal">Fechar</button>` : ''}
-              </div>
-            </div>
+        <p class="section-desc">Escolha uma ideia de presente de até R$ 100 em uma loja online e informe o nome e o link aqui embaixo. Não existe catálogo para pesquisar dentro do site.</p>
 
-            <div class="amz-search-box">
-              <input
-                type="text"
-                class="amz-search-input"
-                id="amz-search-input"
-                value="${escapeHTML(amazonFilter.searchTerm)}"
-                placeholder="Pesquise nos 250 produtos ate R$ 100..."
-              />
-              ${amazonFilter.searchTerm ? `
-                <button type="button" class="amz-clear-btn" data-amz-action="clear-search" aria-label="Limpar pesquisa">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                  </svg>
-                </button>
-              ` : ''}
-              <button type="button" class="amz-submit-btn" data-amz-action="run-search" aria-label="Buscar">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="11" cy="11" r="8"></circle>
-                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- Sub-barra Departamentos (#232F3E) -->
-          <div class="amz-subnav">
-            ${depts.map((d) => `
-              <button type="button" class="amz-dept-chip ${amazonFilter.dept === d ? 'active' : ''}" data-amz-dept="${escapeHTML(d)}">
-                ${escapeHTML(d)}
-              </button>
-            `).join('')}
-          </div>
-
-          <!-- Barra de Informacao -->
-          <div class="amz-location-bar">
-            <span>250 mais bem avaliados (12 categorias)</span>
-            <button type="button" data-amz-action="paste-link" style="background:none; border:none; color:#FEBD69; font-family:inherit; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap;">
-              + Colar link externo
-            </button>
-          </div>
-
-          <!-- Faixas de Preco, Ofertas e Ordenacao -->
-          <div class="amz-price-strip">
-            ${prices.map((p) => `
-              <button type="button" class="amz-filter-pill ${amazonFilter.priceRange === p.val ? 'selected' : ''}" data-amz-price="${p.val}">
-                ${p.label}
-              </button>
-            `).join('')}
-            <button type="button" class="amz-filter-pill ${amazonFilter.onlyDeals ? 'selected' : ''}" data-amz-action="toggle-deals">
-              Ofertas / Black Friday
-            </button>
-            <button type="button" class="amz-filter-pill ${amazonFilter.sortMode === 'price_asc' ? 'selected' : ''}" data-amz-action="toggle-sort-price">
-              Menor preco
-            </button>
-            <button type="button" class="amz-filter-pill ${amazonFilter.sortMode === 'bestsellers' ? 'selected' : ''}" data-amz-action="toggle-sort-best">
-              Mais vendidos
-            </button>
-          </div>
-
-          ${liveBannerHTML}
-
-          <div class="amz-results-header">
-            <span><strong>${matched.length}</strong> produtos encontrados (${formatPriceLabel(amazonFilter.priceRange)})</span>
-            <span>4.8&#9733;+ Media</span>
-          </div>
-
-          ${cardsHTML}
+        <div class="guide-box">
+          <span class="guide-box-title">Como pegar o link:</span>
+          <ol>
+            <li>Abra o produto na loja ou aplicativo.</li>
+            <li>No celular, toque em <strong>Compartilhar &rarr; Copiar link</strong>.</li>
+            <li>No computador, copie o endereço da página do produto (Ctrl + C).</li>
+            <li>Volte aqui e cole no campo de link (Ctrl + V).</li>
+          </ol>
+          <p>Se precisar, peça ajuda a alguém da família. Você também pode informar só o nome do presente.</p>
         </div>
+
+        <hr class="divider" />
       `;
     }
 
-    function bindAmazonStoreEvents(rootEl, rerenderFn, onSelectGift) {
-      const input = rootEl.querySelector('#amz-search-input');
-      if (input) {
-        input.addEventListener('input', (e) => {
-          amazonFilter.searchTerm = e.target.value;
-          rerenderFn(true);
-        });
-        input.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            rerenderFn(false);
-          }
-        });
-      }
-
-      rootEl.querySelectorAll('[data-amz-action]').forEach((el) => {
-        el.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const act = el.getAttribute('data-amz-action');
-          if (act === 'clear-search') {
-            amazonFilter.searchTerm = '';
-            rerenderFn(true);
-          } else if (act === 'run-search') {
-            rerenderFn(false);
-          } else if (act === 'toggle-deals') {
-            amazonFilter.onlyDeals = !amazonFilter.onlyDeals;
-            rerenderFn(false);
-          } else if (act === 'toggle-sort-price') {
-            amazonFilter.sortMode = amazonFilter.sortMode === 'price_asc' ? 'relevance' : 'price_asc';
-            rerenderFn(false);
-          } else if (act === 'toggle-sort-best') {
-            amazonFilter.sortMode = amazonFilter.sortMode === 'bestsellers' ? 'relevance' : 'bestsellers';
-            rerenderFn(false);
-          } else if (act === 'close-modal') {
-            closeSheet();
-          } else if (act === 'paste-link') {
-            openPasteStoreLinkSheet(onSelectGift);
-          }
-        });
-      });
-
-      rootEl.querySelectorAll('[data-amz-dept]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          amazonFilter.dept = btn.getAttribute('data-amz-dept');
-          rerenderFn(false);
-        });
-      });
-
-      rootEl.querySelectorAll('[data-amz-price]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          amazonFilter.priceRange = btn.getAttribute('data-amz-price');
-          rerenderFn(false);
-        });
-      });
-
-      rootEl.querySelectorAll('[data-amz-card]').forEach((card) => {
-        card.addEventListener('click', () => {
-          const id = card.getAttribute('data-amz-card');
-          const product = currentDisplayedItems.find((p) => p.id === id);
-          if (product) {
-            openProductDetailSheet(product, onSelectGift);
-          }
-        });
-      });
-    }
-
-    /* Sheet para colar link da Amazon, Shopee ou TikTok Shop */
-    function openPasteStoreLinkSheet(onSelectGift) {
-      openSheet(`
-        <h3 class="section-heading">Anexar Link do Produto</h3>
-        <p class="section-desc">Nao achou nos 250 produtos? Va no aplicativo da <strong>Amazon</strong>, <strong>Shopee</strong> ou <strong>TikTok Shop</strong>, copie o link do produto (ate R$ 100,00) e cole abaixo para aparecer anexado aqui no site.</p>
-        <form id="paste-store-form">
-          <div class="form-group">
-            <label class="form-label" for="paste-store-url">Link do produto (Amazon, Shopee ou TikTok Shop)</label>
-            <input class="form-input" type="url" id="paste-store-url" placeholder="https://..." required />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="paste-store-title">Nome do produto</label>
-            <input class="form-input" type="text" id="paste-store-title" placeholder="Ex: Fone Bluetooth ou Camiseta..." required />
-          </div>
-          <div class="btn-row" style="margin-bottom:12px;">
-            <div>
-              <label class="form-label" for="paste-store-size">Tamanho / Voltagem</label>
-              <input class="form-input" type="text" id="paste-store-size" placeholder="Ex: G, 42, 110V" />
-            </div>
-            <div>
-              <label class="form-label" for="paste-store-color">Cor / Modelo</label>
-              <input class="form-input" type="text" id="paste-store-color" placeholder="Ex: Preto, Azul" />
-            </div>
-          </div>
-          <div class="btn-row">
-            <button type="button" class="btn btn-outline" id="paste-store-cancel">Cancelar</button>
-            <button type="submit" class="btn btn-amz-yellow">Anexar na Lista</button>
-          </div>
-        </form>
-      `, false);
-
-      const urlInput = document.getElementById('paste-store-url');
-      const titleInput = document.getElementById('paste-store-title');
-
-      urlInput.addEventListener('input', () => {
-        const extracted = extractTitleFromStoreUrl(urlInput.value);
-        if (extracted && !titleInput.value.trim()) {
-          titleInput.value = extracted;
-        }
-      });
-
-      document.getElementById('paste-store-cancel').addEventListener('click', closeSheet);
-
-      document.getElementById('paste-store-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const url = urlInput.value.trim();
-        const title = titleInput.value.trim();
-        const size = document.getElementById('paste-store-size').value.trim();
-        const color = document.getElementById('paste-store-color').value.trim();
-        if (!title) return;
-
-        const storeName = detectStoreFromUrl(url);
-
-        onSelectGift({
-          title,
-          storeName,
-          size,
-          color,
-          specs: `Link anexado (${storeName})`,
-          priceRange: '0-100',
-          link: url
-        });
-      });
-    }
-
-    function openProductDetailSheet(product, onSelectGift) {
-      const defaultLink = buildAmazonUrl(product.query || product.title, product.priceRange || amazonFilter.priceRange, amazonFilter.sortMode);
-      const priceDisplay = `R$ ${product.whole},${product.cents}`;
-
-      openSheet(`
-        <div style="margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border);">
-          <div style="font-size:15px; font-weight:700; color:var(--text-primary); line-height:1.35; margin-bottom:6px;">${escapeHTML(product.title)}</div>
-          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
-            <span style="font-size:17px; font-weight:800; color:var(--text-primary);">${escapeHTML(priceDisplay)}</span>
-            ${product.oldPrice ? `<span style="font-size:12px; color:var(--text-muted); text-decoration:line-through;">${escapeHTML(product.oldPrice)}</span>` : ''}
-            <span class="badge badge-amber">${escapeHTML(product.dept)} &bull; Ate R$ 100</span>
-          </div>
-        </div>
-
-        <form id="amz-detail-form">
-          <div class="btn-row" style="margin-bottom:12px;">
-            <div>
-              <label class="form-label" for="amz-spec-size">Tamanho / Voltagem</label>
-              <input class="form-input" type="text" id="amz-spec-size" placeholder="Ex: M, 40, 110V, 500ml" />
-            </div>
-            <div>
-              <label class="form-label" for="amz-spec-color">Cor / Modelo</label>
-              <input class="form-input" type="text" id="amz-spec-color" placeholder="Ex: Preto, Azul, Capa Dura" />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="amz-spec-notes">Observacao para seu Amigo Oculto</label>
-            <input class="form-input" type="text" id="amz-spec-notes" placeholder="Ex: Qualquer marca ate R$ 100 serve!" />
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="amz-spec-link">Link do produto (Amazon, Shopee ou TikTok Shop)</label>
-            <input class="form-input" type="url" id="amz-spec-link" value="${escapeHTML(defaultLink)}" required />
-          </div>
-
-          <div style="display:grid; gap:9px;">
-            <button type="submit" class="btn btn-amz-yellow">Adicionar a minha Lista de Presentes</button>
-            <div class="btn-row">
-              <button type="button" class="btn btn-outline" id="amz-detail-cancel">Voltar</button>
-              <a href="${escapeHTML(defaultLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-amz-orange" id="amz-detail-open">Abrir na Loja</a>
-            </div>
-          </div>
-        </form>
-      `, false);
-
-      const updateLink = () => {
-        const currentInputVal = document.getElementById('amz-spec-link').value.trim();
-        document.getElementById('amz-detail-open').href = currentInputVal || defaultLink;
-        if (!currentInputVal.includes('amazon.com.br/s?')) return;
-        const s = document.getElementById('amz-spec-size').value.trim();
-        const c = document.getElementById('amz-spec-color').value.trim();
-        const combined = [product.query || product.title, c, s].filter(Boolean).join(' ');
-        const url = buildAmazonUrl(combined, product.priceRange || amazonFilter.priceRange, amazonFilter.sortMode);
-        document.getElementById('amz-spec-link').value = url;
-        document.getElementById('amz-detail-open').href = url;
-      };
-
-      document.getElementById('amz-spec-size').addEventListener('input', updateLink);
-      document.getElementById('amz-spec-color').addEventListener('input', updateLink);
-      document.getElementById('amz-spec-link').addEventListener('input', updateLink);
-      document.getElementById('amz-detail-cancel').addEventListener('click', closeSheet);
-
-      document.getElementById('amz-detail-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const size = document.getElementById('amz-spec-size').value.trim();
-        const color = document.getElementById('amz-spec-color').value.trim();
-        const specs = document.getElementById('amz-spec-notes').value.trim();
-        const link = document.getElementById('amz-spec-link').value.trim();
-        const storeName = detectStoreFromUrl(link);
-
-        onSelectGift({
-          title: product.title,
-          storeName,
-          size,
-          color,
-          specs,
-          priceRange: product.priceRange || '0-100',
-          link
-        });
-      });
-    }
-
-    function openAmazonGiftFinderSheet(onSaveGift) {
-      function renderModalFinder(keepFocus = false) {
-        openSheet(buildAmazonStoreHTML({ isModal: true }), true);
-        if (keepFocus) {
-          const inp = sheetBodyEl.querySelector('#amz-search-input');
-          if (inp) {
-            inp.focus();
-            inp.setSelectionRange(inp.value.length, inp.value.length);
-          }
-        }
-        bindAmazonStoreEvents(sheetBodyEl, renderModalFinder, (gift) => {
-          onSaveGift(gift);
-        });
-      }
-      renderModalFinder(false);
-    }
-
-    /* =====================================================================
-       RENDERIZACAO DE ITEM DA LISTA DE DESEJOS (SOMENTE INFORMACOES)
-       ===================================================================== */
     function renderWishlistCardHTML(item, removeIndex = null) {
       const linkUrl = item.link
         ? (item.link.startsWith('http') ? item.link : 'https://' + item.link)
         : '';
 
-      const detectedStore = item.storeName || (linkUrl ? detectStoreFromUrl(linkUrl) : 'Loja Online');
-
-      const specs = [];
-      if (linkUrl) specs.push({ text: detectedStore, isStore: true });
-      if (item.size) specs.push({ text: `Tamanho: ${escapeHTML(item.size)}`, isStore: false });
-      if (item.color) specs.push({ text: `Cor: ${escapeHTML(item.color)}`, isStore: false });
-      specs.push({ text: formatPriceLabel(item.priceRange), isStore: false });
-
-      const ctaLabel = detectedStore === 'Shopee'
-        ? 'Abrir na Shopee'
-        : (detectedStore === 'TikTok Shop'
-          ? 'Abrir no TikTok Shop'
-          : (detectedStore === 'Amazon.com.br' ? 'Abrir na Amazon.com.br' : 'Abrir Link Anexado'));
+      const detectedStore = linkUrl ? (item.storeName || detectStoreFromUrl(linkUrl)) : '';
 
       return `
         <div class="wish-item">
           <div style="flex:1; min-width:0;">
             <div class="wish-title">${escapeHTML(item.title)}</div>
             <div class="wish-specs-row">
-              ${specs.map((s) => `<span class="spec-pill ${s.isStore ? 'store' : ''}">${s.text}</span>`).join('')}
+              ${detectedStore ? `<span class="spec-pill store">${escapeHTML(detectedStore)}</span>` : ''}
+              <span class="spec-pill">Até R$ 100</span>
             </div>
-            ${item.specs ? `<div class="wish-notes">${escapeHTML(item.specs)}</div>` : ''}
             ${linkUrl ? `
-              <a class="amazon-cta" href="${escapeHTML(linkUrl)}" target="_blank" rel="noopener noreferrer">
-                <span>${ctaLabel}</span>
+              <a class="store-link-cta" href="${escapeHTML(linkUrl)}" target="_blank" rel="noopener noreferrer">
+                <span>Abrir link do presente</span>
               </a>
             ` : ''}
           </div>
@@ -2643,7 +1417,7 @@
     }
 
     /* =====================================================================
-       TELA 1: ENTRADA / REGISTRO
+       12. TELA 1: ENTRADA / REGISTRO
        ===================================================================== */
     function renderAuthScreen(container) {
       container.innerHTML = `
@@ -2699,20 +1473,22 @@
               name: ADMIN_USERNAME,
               password: ADMIN_PASSWORD,
               isAdmin: true,
-              setupCompleted: false,
+              setupCompleted: true,
               participatesSecretSanta: false,
               wishlist: [],
               assignedTo: null,
               hasSpun: false,
               dishes: { salgado: '', sobremesa: '', bebida: '', outros: '' }
             };
-            saveState();
+          } else {
+            state.users[key].isAdmin = true;
+            state.users[key].setupCompleted = true;
+            state.users[key].dishes = { salgado: '', sobremesa: '', bebida: '', outros: '' };
           }
           currentUsername = key;
           localStorage.setItem(SESSION_KEY, key);
-          onboardingStep = 1;
-          tempWishlist = [];
-          renderApp();
+          activeTab = 'admin';
+          saveState();
           return;
         }
 
@@ -2750,10 +1526,17 @@
     }
 
     /* =====================================================================
-       TELA 2: CONFIGURACAO GUIADA (AMIGO OCULTO -> PRESENTES -> CEIA)
+       13. TELA 2: CONFIGURACAO GUIADA (AMIGO OCULTO -> PRESENTES -> CEIA)
        ===================================================================== */
     function renderOnboarding(container, user) {
       const key = user.name.toLowerCase();
+
+      if (isAdminRecord(user, key)) {
+        state.users[key].setupCompleted = true;
+        state.users[key].dishes = { salgado: '', sobremesa: '', bebida: '', outros: '' };
+        saveState();
+        return;
+      }
 
       if (onboardingStep === 1) {
         container.innerHTML = `
@@ -2792,7 +1575,7 @@
       if (onboardingStep === 2) {
         const listHTML = tempWishlist.length
           ? tempWishlist.map((item, idx) => renderWishlistCardHTML(item, idx)).join('')
-          : `<div class="alert alert-neutral">Nenhum presente adicionado ainda. Pesquise nos 250 produtos acima ou cole abaixo o link de um produto da <strong>Amazon</strong>, <strong>Shopee</strong> ou <strong>TikTok Shop</strong>.</div>`;
+          : `<div class="alert alert-neutral">Nenhum presente adicionado ainda. Escreva o nome de um presente e, se tiver, cole o link da loja.</div>`;
 
         container.innerHTML = `
           <div class="stepper">
@@ -2805,53 +1588,35 @@
               <h2 class="section-heading" style="margin-bottom:0;">Sua Lista de Presentes</h2>
               <span class="badge badge-amber">Ate R$ 100</span>
             </div>
-            <p class="section-desc">Pesquise entre os 250 produtos mais procurados de ate R$ 100,00.</p>
+
+            ${buildSimpleWishlistGuideHTML()}
 
             <div id="wish-error" class="alert alert-error hidden"></div>
 
-            <button type="button" class="btn btn-amz-yellow" id="btn-open-amazon-finder" style="margin-bottom:12px;">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-              <span>Pesquisar nos 250 Produtos (ate R$ 100)</span>
-            </button>
-
-            <div class="alert alert-store-tip">
-              Procurou nos 250 produtos e nao achou o que queria? Se quiser, voce pode ir no aplicativo da <strong>Amazon</strong>, <strong>Shopee</strong> ou <strong>TikTok Shop</strong> e colocar o link do produto ali embaixo que ele vai aparecer anexado no site.
-            </div>
-
-            <form id="add-wish-form" style="margin-bottom: 16px; padding-top:10px; border-top:1px solid var(--border);">
+            <form id="add-wish-form" style="margin-bottom: 14px;">
               <div class="form-group">
-                <label class="form-label" for="wish-link">Link do produto (Amazon, Shopee ou TikTok Shop)</label>
-                <input class="form-input" type="url" id="wish-link" placeholder="Cole o link da Amazon, Shopee ou TikTok Shop..." />
+                <label class="form-label" for="wish-link">Link do produto (opcional)</label>
+                <input class="form-input" type="url" id="wish-link" placeholder="Cole aqui o link da página do produto..." />
               </div>
               <div class="form-group">
-                <label class="form-label" for="wish-title">Nome do presente (ate R$ 100)</label>
+                <label class="form-label" for="wish-title">Nome do presente</label>
                 <input class="form-input" type="text" id="wish-title" placeholder="Ex: Camiseta polo tamanho G ou Livro" />
               </div>
               <button type="submit" class="btn btn-outline">Anexar produto na lista</button>
             </form>
 
-            <div style="margin-bottom: 16px;">${listHTML}</div>
+            <div style="margin-bottom: 14px;">${listHTML}</div>
 
             <div class="btn-row">
               <button type="button" class="btn btn-outline" id="btn-back-step1">Voltar</button>
-              <button type="button" class="btn btn-primary" id="btn-next-step3">Avancar para Ceia</button>
+              <button type="button" class="btn btn-primary" id="btn-next-step3">Avançar para Ceia</button>
             </div>
           </div>
         `;
 
-        document.getElementById('btn-open-amazon-finder').addEventListener('click', () => {
-          openAmazonGiftFinderSheet((newGift) => {
-            tempWishlist.push(newGift);
-            closeSheet();
-            renderOnboarding(container, user);
-          });
-        });
-
         const wishLinkInput = document.getElementById('wish-link');
         const wishTitleInput = document.getElementById('wish-title');
+
         wishLinkInput.addEventListener('input', () => {
           const extracted = extractTitleFromStoreUrl(wishLinkInput.value);
           if (extracted && !wishTitleInput.value.trim()) {
@@ -2864,16 +1629,20 @@
           const title = wishTitleInput.value.trim();
           const link = wishLinkInput.value.trim();
           const err = document.getElementById('wish-error');
-          if (!title) {
-            err.textContent = 'Escreva o nome do presente ou cole o link do produto antes de anexar.';
+
+          if (!title && !link) {
+            err.textContent = 'Escreva o nome do presente ou cole o link da loja antes de anexar.';
             err.classList.remove('hidden');
             return;
           }
-          const finalUrl = link || buildAmazonUrl(title, '0-100');
+
+          const storeName = link ? detectStoreFromUrl(link) : '';
+          const finalTitle = title || `Presente escolhido (${storeName})`;
+
           tempWishlist.push({
-            title,
-            storeName: link ? detectStoreFromUrl(link) : 'Amazon.com.br',
-            link: finalUrl,
+            title: finalTitle,
+            storeName,
+            link,
             priceRange: '0-100'
           });
           renderOnboarding(container, user);
@@ -2974,7 +1743,7 @@
     }
 
     /* =====================================================================
-       BARRA DE NAVEGACAO INFERIOR
+       14. BARRA DE NAVEGACAO INFERIOR
        ===================================================================== */
     function renderBottomNav(navEl, user) {
       const showWheelBadge = state.drawReleased && user.participatesSecretSanta && !user.hasSpun;
@@ -2990,10 +1759,9 @@
 
         <button type="button" class="nav-item ${activeTab === 'presentes' ? 'active' : ''}" data-tab="presentes">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
           </svg>
-          <span>Presentes</span>
+          <span>Minha Lista</span>
         </button>
 
         <button type="button" class="nav-item ${activeTab === 'amigo' ? 'active' : ''}" data-tab="amigo">
@@ -3041,33 +1809,112 @@
     }
 
     /* =====================================================================
-       ABA DEDICADA: LOCALIZADOR DE PRESENTES (250 ITENS)
+       15. ABA DEDICADA: SUA LISTA DE PRESENTES (SEM CATALOGO)
        ===================================================================== */
     function renderPresentesTab(container, user) {
       const userKey = user.name.toLowerCase();
 
-      function renderScreen(keepFocus = false) {
-        container.innerHTML = buildAmazonStoreHTML({ isModal: false });
-        if (keepFocus) {
-          const inp = container.querySelector('#amz-search-input');
-          if (inp) {
-            inp.focus();
-            inp.setSelectionRange(inp.value.length, inp.value.length);
-          }
+      if (!user.participatesSecretSanta) {
+        container.innerHTML = `
+          <div class="card card-accent-green">
+            <h2 class="section-heading">Sua Lista de Presentes</h2>
+            <p class="section-desc">Voce esta marcado como fora do sorteio do Amigo Oculto neste Natal, por isso nao precisa cadastrar lista de presentes.</p>
+            ${isCurrentUserAdmin() ? `
+              <button type="button" class="btn btn-outline" id="btn-go-admin-from-list">Gerenciar participacao no Painel Admin</button>
+            ` : `
+              <div class="alert alert-neutral" style="margin-bottom:0;">Caso queira participar, peca ao <strong>ADM</strong> para incluir seu nome no sorteio.</div>
+            `}
+          </div>
+        `;
+        const goBtn = document.getElementById('btn-go-admin-from-list');
+        if (goBtn) {
+          goBtn.addEventListener('click', () => {
+            activeTab = 'admin';
+            renderApp();
+          });
         }
-        bindAmazonStoreEvents(container, renderScreen, (newGift) => {
-          if (!state.users[userKey].wishlist) state.users[userKey].wishlist = [];
-          state.users[userKey].wishlist.push(newGift);
-          closeSheet();
-          saveState();
-        });
+        return;
       }
 
-      renderScreen(false);
+      const currentList = user.wishlist || [];
+      const listHTML = currentList.length
+        ? currentList.map((item, idx) => renderWishlistCardHTML(item, idx)).join('')
+        : `<div class="alert alert-neutral" style="margin-bottom:0;">Nenhum presente adicionado ainda. Escreva o nome de um presente e, se tiver, cole o link da loja.</div>`;
+
+      container.innerHTML = `
+        <div class="card card-accent-red">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px;">
+            <h2 class="section-heading" style="margin-bottom:0;">Sua Lista de Presentes</h2>
+            <span class="badge badge-amber">Ate R$ 100</span>
+          </div>
+
+          ${buildSimpleWishlistGuideHTML()}
+
+          <div id="tab-wish-error" class="alert alert-error hidden"></div>
+
+          <form id="tab-wish-form" style="margin-bottom: 14px;">
+            <div class="form-group">
+              <label class="form-label" for="tab-wish-link">Link do produto (opcional)</label>
+              <input class="form-input" type="url" id="tab-wish-link" placeholder="Cole aqui o link da página do produto..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="tab-wish-title">Nome do presente</label>
+              <input class="form-input" type="text" id="tab-wish-title" placeholder="Ex: Camiseta polo tamanho G ou Livro" />
+            </div>
+            <button type="submit" class="btn btn-outline">Anexar produto na lista</button>
+          </form>
+
+          <div>${listHTML}</div>
+        </div>
+      `;
+
+      const linkInput = document.getElementById('tab-wish-link');
+      const titleInput = document.getElementById('tab-wish-title');
+
+      linkInput.addEventListener('input', () => {
+        const extracted = extractTitleFromStoreUrl(linkInput.value);
+        if (extracted && !titleInput.value.trim()) {
+          titleInput.value = extracted;
+        }
+      });
+
+      document.getElementById('tab-wish-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = titleInput.value.trim();
+        const link = linkInput.value.trim();
+        const err = document.getElementById('tab-wish-error');
+
+        if (!title && !link) {
+          err.textContent = 'Escreva o nome do presente ou cole o link da loja antes de anexar.';
+          err.classList.remove('hidden');
+          return;
+        }
+
+        const storeName = link ? detectStoreFromUrl(link) : '';
+        const finalTitle = title || `Presente escolhido (${storeName})`;
+
+        if (!state.users[userKey].wishlist) state.users[userKey].wishlist = [];
+        state.users[userKey].wishlist.push({
+          title: finalTitle,
+          storeName,
+          link,
+          priceRange: '0-100'
+        });
+        saveState();
+      });
+
+      container.querySelectorAll('[data-remove-wish]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-remove-wish'));
+          if (!state.users[userKey].wishlist) return;
+          state.users[userKey].wishlist.splice(idx, 1);
+          saveState();
+        });
+      });
     }
 
     /* =====================================================================
-       ABA 1: MURAL DA FAMILIA
+       16. ABA 1: MURAL DA FAMILIA
        ===================================================================== */
     function renderMuralTab(container, user) {
       const userKey = user.name.toLowerCase();
@@ -3271,7 +2118,7 @@
     }
 
     /* =====================================================================
-       ABA 2: AMIGO OCULTO E ROLETA (SOMENTE LEITURA DE PARTICIPACAO)
+       17. ABA 2: AMIGO OCULTO E ROLETA
        ===================================================================== */
     function renderAmigoTab(container, user) {
       const userKey = user.name.toLowerCase();
@@ -3319,20 +2166,13 @@
               `).join('')}
             </div>
 
-            <div style="display:grid; gap:10px;">
-              <button type="button" class="btn btn-amz-yellow" id="btn-open-finder-tab">Pesquisar nos 250 Produtos (ate R$ 100)</button>
-              <button type="button" class="btn btn-outline" id="btn-edit-my-wishlist">Ver ou editar minha lista (${(user.wishlist || []).length})</button>
-            </div>
+            <button type="button" class="btn btn-outline" id="btn-edit-my-wishlist">Ver ou editar minha lista (${(user.wishlist || []).length})</button>
           </div>
         `;
 
-        document.getElementById('btn-open-finder-tab').addEventListener('click', () => {
+        document.getElementById('btn-edit-my-wishlist').addEventListener('click', () => {
           activeTab = 'presentes';
           renderApp();
-        });
-
-        document.getElementById('btn-edit-my-wishlist').addEventListener('click', () => {
-          openEditWishlistSheet(user);
         });
         return;
       }
@@ -3353,26 +2193,19 @@
               <h3 class="section-heading" style="margin-bottom:0;">Lista de ${escapeHTML(targetName)}</h3>
               <span class="badge badge-amber">Ate R$ 100</span>
             </div>
-            <p class="section-desc">Apenas voce tem acesso a estas sugestoes. Clique no botao abaixo de cada item para abrir o link da loja.</p>
+            <p class="section-desc">Apenas voce tem acesso a estas sugestoes. Se houver um link anexado, toque no botao abaixo do item para abrir a loja.</p>
 
             ${targetWishlist.length
               ? targetWishlist.map((item) => renderWishlistCardHTML(item, null)).join('')
               : `<div class="alert alert-neutral">Este participante ainda nao cadastrou itens na lista.</div>`}
           </div>
 
-          <div style="display:grid; gap:10px;">
-            <button type="button" class="btn btn-amz-yellow" id="btn-open-finder-tab">Pesquisar nos 250 Produtos (ate R$ 100)</button>
-            <button type="button" class="btn btn-outline" id="btn-edit-my-wishlist">Atualizar minha propria lista de desejos</button>
-          </div>
+          <button type="button" class="btn btn-outline" id="btn-edit-my-wishlist">Atualizar minha propria lista de desejos</button>
         `;
 
-        document.getElementById('btn-open-finder-tab').addEventListener('click', () => {
+        document.getElementById('btn-edit-my-wishlist').addEventListener('click', () => {
           activeTab = 'presentes';
           renderApp();
-        });
-
-        document.getElementById('btn-edit-my-wishlist').addEventListener('click', () => {
-          openEditWishlistSheet(user);
         });
         return;
       }
@@ -3498,99 +2331,13 @@
       ctx.stroke();
     }
 
-    function openEditWishlistSheet(user) {
-      const userKey = user.name.toLowerCase();
-      let workingList = [...(user.wishlist || [])];
-
-      function renderSheetList() {
-        const itemsHTML = workingList.length
-          ? workingList.map((item, idx) => renderWishlistCardHTML(item, idx)).join('')
-          : `<div class="alert alert-neutral">Nenhum item na lista.</div>`;
-
-        openSheet(`
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px;">
-            <h3 class="section-heading" style="margin-bottom:0;">Minha Lista de Presentes</h3>
-            <span class="badge badge-amber">Ate R$ 100</span>
-          </div>
-          <p class="section-desc">Pesquise nos 250 produtos mais procurados de ate R$ 100,00.</p>
-
-          <button type="button" class="btn btn-amz-yellow" id="sheet-open-amazon" style="margin-bottom:12px;">Pesquisar nos 250 Produtos (ate R$ 100)</button>
-
-          <div class="alert alert-store-tip">
-            Procurou nos 250 produtos e nao achou o que queria? Se quiser, voce pode ir no aplicativo da <strong>Amazon</strong>, <strong>Shopee</strong> ou <strong>TikTok Shop</strong> e colocar o link do produto ali embaixo que ele vai aparecer anexado no site.
-          </div>
-
-          <form id="sheet-wish-form" style="margin-bottom:14px; padding-top:10px; border-top:1px solid var(--border);">
-            <div class="form-group">
-              <input class="form-input" type="url" id="sheet-wish-link" placeholder="Cole o link da Amazon, Shopee ou TikTok Shop..." />
-            </div>
-            <div class="form-group">
-              <input class="form-input" type="text" id="sheet-wish-title" placeholder="Nome do presente (ate R$ 100)" required />
-            </div>
-            <button type="submit" class="btn btn-outline">Anexar produto na lista</button>
-          </form>
-
-          <div style="margin-bottom:14px;">${itemsHTML}</div>
-
-          <div class="btn-row">
-            <button type="button" class="btn btn-outline" id="sheet-wish-cancel">Cancelar</button>
-            <button type="button" class="btn btn-primary" id="sheet-wish-save">Salvar lista</button>
-          </div>
-        `, false);
-
-        document.getElementById('sheet-open-amazon').addEventListener('click', () => {
-          openAmazonGiftFinderSheet((newGift) => {
-            workingList.push(newGift);
-            renderSheetList();
-          });
-        });
-
-        const sheetLinkInput = document.getElementById('sheet-wish-link');
-        const sheetTitleInput = document.getElementById('sheet-wish-title');
-        sheetLinkInput.addEventListener('input', () => {
-          const extracted = extractTitleFromStoreUrl(sheetLinkInput.value);
-          if (extracted && !sheetTitleInput.value.trim()) {
-            sheetTitleInput.value = extracted;
-          }
-        });
-
-        document.getElementById('sheet-wish-form').addEventListener('submit', (e) => {
-          e.preventDefault();
-          const t = sheetTitleInput.value.trim();
-          const l = sheetLinkInput.value.trim();
-          if (!t) return;
-          workingList.push({
-            title: t,
-            storeName: l ? detectStoreFromUrl(l) : 'Amazon.com.br',
-            link: l || buildAmazonUrl(t, '0-100'),
-            priceRange: '0-100'
-          });
-          renderSheetList();
-        });
-
-        sheetBodyEl.querySelectorAll('[data-remove-wish]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            workingList.splice(Number(btn.getAttribute('data-remove-wish')), 1);
-            renderSheetList();
-          });
-        });
-
-        document.getElementById('sheet-wish-cancel').addEventListener('click', closeSheet);
-        document.getElementById('sheet-wish-save').addEventListener('click', () => {
-          state.users[userKey].wishlist = [...workingList];
-          closeSheet();
-          saveState();
-        });
-      }
-
-      renderSheetList();
-    }
-
     /* =====================================================================
-       ABA 3: CARDAPIO DA CEIA
+       18. ABA 3: CARDAPIO DA CEIA (ADM EXCLUIDO)
        ===================================================================== */
     function renderCeiaTab(container, user) {
-      const completedUsers = Object.values(state.users).filter((u) => u.setupCompleted && u.dishes);
+      const completedUsers = Object.entries(state.users)
+        .filter(([key, u]) => u.setupCompleted && u.dishes && !isAdminRecord(u, key))
+        .map(([, u]) => u);
 
       const renderCategory = (title, field) => {
         const items = completedUsers.filter((u) => u.dishes[field] && u.dishes[field].trim());
@@ -3607,13 +2354,15 @@
         `;
       };
 
+      const isAdmin = isCurrentUserAdmin();
+
       container.innerHTML = `
         <div class="card card-accent-green" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
           <div>
             <h2 class="section-heading" style="margin-bottom:2px;">Cardapio da Ceia</h2>
             <p class="section-desc" style="margin-bottom:0;">Pratos e bebidas confirmados pela familia.</p>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" id="btn-edit-dishes">Meus pratos</button>
+          ${!isAdmin ? `<button type="button" class="btn btn-primary btn-sm" id="btn-edit-dishes">Meus pratos</button>` : ''}
         </div>
 
         ${renderCategory('Pratos Salgados', 'salgado')}
@@ -3622,12 +2371,16 @@
         ${renderCategory('Itens Adicionais', 'outros')}
       `;
 
-      document.getElementById('btn-edit-dishes').addEventListener('click', () => {
-        openEditDishesSheet(user);
-      });
+      const editDishesBtn = document.getElementById('btn-edit-dishes');
+      if (editDishesBtn) {
+        editDishesBtn.addEventListener('click', () => {
+          openEditDishesSheet(user);
+        });
+      }
     }
 
     function openEditDishesSheet(user) {
+      if (isCurrentUserAdmin()) return;
       const userKey = user.name.toLowerCase();
       const d = user.dishes || { salgado: '', sobremesa: '', bebida: '', outros: '' };
 
@@ -3681,7 +2434,7 @@
     }
 
     /* =====================================================================
-       ABA 4: PAINEL DO ADMINISTRADOR (EXCLUSIVO PARA O ADM)
+       19. ABA 4: PAINEL DO ADMINISTRADOR (EXCLUSIVO PARA O ADM)
        ===================================================================== */
     function renderAdminTab(container, user) {
       if (!isCurrentUserAdmin()) {
@@ -3699,7 +2452,7 @@
         if (!isCurrentUserAdmin()) return;
         const targetUser = state.users[targetKey];
         if (!targetUser) return;
-        const isAdmTarget = Boolean(targetUser.isAdmin);
+        const isAdmTarget = isAdminRecord(targetUser, targetKey);
         const drawWarning = state.drawReleased
           ? ' Como o sorteio ja estava liberado, a roleta sera reiniciada automaticamente para que os demais participantes possam sortear novamente.'
           : '';
@@ -3726,7 +2479,7 @@
       container.innerHTML = `
         <div class="card card-accent-red">
           <h2 class="section-heading">Controle do Administrador</h2>
-          <p class="section-desc">Somente o <strong>ADM</strong> possui permissao para excluir participantes, retirar pessoas do sorteio ou remover o ADM do Amigo Oculto.</p>
+          <p class="section-desc">Somente o <strong>ADM</strong> possui permissao para excluir participantes, retirar pessoas do sorteio ou gerenciar a roleta. O ADM nao entra na lista da ceia.</p>
 
           <div id="admin-alert" class="alert alert-error hidden"></div>
 
@@ -3743,7 +2496,7 @@
             </button>
           ` : `
             <div class="alert alert-neutral" style="margin-top:10px; margin-bottom:0;">
-              O <strong>ADM</strong> esta fora do sorteio do Amigo Oculto.
+              O <strong>ADM</strong> esta fora do sorteio do Amigo Oculto e da lista da ceia.
             </div>
           `}
         </div>
@@ -3753,6 +2506,7 @@
           <p class="section-desc">Exclua contas de teste ou gerencie quem participa do sorteio.</p>
 
           ${allEntries.map(([key, u]) => {
+            const isAdmRow = isAdminRecord(u, key);
             let statusBadge = `<span class="badge badge-gray">Cadastro pendente</span>`;
             if (u.setupCompleted) {
               if (!u.participatesSecretSanta) {
@@ -3767,12 +2521,12 @@
             }
 
             const santaToggleBtn = u.participatesSecretSanta
-              ? `<button type="button" class="btn btn-outline btn-sm" data-remove-santa="${escapeHTML(key)}">${u.isAdmin ? 'Tirar ADM do sorteio' : 'Tirar do sorteio'}</button>`
+              ? `<button type="button" class="btn btn-outline btn-sm" data-remove-santa="${escapeHTML(key)}">${isAdmRow ? 'Tirar ADM do sorteio' : 'Tirar do sorteio'}</button>`
               : (!state.drawReleased
                 ? `<button type="button" class="btn btn-outline btn-sm" data-add-santa="${escapeHTML(key)}">Colocar no sorteio</button>`
                 : '');
 
-            const deleteUserBtn = !u.isAdmin
+            const deleteUserBtn = !isAdmRow
               ? `<button type="button" class="btn btn-red btn-sm" data-delete-user="${escapeHTML(key)}">Excluir pessoa</button>`
               : '';
 
@@ -3781,7 +2535,7 @@
                 <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
                   <div>
                     <div style="font-weight:600;">${escapeHTML(u.name)}</div>
-                    <div style="font-size:12px; color:var(--text-muted);">${u.isAdmin ? 'Administrador' : 'Familiar / Teste'}</div>
+                    <div style="font-size:12px; color:var(--text-muted);">${isAdmRow ? 'Administrador (Manutencao)' : 'Familiar / Teste'}</div>
                   </div>
                   ${statusBadge}
                 </div>
@@ -3824,7 +2578,7 @@
           if (!isCurrentUserAdmin()) return;
           const targetKey = btn.getAttribute('data-delete-user');
           const targetUser = state.users[targetKey];
-          if (!targetUser || targetUser.isAdmin) return;
+          if (!targetUser || isAdminRecord(targetUser, targetKey)) return;
 
           const wasInSanta = Boolean(targetUser.participatesSecretSanta);
           const drawWarning = (state.drawReleased && wasInSanta)
