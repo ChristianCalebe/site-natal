@@ -21,15 +21,21 @@
       --red-dark: #991B1B;
       --red-main: #B91C1C;
       --red-light: #FEE2E2;
+      --dn-blue: #2563EB;
+      --dn-blue-dark: #1D4ED8;
+      --dn-blue-soft: #EFF6FF;
+      --dn-pill-bg: #F3F4F6;
+      --dn-promo-bg: #FCE7F3;
+      --dn-promo-text: #9D174D;
       --bg-outer: #E7E2D8;
       --bg-app: #FAF7F2;
       --surface: #FFFFFF;
       --surface-subtle: #F8F7F4;
       --border: #E2DDD5;
-      --text-primary: #1C1917;
-      --text-secondary: #57534E;
-      --text-muted: #78716C;
-      --shadow-card: 0 1px 3px rgba(28, 25, 23, 0.06);
+      --text-primary: #111827;
+      --text-secondary: #4B5563;
+      --text-muted: #6B7280;
+      --shadow-card: 0 1px 3px rgba(17, 24, 39, 0.06);
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -41,6 +47,12 @@
       --red-dark: #FCA5A5;
       --red-main: #DC2626;
       --red-light: rgba(185, 28, 28, 0.28);
+      --dn-blue: #3B82F6;
+      --dn-blue-dark: #93C5FD;
+      --dn-blue-soft: rgba(59, 130, 246, 0.22);
+      --dn-pill-bg: #272420;
+      --dn-promo-bg: rgba(244, 63, 94, 0.24);
+      --dn-promo-text: #FDA4AF;
       --bg-outer: #090807;
       --bg-app: #141210;
       --surface: #1E1B18;
@@ -175,7 +187,7 @@
       flex: 1;
       overflow-y: auto;
       overflow-x: hidden;
-      padding: 16px 16px calc(92px + var(--safe-bottom));
+      padding: 14px 14px calc(92px + var(--safe-bottom));
       -webkit-overflow-scrolling: touch;
     }
 
@@ -188,7 +200,7 @@
       background-color: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px;
+      padding: 16px;
       margin-bottom: 14px;
       box-shadow: var(--shadow-card);
     }
@@ -327,6 +339,11 @@
       color: #FFFFFF;
     }
 
+    .btn-dn-blue {
+      background-color: #2563EB;
+      color: #FFFFFF;
+    }
+
     .btn-outline {
       background-color: var(--surface);
       color: var(--text-primary);
@@ -397,21 +414,43 @@
     }
 
     /* =====================================================================
-       LOCALIZADOR DE PRESENTES (ESTILO DRAW NAMES - LIMITE ATE R$ 100)
+       LOCALIZADOR DE PRESENTES — IDENTICO AO DRAWNAMES.COM.BR (LIMITE R$ 100)
        ===================================================================== */
-    .dn-search-box {
+    .dn-container {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 14px 18px;
+      box-shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
+    }
+
+    .dn-main-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .dn-search-bar {
       display: flex;
       align-items: stretch;
-      border: 1.5px solid var(--border);
+      height: 44px;
+      border: 1px solid #D1D5DB;
       border-radius: 10px;
       background-color: var(--surface);
       overflow: hidden;
-      margin-bottom: 10px;
-      transition: border-color 0.15s ease;
+      margin-bottom: 11px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .dn-search-box:focus-within {
-      border-color: #14532D;
+    [data-theme="dark"] .dn-search-bar {
+      border-color: var(--border);
+    }
+
+    .dn-search-bar:focus-within {
+      border-color: #2563EB;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
     }
 
     .dn-search-input {
@@ -421,7 +460,7 @@
       color: var(--text-primary);
       font-family: inherit;
       font-size: 16px;
-      padding: 10px 12px;
+      padding: 0 12px;
       min-width: 0;
     }
 
@@ -429,20 +468,20 @@
       outline: none;
     }
 
-    .dn-clear-btn {
+    .dn-clear-x {
       background: none;
       border: none;
-      color: var(--text-muted);
-      padding: 0 10px;
+      color: #6B7280;
+      padding: 0 11px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
     }
 
-    .dn-submit-btn {
-      width: 46px;
-      background-color: #14532D;
+    .dn-blue-search-btn {
+      width: 48px;
+      background-color: #2563EB;
       border: none;
       color: #FFFFFF;
       display: flex;
@@ -450,61 +489,64 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
+      transition: background-color 0.15s ease;
     }
 
-    .dn-submit-btn:active {
-      background-color: #B91C1C;
+    .dn-blue-search-btn:active {
+      background-color: #1D4ED8;
     }
 
-    /* Barra Horizontal de Filtros */
-    .dn-filter-strip {
+    /* Barra Horizontal de Filtros DrawNames */
+    .dn-filter-row {
       display: flex;
       align-items: center;
       gap: 7px;
       overflow-x: auto;
       padding-bottom: 6px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       scrollbar-width: none;
     }
 
-    .dn-filter-strip::-webkit-scrollbar {
+    .dn-filter-row::-webkit-scrollbar {
       display: none;
     }
 
-    .dn-pill {
+    .dn-chip {
       display: inline-flex;
       align-items: center;
       gap: 5px;
       height: 32px;
       padding: 0 11px;
-      border-radius: 8px;
+      border-radius: 7px;
       font-family: inherit;
       font-size: 12px;
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
-      border: 1px solid var(--border);
-      background-color: var(--surface-subtle);
+      border: 1px solid transparent;
+      background-color: var(--dn-pill-bg);
       color: var(--text-primary);
       flex-shrink: 0;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
     }
 
-    .dn-pill.active {
-      border: 1.5px solid #B91C1C;
-      background-color: var(--red-light);
-      color: var(--red-dark);
+    .dn-chip.active-blue {
+      border: 1.5px solid var(--dn-blue);
+      background-color: var(--dn-blue-soft);
+      color: var(--dn-blue-dark);
     }
 
-    .dn-pill.count-active {
-      border: 1.5px solid #166534;
-      background-color: var(--green-light);
-      color: var(--green-main);
+    .dn-chip.count-pill {
+      border: 1.5px solid var(--dn-blue);
+      background-color: var(--surface);
+      color: var(--dn-blue);
+      padding: 0 10px;
     }
 
-    .dn-clear-all {
+    .dn-reset-link {
       background: none;
       border: none;
-      color: #B91C1C;
+      color: var(--dn-blue);
       font-family: inherit;
       font-size: 12px;
       font-weight: 600;
@@ -514,35 +556,31 @@
       flex-shrink: 0;
     }
 
-    [data-theme="dark"] .dn-clear-all {
-      color: #FCA5A5;
-    }
-
-    .dn-popover {
+    .dn-dropdown-panel {
       background-color: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 12px;
+      padding: 11px;
+      margin-bottom: 10px;
     }
 
-    .dn-popover-title {
+    .dn-dropdown-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       font-size: 12px;
       font-weight: 700;
       color: var(--text-secondary);
       margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
     }
 
-    .dn-option-grid {
+    .dn-opt-wrap {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
     }
 
-    .dn-opt-chip {
+    .dn-opt-btn {
       font-family: inherit;
       font-size: 12px;
       font-weight: 500;
@@ -554,139 +592,140 @@
       cursor: pointer;
     }
 
-    .dn-opt-chip.selected {
-      background-color: #14532D;
-      border-color: #14532D;
+    .dn-opt-btn.selected {
+      background-color: #2563EB;
+      border-color: #2563EB;
       color: #FFFFFF;
       font-weight: 600;
     }
 
-    .dn-disclaimer {
+    .dn-affiliate-note {
       font-size: 11px;
       color: var(--text-muted);
-      margin-bottom: 12px;
       line-height: 1.35;
+      margin-bottom: 12px;
     }
 
-    /* Grelha de Produtos 2 Colunas */
-    .dn-grid {
+    /* Grelha de Produtos Estilo DrawNames */
+    .dn-products-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 11px;
     }
 
-    .dn-card {
+    .dn-product-card {
       background-color: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid #E5E7EB;
       border-radius: 12px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       cursor: pointer;
-      box-shadow: var(--shadow-card);
-      transition: transform 0.12s ease, border-color 0.15s ease;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
 
-    .dn-card:active {
+    [data-theme="dark"] .dn-product-card {
+      border-color: var(--border);
+    }
+
+    .dn-product-card:active {
       transform: scale(0.98);
-      border-color: #B91C1C;
+      border-color: #2563EB;
     }
 
-    .dn-card-media {
+    .dn-thumb-box {
       position: relative;
       width: 100%;
-      height: 138px;
+      height: 152px;
       background-color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 12px;
-      border-bottom: 1px solid var(--border);
+      padding: 10px;
     }
 
-    .dn-card-media svg {
-      width: 96px;
-      height: 96px;
+    .dn-thumb-box svg {
+      width: 100%;
+      height: 100%;
+      max-width: 116px;
+      max-height: 126px;
       display: block;
     }
 
-    .dn-promo-tag {
+    .dn-badge-promo {
       position: absolute;
       left: 8px;
       bottom: 8px;
-      background-color: #FEE2E2;
-      color: #991B1B;
+      background-color: #FCE7F3;
+      color: #9D174D;
       font-size: 10px;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 3px 8px;
       border-radius: 5px;
+      letter-spacing: -0.01em;
     }
 
-    .dn-fab-arrow {
+    .dn-circle-arrow {
       position: absolute;
       right: 8px;
-      bottom: -15px;
-      width: 32px;
-      height: 32px;
+      bottom: -16px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      background-color: #B91C1C;
+      background-color: #2563EB;
       color: #FFFFFF;
       border: 2px solid var(--surface);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.35);
       z-index: 2;
     }
 
-    .dn-card-body {
-      padding: 12px 10px 10px;
+    .dn-info-box {
+      padding: 11px 10px 10px;
       display: flex;
       flex-direction: column;
       gap: 3px;
+      border-top: 1px solid #F3F4F6;
     }
 
-    .dn-price-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 4px;
-      padding-right: 26px;
+    [data-theme="dark"] .dn-info-box {
+      border-top-color: var(--border);
     }
 
-    .dn-price-now {
-      font-size: 13px;
+    .dn-price-current {
+      font-size: 14px;
       font-weight: 700;
       color: var(--text-primary);
+      padding-right: 30px;
+      letter-spacing: -0.01em;
     }
 
-    .dn-meta-row {
+    .dn-price-likes-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 4px;
     }
 
-    .dn-price-old {
+    .dn-price-strike {
       font-size: 11px;
-      color: var(--text-muted);
+      color: #9CA3AF;
       text-decoration: line-through;
     }
 
-    .dn-likes {
+    .dn-heart-count {
       display: inline-flex;
       align-items: center;
       gap: 3px;
       font-size: 11px;
       font-weight: 700;
-      color: #B91C1C;
+      color: var(--dn-blue);
     }
 
-    [data-theme="dark"] .dn-likes {
-      color: #FCA5A5;
-    }
-
-    .dn-card-title {
+    .dn-product-name {
       font-size: 12px;
       font-weight: 500;
       color: var(--text-secondary);
@@ -696,11 +735,11 @@
       margin-top: 2px;
     }
 
-    .dn-custom-banner {
-      border: 1.5px solid #B91C1C;
+    .dn-amazon-live-box {
+      border: 1.5px solid #2563EB;
+      background-color: var(--dn-blue-soft);
       border-radius: 12px;
       padding: 12px;
-      background-color: var(--surface-subtle);
       margin-bottom: 12px;
     }
 
@@ -755,7 +794,7 @@
       margin-top: 9px;
       padding: 7px 12px;
       border-radius: 8px;
-      background-color: #14532D;
+      background-color: #2563EB;
       color: #FFFFFF;
       font-size: 12px;
       font-weight: 600;
@@ -803,10 +842,11 @@
       gap: 4px;
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       cursor: pointer;
       position: relative;
+      padding: 0 2px;
     }
 
     .nav-item.active {
@@ -817,7 +857,7 @@
       content: '';
       position: absolute;
       top: 0;
-      width: 28px;
+      width: 26px;
       height: 3px;
       background-color: #DC2626;
       border-radius: 0 0 4px 4px;
@@ -826,7 +866,7 @@
     .nav-badge {
       position: absolute;
       top: 8px;
-      right: calc(50% - 16px);
+      right: calc(50% - 15px);
       width: 8px;
       height: 8px;
       border-radius: 50%;
@@ -1039,6 +1079,11 @@
       color: var(--red-dark);
     }
 
+    .badge-blue {
+      background-color: var(--dn-blue-soft);
+      color: var(--dn-blue-dark);
+    }
+
     .badge-gray {
       background-color: var(--surface-subtle);
       color: var(--text-secondary);
@@ -1187,50 +1232,56 @@
     };
 
     /* =====================================================================
-       3. CATALOGO VISUAL DE PRESENTES AMAZON.COM.BR (TETO MAXIMO DE R$ 100)
+       3. CATALOGO DRAWNAMES / AMAZON.COM.BR (LIMITE MAXIMO R$ 100,00)
        ===================================================================== */
     const AMAZON_CATALOG = [
-      { id: 'amz1', title: 'O massacre da familia Hope', category: 'Livros', gender: 'Unissex', age: 'Adulto', priceRange: '0-50', priceNow: 'R$ 38,57*', priceOld: 'R$ 69,90', promo: 'Oferta', likes: '2.8K', art: 'book-hope', query: 'Livro O massacre da familia Hope Riley Sager' },
-      { id: 'amz2', title: 'A hora da estrela: Edicao comemorativa', category: 'Livros', gender: 'Unissex', age: 'Adulto', priceRange: '0-50', priceNow: 'R$ 29,03*', priceOld: 'R$ 44,90', promo: 'Oferta', likes: '2.3K', art: 'book-clarice', query: 'Livro A hora da estrela Clarice Lispector' },
-      { id: 'amz3', title: 'Jantar secreto - Raphael Montes', category: 'Livros', gender: 'Unissex', age: 'Adulto', priceRange: '0-50', priceNow: 'R$ 34,90*', priceOld: 'R$ 59,90', promo: 'Oferta', likes: '3.1K', art: 'book-jantar', query: 'Livro Jantar Secreto Raphael Montes' },
-      { id: 'amz4', title: 'A cabeca do santo - Socorro Acioli', category: 'Livros', gender: 'Unissex', age: 'Jovem', priceRange: '0-50', priceNow: 'R$ 32,40*', priceOld: 'R$ 49,90', promo: 'Oferta', likes: '1.9K', art: 'book-santo', query: 'Livro A cabeca do santo Socorro Acioli' },
-      { id: 'amz5', title: 'Escova Secadora Britania Soft Bec07r', category: 'Beleza', gender: 'Feminino', age: 'Adulto', priceRange: '50-100', priceNow: 'R$ 79,90*', priceOld: 'R$ 157,07', promo: 'Oferta', likes: '4.6K', art: 'brush', query: 'Escova Secadora Britania' },
-      { id: 'amz6', title: 'Kit Banho Premium Melancia Hidratante', category: 'Beleza', gender: 'Feminino', age: 'Jovem', priceRange: '50-100', priceNow: 'R$ 63,90*', priceOld: 'R$ 72,90', promo: 'Oferta', likes: '2.6K', art: 'skincare', query: 'Kit Banho Hidratante Corporal' },
-      { id: 'amz7', title: 'Mochila Executiva Impermeavel Notebook', category: 'Moda e Acessorios', gender: 'Unissex', age: 'Adulto', priceRange: '50-100', priceNow: 'R$ 89,90*', priceOld: 'R$ 139,90', promo: '', likes: '3.4K', art: 'backpack', query: 'Mochila Executiva Impermeavel Notebook' },
-      { id: 'amz8', title: 'Luminaria de Leitura LED Recarregavel', category: 'Livros', gender: 'Unissex', age: 'Jovem', priceRange: '0-50', priceNow: 'R$ 39,90*', priceOld: 'R$ 54,90', promo: '', likes: '2.1K', art: 'lamp', query: 'Luminaria de Leitura Clip LED' },
-      { id: 'amz9', title: 'Fone de Ouvido Sem Fio Philips TAT1108', category: 'Eletronicos', gender: 'Unissex', age: 'Jovem', priceRange: '50-100', priceNow: 'R$ 89,90*', priceOld: 'R$ 129,90', promo: 'Destaque', likes: '5.2K', art: 'earbuds', query: 'Fone de Ouvido Bluetooth Philips TAT1108' },
-      { id: 'amz10', title: 'Lampada Inteligente Wi-Fi RGB Alexa', category: 'Eletronicos', gender: 'Unissex', age: 'Adulto', priceRange: '0-50', priceNow: 'R$ 44,90*', priceOld: 'R$ 69,90', promo: 'Oferta', likes: '4.4K', art: 'bulb', query: 'Lampada Inteligente Wi-Fi Positivo' },
-      { id: 'amz11', title: 'Garrafa Termica Inox Parede Dupla 500ml', category: 'Esporte e Lazer', gender: 'Unissex', age: 'Adulto', priceRange: '50-100', priceNow: 'R$ 59,90*', priceOld: 'R$ 89,90', promo: 'Oferta', likes: '3.8K', art: 'tumbler', query: 'Garrafa Termica Inox 500ml' },
-      { id: 'amz12', title: 'Kit Barba e Pos-Barba Nivea Men', category: 'Beleza', gender: 'Masculino', age: 'Adulto', priceRange: '0-50', priceNow: 'R$ 45,90*', priceOld: 'R$ 64,90', promo: 'Oferta', likes: '3.5K', art: 'skincare', query: 'Kit Barba Nivea Men' },
-      { id: 'amz13', title: 'Caneca Termica Inox com Tampa 450ml', category: 'Casa e Cozinha', gender: 'Unissex', age: 'Idoso', priceRange: '50-100', priceNow: 'R$ 54,90*', priceOld: 'R$ 79,90', promo: '', likes: '2.7K', art: 'mug', query: 'Caneca Termica Inox com Tampa' },
-      { id: 'amz14', title: 'Manta Microfibra Casal Toque Macio', category: 'Casa e Cozinha', gender: 'Unissex', age: 'Idoso', priceRange: '50-100', priceNow: 'R$ 69,90*', priceOld: 'R$ 99,90', promo: 'Oferta', likes: '4.1K', art: 'blanket', query: 'Manta Microfibra Casal' },
-      { id: 'amz15', title: 'Jogo de Tabuleiro Perfil Express Grow', category: 'Brinquedos e Jogos', gender: 'Unissex', age: 'Infantil', priceRange: '50-100', priceNow: 'R$ 64,90*', priceOld: 'R$ 89,90', promo: '', likes: '3.3K', art: 'boardgame', query: 'Jogo de Tabuleiro Perfil Express' },
-      { id: 'amz16', title: 'Carteira Masculina Couro Slim', category: 'Moda e Acessorios', gender: 'Masculino', age: 'Idoso', priceRange: '50-100', priceNow: 'R$ 64,90*', priceOld: 'R$ 89,90', promo: 'Oferta', likes: '2.9K', art: 'wallet', query: 'Carteira Masculina Couro Slim' },
-      { id: 'amz17', title: 'Camisa Polo Basica Algodao Masculina', category: 'Moda e Acessorios', gender: 'Masculino', age: 'Adulto', priceRange: '50-100', priceNow: 'R$ 79,90*', priceOld: 'R$ 99,90', promo: '', likes: '2.4K', art: 'polo', query: 'Camisa Polo Masculina Algodao' },
-      { id: 'amz18', title: 'Kit Carrinhos Hot Wheels 5 Unidades', category: 'Brinquedos e Jogos', gender: 'Masculino', age: 'Infantil', priceRange: '0-50', priceNow: 'R$ 49,90*', priceOld: 'R$ 64,90', promo: 'Oferta', likes: '3.9K', art: 'toycar', query: 'Kit Hot Wheels 5 carrinhos' }
+      { id: 'dn1', title: 'Escova Secadora Britania Soft Bec07r', category: 'Beleza', gender: 'Feminino', age: 'Adulto', priceRange: '60-100', priceNow: 'R$ 79,90*', priceOld: 'R$ 157,07', promo: 'Oferta', likes: '4.6K', art: 'brush', query: 'Escova Secadora Britania Soft' },
+      { id: 'dn2', title: 'O massacre da familia Hope - Riley Sager', category: 'Livros', gender: 'Unissex', age: 'Adulto', priceRange: '30-60', priceNow: 'R$ 38,57*', priceOld: 'R$ 69,90', promo: 'Oferta', likes: '2.8K', art: 'book-hope', query: 'Livro O massacre da familia Hope Riley Sager' },
+      { id: 'dn3', title: 'Kit Banho Premium Melancia Hidratante', category: 'Beleza', gender: 'Feminino', age: 'Jovem', priceRange: '60-100', priceNow: 'R$ 63,90*', priceOld: 'R$ 72,90', promo: 'Oferta', likes: '2.6K', art: 'skincare', query: 'Kit Banho Hidratante Melancia' },
+      { id: 'dn4', title: 'A hora da estrela: Edicao comemorativa', category: 'Livros', gender: 'Unissex', age: 'Adulto', priceRange: '0-30', priceNow: 'R$ 29,03*', priceOld: 'R$ 44,90', promo: 'Oferta', likes: '2.3K', art: 'book-clarice', query: 'Livro A hora da estrela Clarice Lispector' },
+      { id: 'dn5', title: 'Mochila Executiva Impermeavel Notebook', category: 'Moda e Acessorios', gender: 'Unissex', age: 'Adulto', priceRange: '60-100', priceNow: 'R$ 89,90*', priceOld: 'R$ 139,90', promo: '', likes: '3.4K', art: 'backpack', query: 'Mochila Executiva Impermeavel Notebook' },
+      { id: 'dn6', title: 'A cabeca do santo - Socorro Acioli', category: 'Livros', gender: 'Unissex', age: 'Jovem', priceRange: '30-60', priceNow: 'R$ 32,40*', priceOld: 'R$ 49,90', promo: 'Oferta', likes: '1.9K', art: 'book-santo', query: 'Livro A cabeca do santo Socorro Acioli' },
+      { id: 'dn7', title: 'Jantar secreto - Raphael Montes', category: 'Livros', gender: 'Unissex', age: 'Adulto', priceRange: '30-60', priceNow: 'R$ 34,90*', priceOld: 'R$ 59,90', promo: 'Oferta', likes: '3.1K', art: 'book-jantar', query: 'Livro Jantar Secreto Raphael Montes' },
+      { id: 'dn8', title: 'Luminaria de Leitura Clip LED Recarregavel', category: 'Livros', gender: 'Unissex', age: 'Jovem', priceRange: '30-60', priceNow: 'R$ 39,90*', priceOld: 'R$ 54,90', promo: '', likes: '2.1K', art: 'lamp', query: 'Luminaria de Leitura Clip LED' },
+      { id: 'dn9', title: 'Fone Bluetooth Sem Fio Philips TAT1108', category: 'Eletronicos', gender: 'Unissex', age: 'Jovem', priceRange: '60-100', priceNow: 'R$ 89,90*', priceOld: 'R$ 129,90', promo: 'Oferta', likes: '5.2K', art: 'earbuds', query: 'Fone de Ouvido Bluetooth Philips TAT1108' },
+      { id: 'dn10', title: 'Lampada Inteligente Wi-Fi RGB Alexa', category: 'Eletronicos', gender: 'Unissex', age: 'Adulto', priceRange: '30-60', priceNow: 'R$ 44,90*', priceOld: 'R$ 69,90', promo: 'Oferta', likes: '4.4K', art: 'bulb', query: 'Lampada Inteligente Wi-Fi Positivo' },
+      { id: 'dn11', title: 'Garrafa Termica Inox Parede Dupla 500ml', category: 'Esporte e Lazer', gender: 'Unissex', age: 'Adulto', priceRange: '30-60', priceNow: 'R$ 59,90*', priceOld: 'R$ 89,90', promo: 'Oferta', likes: '3.8K', art: 'tumbler', query: 'Garrafa Termica Inox 500ml' },
+      { id: 'dn12', title: 'Kit Barba e Pos-Barba Nivea Men Deep', category: 'Beleza', gender: 'Masculino', age: 'Adulto', priceRange: '30-60', priceNow: 'R$ 45,90*', priceOld: 'R$ 64,90', promo: 'Oferta', likes: '3.5K', art: 'skincare-men', query: 'Kit Barba Nivea Men' },
+      { id: 'dn13', title: 'Caneca Termica Inox com Tampa 450ml', category: 'Casa e Cozinha', gender: 'Unissex', age: 'Idoso', priceRange: '30-60', priceNow: 'R$ 54,90*', priceOld: 'R$ 79,90', promo: '', likes: '2.7K', art: 'mug', query: 'Caneca Termica Inox com Tampa' },
+      { id: 'dn14', title: 'Manta Microfibra Casal Toque Macio', category: 'Casa e Cozinha', gender: 'Unissex', age: 'Idoso', priceRange: '60-100', priceNow: 'R$ 69,90*', priceOld: 'R$ 99,90', promo: 'Oferta', likes: '4.1K', art: 'blanket', query: 'Manta Microfibra Casal' },
+      { id: 'dn15', title: 'Jogo de Tabuleiro Perfil Express Grow', category: 'Jogos e Brinquedos', gender: 'Unissex', age: 'Infantil', priceRange: '60-100', priceNow: 'R$ 64,90*', priceOld: 'R$ 89,90', promo: '', likes: '3.3K', art: 'boardgame', query: 'Jogo de Tabuleiro Perfil Express' },
+      { id: 'dn16', title: 'Carteira Masculina Couro Legitimo Slim', category: 'Moda e Acessorios', gender: 'Masculino', age: 'Idoso', priceRange: '60-100', priceNow: 'R$ 64,90*', priceOld: 'R$ 89,90', promo: 'Oferta', likes: '2.9K', art: 'wallet', query: 'Carteira Masculina Couro Slim' },
+      { id: 'dn17', title: 'Camisa Polo Basica Algodao Masculina', category: 'Moda e Acessorios', gender: 'Masculino', age: 'Adulto', priceRange: '60-100', priceNow: 'R$ 79,90*', priceOld: 'R$ 99,90', promo: '', likes: '2.4K', art: 'polo', query: 'Camisa Polo Masculina Algodao' },
+      { id: 'dn18', title: 'Kit Carrinhos Hot Wheels 5 Unidades', category: 'Jogos e Brinquedos', gender: 'Masculino', age: 'Infantil', priceRange: '30-60', priceNow: 'R$ 49,90*', priceOld: 'R$ 64,90', promo: 'Oferta', likes: '3.9K', art: 'toycar', query: 'Kit Hot Wheels 5 carrinhos' },
+      { id: 'dn19', title: 'Cafe em Graos Orfeu Classico 250g', category: 'Casa e Cozinha', gender: 'Unissex', age: 'Idoso', priceRange: '0-30', priceNow: 'R$ 26,90*', priceOld: 'R$ 34,90', promo: 'Oferta', likes: '4.8K', art: 'coffee', query: 'Cafe Orfeu Classico 250g' },
+      { id: 'dn20', title: 'Kit Canetas Marca Texto Pastel 6 Cores', category: 'Livros', gender: 'Feminino', age: 'Jovem', priceRange: '0-30', priceNow: 'R$ 22,90*', priceOld: 'R$ 32,00', promo: '', likes: '3.7K', art: 'pens', query: 'Kit Marca Texto Pastel Stabilo' }
     ];
 
-    function getProductArtSVG(art) {
-      const arts = {
-        'book-hope': `<svg viewBox="0 0 100 100"><rect x="22" y="8" width="56" height="84" rx="4" fill="#1E293B"/><rect x="22" y="8" width="6" height="84" fill="#0F172A"/><text x="53" y="25" text-anchor="middle" fill="#EF4444" font-size="7" font-weight="700" font-family="Inter">RILEY SAGER</text><text x="53" y="42" text-anchor="middle" fill="#93C5FD" font-size="7.5" font-weight="700" font-family="Inter">MASSACRE</text><text x="53" y="51" text-anchor="middle" fill="#93C5FD" font-size="6.5" font-weight="700" font-family="Inter">DA FAMILIA</text><text x="53" y="66" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter">HOPE</text><path d="M28 82 L44 74 L60 80 L78 72 L78 92 L28 92 Z" fill="#020617"/></svg>`,
-        'book-clarice': `<svg viewBox="0 0 100 100"><rect x="22" y="8" width="56" height="84" rx="4" fill="#D97706"/><rect x="22" y="8" width="6" height="84" fill="#92400E"/><circle cx="54" cy="36" r="16" fill="#FDE68A" opacity="0.85"/><text x="53" y="56" text-anchor="middle" fill="#1C1917" font-size="12" font-weight="700" font-family="Inter">clarice</text><text x="53" y="68" text-anchor="middle" fill="#FEF3C7" font-size="6" font-weight="600" font-family="Inter">A HORA DA ESTRELA</text></svg>`,
-        'book-jantar': `<svg viewBox="0 0 100 100"><rect x="22" y="8" width="56" height="84" rx="4" fill="#F8FAFC" stroke="#E2E8F0"/><circle cx="52" cy="52" r="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><text x="52" y="45" text-anchor="middle" fill="#334155" font-size="7.5" font-weight="700" font-family="Inter">JANTAR</text><text x="52" y="54" text-anchor="middle" fill="#334155" font-size="7.5" font-weight="700" font-family="Inter">SECRETO</text><text x="52" y="64" text-anchor="middle" fill="#B91C1C" font-size="5.5" font-weight="700" font-family="Inter">RAPHAEL MONTES</text><circle cx="64" cy="24" r="7" fill="#B91C1C"/></svg>`,
-        'book-santo': `<svg viewBox="0 0 100 100"><rect x="22" y="8" width="56" height="84" rx="4" fill="#EAB308"/><rect x="22" y="8" width="6" height="84" fill="#A16207"/><text x="53" y="26" text-anchor="middle" fill="#1C1917" font-size="6.5" font-weight="700" font-family="Inter">A CABECA</text><text x="53" y="34" text-anchor="middle" fill="#1C1917" font-size="6.5" font-weight="700" font-family="Inter">DO SANTO</text><path d="M44 64 C44 48, 62 48, 62 64 Z" fill="#B91C1C"/><text x="53" y="80" text-anchor="middle" fill="#1C1917" font-size="5.5" font-weight="700" font-family="Inter">SOCORRO ACIOLI</text></svg>`,
-        'brush': `<svg viewBox="0 0 100 100"><g transform="rotate(-38 50 50)"><rect x="42" y="10" width="16" height="38" rx="8" fill="#334155"/><line x1="39" y1="16" x2="61" y2="16" stroke="#94A3B8" stroke-width="2"/><line x1="39" y1="22" x2="61" y2="22" stroke="#94A3B8" stroke-width="2"/><line x1="39" y1="28" x2="61" y2="28" stroke="#94A3B8" stroke-width="2"/><line x1="39" y1="34" x2="61" y2="34" stroke="#94A3B8" stroke-width="2"/><line x1="39" y1="40" x2="61" y2="40" stroke="#94A3B8" stroke-width="2"/><rect x="43" y="48" width="14" height="34" rx="5" fill="#E7D3C5"/><circle cx="50" cy="62" r="2.5" fill="#B91C1C"/><path d="M50 82 L50 94" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/></g></svg>`,
-        'skincare': `<svg viewBox="0 0 100 100"><rect x="18" y="32" width="16" height="52" rx="4" fill="#FB7185"/><rect x="22" y="22" width="8" height="10" fill="#1E293B"/><rect x="38" y="36" width="16" height="48" rx="4" fill="#FDA4AF"/><rect x="42" y="26" width="8" height="10" fill="#1E293B"/><rect x="58" y="54" width="26" height="30" rx="5" fill="#FECDD3"/><rect x="58" y="48" width="26" height="6" rx="2" fill="#1E293B"/></svg>`,
-        'backpack': `<svg viewBox="0 0 100 100"><path d="M36 22 C36 12, 64 12, 64 22" fill="none" stroke="#1E293B" stroke-width="5"/><rect x="26" y="22" width="48" height="64" rx="14" fill="#1E293B"/><rect x="32" y="50" width="36" height="28" rx="7" fill="#334155"/><line x1="34" y1="58" x2="66" y2="58" stroke="#94A3B8" stroke-width="2"/></svg>`,
-        'lamp': `<svg viewBox="0 0 100 100"><rect x="24" y="72" width="28" height="12" rx="4" fill="#CBD5E1"/><path d="M38 72 C34 45, 44 26, 66 26" fill="none" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/><ellipse cx="70" cy="26" rx="12" ry="6" fill="#FDE047" stroke="#CBD5E1" stroke-width="2"/><polygon points="60,32 80,32 88,68 52,68" fill="#FEF9C3" opacity="0.7"/></svg>`,
-        'earbuds': `<svg viewBox="0 0 100 100"><rect x="26" y="24" width="48" height="54" rx="16" fill="#1E293B"/><line x1="26" y1="44" x2="74" y2="44" stroke="#475569" stroke-width="2"/><circle cx="40" cy="34" r="5" fill="#F8FAFC"/><circle cx="60" cy="34" r="5" fill="#F8FAFC"/><circle cx="50" cy="60" r="3" fill="#22C55E"/></svg>`,
-        'bulb': `<svg viewBox="0 0 100 100"><path d="M34 42 C34 24, 66 24, 66 42 C66 52, 58 58, 58 66 L42 66 C42 58, 34 52, 34 42 Z" fill="#FDE047" stroke="#EAB308" stroke-width="2"/><rect x="42" y="66" width="16" height="12" rx="2" fill="#94A3B8"/><rect x="45" y="78" width="10" height="5" rx="2" fill="#475569"/></svg>`,
-        'tumbler': `<svg viewBox="0 0 100 100"><rect x="36" y="14" width="28" height="10" rx="3" fill="#1E293B"/><rect x="44" y="8" width="12" height="6" rx="2" fill="#94A3B8"/><path d="M35 24 L65 24 L61 86 L39 86 Z" fill="#14532D"/><rect x="37" y="46" width="26" height="12" fill="#FFFFFF" opacity="0.2"/></svg>`,
-        'mug': `<svg viewBox="0 0 100 100"><path d="M66 36 L78 36 C83 36, 83 64, 78 64 L66 64" fill="none" stroke="#334155" stroke-width="6"/><rect x="26" y="26" width="42" height="54" rx="6" fill="#1E293B"/><rect x="24" y="20" width="46" height="7" rx="3" fill="#94A3B8"/></svg>`,
-        'blanket': `<svg viewBox="0 0 100 100"><rect x="20" y="26" width="60" height="48" rx="8" fill="#B91C1C"/><rect x="20" y="38" width="60" height="10" fill="#14532D"/><rect x="20" y="56" width="60" height="6" fill="#FAF7F2" opacity="0.4"/></svg>`,
-        'boardgame': `<svg viewBox="0 0 100 100"><rect x="18" y="22" width="64" height="56" rx="6" fill="#14532D"/><rect x="26" y="30" width="48" height="40" rx="4" fill="#FAF7F2"/><circle cx="40" cy="46" r="6" fill="#B91C1C"/><circle cx="60" cy="54" r="6" fill="#EAB308"/></svg>`,
-        'wallet': `<svg viewBox="0 0 100 100"><rect x="20" y="28" width="60" height="44" rx="8" fill="#44403C"/><rect x="56" y="42" width="26" height="16" rx="4" fill="#292524"/><circle cx="64" cy="50" r="3" fill="#D6D3D1"/></svg>`,
-        'polo': `<svg viewBox="0 0 100 100"><path d="M32 22 L16 36 L24 46 L32 40 L32 82 L68 82 L68 40 L76 46 L84 36 L68 22 L56 26 L44 26 Z" fill="#14532D"/><path d="M42 22 L50 32 L58 22" fill="none" stroke="#FFFFFF" stroke-width="2.5"/></svg>`,
-        'toycar': `<svg viewBox="0 0 100 100"><path d="M18 60 L26 42 L66 42 L82 56 L82 68 L18 68 Z" fill="#DC2626"/><polygon points="32,45 48,45 48,54 28,54" fill="#BAE6FD"/><polygon points="52,45 64,45 72,54 52,54" fill="#BAE6FD"/><circle cx="32" cy="68" r="9" fill="#1E293B"/><circle cx="32" cy="68" r="4" fill="#CBD5E1"/><circle cx="68" cy="68" r="9" fill="#1E293B"/><circle cx="68" cy="68" r="4" fill="#CBD5E1"/></svg>`
+    /* Ilustracoes de estudio realistas para cada produto */
+    function getStudioProductSVG(art) {
+      const svgs = {
+        'brush': `<svg viewBox="0 0 120 130"><defs><linearGradient id="brBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F5E6DC"/><stop offset="100%" stop-color="#D6B8A6"/></linearGradient><linearGradient id="brHead" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1F2937"/><stop offset="50%" stop-color="#4B5563"/><stop offset="100%" stop-color="#111827"/></linearGradient></defs><g transform="rotate(-38 60 65)"><rect x="49" y="10" width="22" height="48" rx="11" fill="url(#brHead)"/><g stroke="#9CA3AF" stroke-width="1.8" stroke-linecap="round"><line x1="45" y1="18" x2="75" y2="18"/><line x1="44" y1="25" x2="76" y2="25"/><line x1="44" y1="32" x2="76" y2="32"/><line x1="44" y1="39" x2="76" y2="39"/><line x1="45" y1="46" x2="75" y2="46"/></g><rect x="51" y="58" width="18" height="44" rx="6" fill="url(#brBody)" stroke="#C7A693" stroke-width="0.8"/><rect x="55" y="72" width="10" height="5" rx="2.5" fill="#9CA3AF"/><path d="M60 102 C60 112, 72 116, 82 110" fill="none" stroke="#1F2937" stroke-width="4.5" stroke-linecap="round"/></g></svg>`,
+        'book-hope': `<svg viewBox="0 0 120 130"><defs><linearGradient id="bkHope" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#334155"/><stop offset="55%" stop-color="#1E293B"/><stop offset="100%" stop-color="#020617"/></linearGradient></defs><rect x="26" y="8" width="70" height="114" rx="4" fill="url(#bkHope)"/><rect x="26" y="8" width="7" height="114" fill="#090D16" opacity="0.7"/><text x="64" y="25" text-anchor="middle" fill="#EF4444" font-size="8.5" font-weight="800" font-family="Inter">RILEY SAGER</text><text x="64" y="45" text-anchor="middle" fill="#93C5FD" font-size="9" font-weight="700" font-family="Inter">MASSACRE</text><text x="64" y="56" text-anchor="middle" fill="#93C5FD" font-size="7.5" font-weight="700" font-family="Inter">DA FAMILIA</text><text x="64" y="76" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" font-family="Inter">HOPE</text><path d="M33 108 L52 94 L72 103 L96 90 L96 122 L33 122 Z" fill="#020617"/></svg>`,
+        'skincare': `<svg viewBox="0 0 120 130"><rect x="14" y="34" width="22" height="74" rx="5" fill="#FB7185"/><rect x="19" y="20" width="12" height="14" rx="2" fill="#1F2937"/><rect x="21" y="14" width="8" height="6" fill="#4B5563"/><rect x="42" y="40" width="22" height="68" rx="5" fill="#F43F5E"/><rect x="47" y="26" width="12" height="14" rx="2" fill="#1F2937"/><rect x="70" y="68" width="36" height="40" rx="6" fill="#FDA4AF"/><rect x="70" y="60" width="36" height="8" rx="3" fill="#1F2937"/><rect x="75" y="78" width="26" height="16" rx="2" fill="#FFF1F2"/></svg>`,
+        'book-clarice': `<svg viewBox="0 0 120 130"><rect x="26" y="8" width="70" height="114" rx="4" fill="#D97706"/><rect x="26" y="8" width="7" height="114" fill="#78350F" opacity="0.6"/><path d="M55 20 L66 44 L90 42 L72 60 L82 84 L60 70 L38 84 L48 60 L33 42 L54 44 Z" fill="#FDE68A" opacity="0.85"/><text x="64" y="68" text-anchor="middle" fill="#111827" font-size="16" font-weight="800" font-family="Inter">clarice</text><text x="64" y="82" text-anchor="middle" fill="#FEF3C7" font-size="6.5" font-weight="700" font-family="Inter">A HORA DA ESTRELA</text></svg>`,
+        'backpack': `<svg viewBox="0 0 120 130"><path d="M44 26 C44 13, 76 13, 76 26" fill="none" stroke="#1F2937" stroke-width="6"/><rect x="28" y="24" width="64" height="88" rx="18" fill="#1F2937"/><rect x="35" y="60" width="50" height="42" rx="10" fill="#374151"/><line x1="38" y1="70" x2="82" y2="70" stroke="#9CA3AF" stroke-width="2"/><polygon points="60,40 65,48 55,48" fill="#9CA3AF"/></svg>`,
+        'book-santo': `<svg viewBox="0 0 120 130"><rect x="26" y="8" width="70" height="114" rx="4" fill="#FACC15"/><rect x="26" y="8" width="7" height="114" fill="#A16207" opacity="0.5"/><text x="64" y="27" text-anchor="middle" fill="#111827" font-size="8" font-weight="800" font-family="Inter">A CABECA</text><text x="64" y="37" text-anchor="middle" fill="#111827" font-size="8" font-weight="800" font-family="Inter">DO SANTO</text><ellipse cx="64" cy="68" rx="13" ry="17" fill="#1F2937"/><text x="64" y="103" text-anchor="middle" fill="#111827" font-size="6.5" font-weight="700" font-family="Inter">SOCORRO ACIOLI</text></svg>`,
+        'book-jantar': `<svg viewBox="0 0 120 130"><rect x="26" y="8" width="70" height="114" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/><circle cx="62" cy="64" r="28" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2.5"/><text x="62" y="55" text-anchor="middle" fill="#334155" font-size="9" font-weight="800" font-family="Inter">JANTAR</text><text x="62" y="66" text-anchor="middle" fill="#334155" font-size="9" font-weight="800" font-family="Inter">SECRETO</text><text x="62" y="79" text-anchor="middle" fill="#DC2626" font-size="6.5" font-weight="700" font-family="Inter">RAPHAEL MONTES</text><circle cx="80" cy="24" r="9" fill="#DC2626"/></svg>`,
+        'lamp': `<svg viewBox="0 0 120 130"><rect x="24" y="94" width="34" height="15" rx="5" fill="#94A3B8"/><path d="M41 94 C35 58, 52 30, 82 30" fill="none" stroke="#CBD5E1" stroke-width="5" stroke-linecap="round"/><ellipse cx="86" cy="30" rx="15" ry="7" fill="#FEF08A" stroke="#94A3B8" stroke-width="2"/><polygon points="73,37 99,37 110,86 62,86" fill="#FEF9C3" opacity="0.75"/></svg>`,
+        'earbuds': `<svg viewBox="0 0 120 130"><rect x="30" y="28" width="60" height="72" rx="20" fill="#1F2937"/><line x1="30" y1="54" x2="90" y2="54" stroke="#4B5563" stroke-width="2"/><circle cx="47" cy="41" r="6" fill="#F9FAFB"/><circle cx="73" cy="41" r="6" fill="#F9FAFB"/><circle cx="60" cy="76" r="3.5" fill="#22C55E"/></svg>`,
+        'bulb': `<svg viewBox="0 0 120 130"><path d="M38 52 C38 28, 82 28, 82 52 C82 65, 72 72, 72 84 L48 84 C48 72, 38 65, 38 52 Z" fill="#FDE047" stroke="#EAB308" stroke-width="2"/><rect x="48" y="84" width="24" height="16" rx="3" fill="#94A3B8"/><rect x="52" y="100" width="16" height="7" rx="3" fill="#475569"/></svg>`,
+        'tumbler': `<svg viewBox="0 0 120 130"><rect x="42" y="16" width="36" height="12" rx="4" fill="#1F2937"/><rect x="52" y="8" width="16" height="8" rx="3" fill="#9CA3AF"/><path d="M40 28 L80 28 L75 112 L45 112 Z" fill="#1D4ED8"/><rect x="43" y="56" width="34" height="16" fill="#FFFFFF" opacity="0.2"/></svg>`,
+        'skincare-men': `<svg viewBox="0 0 120 130"><rect x="24" y="28" width="32" height="82" rx="8" fill="#1E3A8A"/><rect x="32" y="16" width="16" height="12" rx="3" fill="#94A3B8"/><rect x="64" y="44" width="32" height="66" rx="6" fill="#1D4ED8"/><rect x="64" y="36" width="32" height="8" rx="2" fill="#0F172A"/><rect x="30" y="52" width="20" height="28" rx="3" fill="#FFFFFF"/></svg>`,
+        'mug': `<svg viewBox="0 0 120 130"><path d="M80 44 L95 44 C102 44, 102 82, 95 82 L80 82" fill="none" stroke="#374151" stroke-width="7"/><rect x="28" y="32" width="54" height="72" rx="8" fill="#1F2937"/><rect x="25" y="24" width="60" height="9" rx="4" fill="#9CA3AF"/></svg>`,
+        'blanket': `<svg viewBox="0 0 120 130"><rect x="20" y="30" width="80" height="68" rx="10" fill="#B91C1C"/><rect x="20" y="46" width="80" height="14" fill="#14532D"/><rect x="20" y="70" width="80" height="8" fill="#FFFFFF" opacity="0.35"/></svg>`,
+        'boardgame': `<svg viewBox="0 0 120 130"><rect x="18" y="26" width="84" height="76" rx="8" fill="#2563EB"/><rect x="28" y="36" width="64" height="56" rx="5" fill="#FFFFFF"/><circle cx="46" cy="58" r="8" fill="#EF4444"/><circle cx="74" cy="70" r="8" fill="#FACC15"/></svg>`,
+        'wallet': `<svg viewBox="0 0 120 130"><rect x="20" y="34" width="80" height="60" rx="10" fill="#44403C"/><rect x="68" y="54" width="34" height="20" rx="5" fill="#292524"/><circle cx="78" cy="64" r="3.5" fill="#D6D3D1"/></svg>`,
+        'polo': `<svg viewBox="0 0 120 130"><path d="M36 26 L16 44 L26 58 L36 50 L36 106 L84 106 L84 50 L94 58 L104 44 L84 26 L70 32 L50 32 Z" fill="#1E3A8A"/><path d="M48 26 L60 40 L72 26" fill="none" stroke="#FFFFFF" stroke-width="3"/></svg>`,
+        'toycar': `<svg viewBox="0 0 120 130"><path d="M18 78 L28 54 L80 54 L102 72 L102 88 L18 88 Z" fill="#DC2626"/><polygon points="36,58 58,58 58,70 32,70" fill="#BAE6FD"/><polygon points="62,58 78,58 88,70 62,70" fill="#BAE6FD"/><circle cx="36" cy="88" r="12" fill="#1F2937"/><circle cx="36" cy="88" r="5" fill="#CBD5E1"/><circle cx="84" cy="88" r="12" fill="#1F2937"/><circle cx="84" cy="88" r="5" fill="#CBD5E1"/></svg>`,
+        'coffee': `<svg viewBox="0 0 120 130"><rect x="30" y="22" width="60" height="86" rx="8" fill="#1F2937"/><circle cx="60" cy="62" r="18" fill="#D97706"/><text x="60" y="66" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700" font-family="Inter">ORFEU</text></svg>`,
+        'pens': `<svg viewBox="0 0 120 130"><rect x="24" y="24" width="12" height="82" rx="4" fill="#F9A8D4"/><rect x="42" y="24" width="12" height="82" rx="4" fill="#93C5FD"/><rect x="60" y="24" width="12" height="82" rx="4" fill="#86EFAC"/><rect x="78" y="24" width="12" height="82" rx="4" fill="#FDE047"/></svg>`
       };
-      return arts[art] || arts['book-hope'];
+      return svgs[art] || svgs['book-hope'];
     }
 
     /* =====================================================================
@@ -1254,6 +1305,17 @@
     let tempWishlist = [];
     let isSpinning = false;
     let currentWheelAngle = 0;
+
+    /* Estado persistente dos filtros do Localizador DrawNames */
+    let finderState = {
+      searchTerm: '',
+      price: '0-100', // Sempre ativo por padrao como na imagem (R$ 0 - R$ 100 x)
+      gender: 'Todos',
+      age: 'Todas',
+      category: 'Todas',
+      openDropdown: null, // 'price' | 'gender' | 'age' | 'category' | null
+      likedIds: []
+    };
 
     /* =====================================================================
        GERENCIAMENTO DE TEMA CLARO / ESCURO
@@ -1366,22 +1428,26 @@
       return `${day}/${month} as ${hour}:${min}`;
     }
 
-    /* Gera URL oficial na Amazon.com.br sempre respeitando o limite maximo de R$ 100 */
+    /* Gera URL oficial da Amazon.com.br sempre respeitando o limite maximo de R$ 100,00 */
     function buildAmazonUrl(queryText, priceRange) {
       const base = `https://www.amazon.com.br/s?k=${encodeURIComponent(queryText.trim())}`;
       const priceMap = {
-        '0-50': '&rh=p_36%3A-5000',
-        '50-100': '&rh=p_36%3A5000-10000'
+        '0-30': '&rh=p_36%3A-3000',
+        '30-60': '&rh=p_36%3A3000-6000',
+        '60-100': '&rh=p_36%3A6000-10000',
+        '0-100': '&rh=p_36%3A-10000'
       };
       return base + (priceMap[priceRange] || '&rh=p_36%3A-10000');
     }
 
     function formatPriceLabel(priceRange) {
       const labels = {
-        '0-50': 'R$ 0 - R$ 50',
-        '50-100': 'R$ 50 - R$ 100'
+        '0-30': 'R$ 0 - R$ 30',
+        '30-60': 'R$ 30 - R$ 60',
+        '60-100': 'R$ 60 - R$ 100',
+        '0-100': 'R$ 0 - R$ 100'
       };
-      return labels[priceRange] || 'Ate R$ 100';
+      return labels[priceRange] || 'R$ 0 - R$ 100';
     }
 
     /* =====================================================================
@@ -1536,6 +1602,8 @@
 
       if (activeTab === 'mural') {
         renderMuralTab(contentEl, user);
+      } else if (activeTab === 'presentes') {
+        renderPresentesTab(contentEl, user);
       } else if (activeTab === 'amigo') {
         renderAmigoTab(contentEl, user);
       } else if (activeTab === 'ceia') {
@@ -1546,13 +1614,456 @@
     }
 
     /* =====================================================================
-       RENDERIZACAO DE ITEM DA LISTA DE DESEJOS (COM ESPECIFICACOES AMAZON)
+       COMPONENTE REUTILIZAVEL: LOCALIZADOR DE PRESENTES (DRAWNAMES)
+       ===================================================================== */
+    function buildDrawNamesHTML(options = {}) {
+      const showCloseBtn = Boolean(options.showCloseBtn);
+      const termLower = finderState.searchTerm.trim().toLowerCase();
+
+      let activeCount = 0;
+      if (finderState.price !== 'Todos') activeCount++;
+      if (finderState.gender !== 'Todos') activeCount++;
+      if (finderState.age !== 'Todas') activeCount++;
+      if (finderState.category !== 'Todas') activeCount++;
+
+      const filtered = AMAZON_CATALOG.filter((item) => {
+        const matchText = !termLower ||
+          item.title.toLowerCase().includes(termLower) ||
+          item.category.toLowerCase().includes(termLower) ||
+          item.query.toLowerCase().includes(termLower);
+        const matchPrice = finderState.price === 'Todos' || finderState.price === '0-100' || item.priceRange === finderState.price;
+        const matchGender = finderState.gender === 'Todos' || item.gender === finderState.gender || item.gender === 'Unissex';
+        const matchAge = finderState.age === 'Todas' || item.age === finderState.age;
+        const matchCat = finderState.category === 'Todas' || item.category === finderState.category;
+        return matchText && matchPrice && matchGender && matchAge && matchCat;
+      });
+
+      let dropdownHTML = '';
+      if (finderState.openDropdown === 'price') {
+        const opts = [
+          { val: '0-100', label: 'R$ 0 - R$ 100 (Todos)' },
+          { val: '0-30', label: 'R$ 0 - R$ 30' },
+          { val: '30-60', label: 'R$ 30 - R$ 60' },
+          { val: '60-100', label: 'R$ 60 - R$ 100' }
+        ];
+        dropdownHTML = `
+          <div class="dn-dropdown-panel">
+            <div class="dn-dropdown-head">
+              <span>Faixa de Preco (Limite R$ 100)</span>
+              <button type="button" class="dn-reset-link" data-dn-action="close-dd">Fechar</button>
+            </div>
+            <div class="dn-opt-wrap">
+              ${opts.map((o) => `<button type="button" class="dn-opt-btn ${finderState.price === o.val ? 'selected' : ''}" data-dn-price="${o.val}">${o.label}</button>`).join('')}
+            </div>
+          </div>
+        `;
+      } else if (finderState.openDropdown === 'gender') {
+        const opts = ['Todos', 'Feminino', 'Masculino', 'Unissex'];
+        dropdownHTML = `
+          <div class="dn-dropdown-panel">
+            <div class="dn-dropdown-head">
+              <span>Genero</span>
+              <button type="button" class="dn-reset-link" data-dn-action="close-dd">Fechar</button>
+            </div>
+            <div class="dn-opt-wrap">
+              ${opts.map((o) => `<button type="button" class="dn-opt-btn ${finderState.gender === o ? 'selected' : ''}" data-dn-gender="${o}">${o}</button>`).join('')}
+            </div>
+          </div>
+        `;
+      } else if (finderState.openDropdown === 'age') {
+        const opts = ['Todas', 'Infantil', 'Jovem', 'Adulto', 'Idoso'];
+        dropdownHTML = `
+          <div class="dn-dropdown-panel">
+            <div class="dn-dropdown-head">
+              <span>Idade</span>
+              <button type="button" class="dn-reset-link" data-dn-action="close-dd">Fechar</button>
+            </div>
+            <div class="dn-opt-wrap">
+              ${opts.map((o) => `<button type="button" class="dn-opt-btn ${finderState.age === o ? 'selected' : ''}" data-dn-age="${o}">${o}</button>`).join('')}
+            </div>
+          </div>
+        `;
+      } else if (finderState.openDropdown === 'category') {
+        const opts = ['Todas', 'Livros', 'Beleza', 'Eletronicos', 'Moda e Acessorios', 'Casa e Cozinha', 'Esporte e Lazer', 'Jogos e Brinquedos'];
+        dropdownHTML = `
+          <div class="dn-dropdown-panel">
+            <div class="dn-dropdown-head">
+              <span>Categoria</span>
+              <button type="button" class="dn-reset-link" data-dn-action="close-dd">Fechar</button>
+            </div>
+            <div class="dn-opt-wrap">
+              ${opts.map((o) => `<button type="button" class="dn-opt-btn ${finderState.category === o ? 'selected' : ''}" data-dn-cat="${o}">${o}</button>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      const liveSearchBanner = termLower ? `
+        <div class="dn-amazon-live-box">
+          <div style="font-size:13px; font-weight:700; color:var(--text-primary); margin-bottom:3px;">Buscar "${escapeHTML(finderState.searchTerm.trim())}" na Amazon.com.br</div>
+          <div style="font-size:11px; color:var(--text-secondary); margin-bottom:9px;">Abre resultados oficiais filtrados ate R$ 100,00 ou adiciona direto na sua lista.</div>
+          <div class="btn-row">
+            <a href="${escapeHTML(buildAmazonUrl(finderState.searchTerm, finderState.price))}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="width:100%;">Ver na Amazon</a>
+            <button type="button" class="btn btn-dn-blue btn-sm" style="width:100%;" data-dn-action="select-custom">Selecionar este</button>
+          </div>
+        </div>
+      ` : '';
+
+      const cardsHTML = filtered.length
+        ? `<div class="dn-products-grid">
+            ${filtered.map((item) => {
+              const isFav = finderState.likedIds.includes(item.id);
+              return `
+                <div class="dn-product-card" data-dn-card="${item.id}">
+                  <div class="dn-thumb-box">
+                    ${getStudioProductSVG(item.art)}
+                    ${item.promo ? `<span class="dn-badge-promo">${escapeHTML(item.promo)}</span>` : ''}
+                    <div class="dn-circle-arrow" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="dn-info-box">
+                    <div class="dn-price-current">${escapeHTML(item.priceNow)}</div>
+                    <div class="dn-price-likes-row">
+                      <span class="dn-price-strike">${escapeHTML(item.priceOld)}</span>
+                      <span class="dn-heart-count" data-dn-fav="${item.id}">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" style="opacity:${isFav ? '1' : '0.85'};">
+                          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                        <span>${escapeHTML(item.likes)}</span>
+                      </span>
+                    </div>
+                    <div class="dn-product-name">${escapeHTML(item.title)}</div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>`
+        : `<div class="alert alert-neutral">Nenhum item encontrado com esses filtros. Use o botao azul acima para pesquisar direto na Amazon.com.br (ate R$ 100,00).</div>`;
+
+      return `
+        <div class="dn-container">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+            <h2 class="dn-main-title" style="margin-bottom:0;">Localizador de Presentes</h2>
+            ${showCloseBtn ? `<button type="button" class="btn btn-outline btn-sm" data-dn-action="close-finder">Fechar</button>` : ''}
+          </div>
+
+          <div class="dn-search-bar">
+            <input class="dn-search-input" type="text" id="dn-search-field" value="${escapeHTML(finderState.searchTerm)}" placeholder="livros, fone, perfume..." />
+            ${finderState.searchTerm ? `
+              <button type="button" class="dn-clear-x" data-dn-action="clear-text" aria-label="Limpar busca">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            ` : ''}
+            <button type="button" class="dn-blue-search-btn" data-dn-action="run-search" aria-label="Pesquisar">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </div>
+
+          <div class="dn-filter-row">
+            <button type="button" class="dn-chip count-pill" data-dn-action="toggle-price">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="21" x2="4" y2="14"></line>
+                <line x1="4" y1="10" x2="4" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12" y2="3"></line>
+                <line x1="20" y1="21" x2="20" y2="16"></line>
+                <line x1="20" y1="12" x2="20" y2="3"></line>
+                <line x1="1" y1="14" x2="7" y2="14"></line>
+                <line x1="9" y1="8" x2="15" y2="8"></line>
+                <line x1="17" y1="16" x2="23" y2="16"></line>
+              </svg>
+              <span>(${activeCount})</span>
+            </button>
+
+            ${finderState.price !== 'Todos' ? `
+              <button type="button" class="dn-chip active-blue" data-dn-action="reset-price">
+                <span>${formatPriceLabel(finderState.price)}</span>
+                <span>&times;</span>
+              </button>
+            ` : `
+              <button type="button" class="dn-chip" data-dn-action="toggle-price">
+                <span>R$ 0 - R$ 100</span>
+                <span>&#9662;</span>
+              </button>
+            `}
+
+            ${finderState.gender !== 'Todos' ? `
+              <button type="button" class="dn-chip active-blue" data-dn-action="reset-gender">
+                <span>${escapeHTML(finderState.gender)}</span>
+                <span>&times;</span>
+              </button>
+            ` : `
+              <button type="button" class="dn-chip" data-dn-action="toggle-gender">
+                <span>Gênero</span>
+                <span>&#9662;</span>
+              </button>
+            `}
+
+            ${finderState.age !== 'Todas' ? `
+              <button type="button" class="dn-chip active-blue" data-dn-action="reset-age">
+                <span>${escapeHTML(finderState.age)}</span>
+                <span>&times;</span>
+              </button>
+            ` : `
+              <button type="button" class="dn-chip" data-dn-action="toggle-age">
+                <span>Idade</span>
+                <span>&#9662;</span>
+              </button>
+            `}
+
+            ${finderState.category !== 'Todas' ? `
+              <button type="button" class="dn-chip active-blue" data-dn-action="reset-cat">
+                <span>${escapeHTML(finderState.category)}</span>
+                <span>&times;</span>
+              </button>
+            ` : `
+              <button type="button" class="dn-chip" data-dn-action="toggle-cat">
+                <span>Categoria</span>
+                <span>&#9662;</span>
+              </button>
+            `}
+
+            <button type="button" class="dn-reset-link" data-dn-action="reset-all">Limpar todos os filtros</button>
+          </div>
+
+          ${dropdownHTML}
+
+          <div class="dn-affiliate-note">Preços de referência na Amazon.com.br com limite máximo de R$ 100,00 para o Amigo Oculto.</div>
+
+          ${liveSearchBanner}
+          ${cardsHTML}
+        </div>
+      `;
+    }
+
+    function bindDrawNamesEvents(rootEl, rerenderFn, onSelectGift) {
+      const input = rootEl.querySelector('#dn-search-field');
+      if (input) {
+        input.addEventListener('input', (e) => {
+          finderState.searchTerm = e.target.value;
+          rerenderFn(true);
+        });
+      }
+
+      rootEl.querySelectorAll('[data-dn-action]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const act = el.getAttribute('data-dn-action');
+          if (act === 'clear-text') {
+            finderState.searchTerm = '';
+            rerenderFn(true);
+          } else if (act === 'run-search') {
+            rerenderFn(false);
+          } else if (act === 'toggle-price') {
+            finderState.openDropdown = finderState.openDropdown === 'price' ? null : 'price';
+            rerenderFn(false);
+          } else if (act === 'reset-price') {
+            finderState.price = '0-100';
+            finderState.openDropdown = finderState.openDropdown === 'price' ? null : 'price';
+            rerenderFn(false);
+          } else if (act === 'toggle-gender') {
+            finderState.openDropdown = finderState.openDropdown === 'gender' ? null : 'gender';
+            rerenderFn(false);
+          } else if (act === 'reset-gender') {
+            finderState.gender = 'Todos';
+            finderState.openDropdown = null;
+            rerenderFn(false);
+          } else if (act === 'toggle-age') {
+            finderState.openDropdown = finderState.openDropdown === 'age' ? null : 'age';
+            rerenderFn(false);
+          } else if (act === 'reset-age') {
+            finderState.age = 'Todas';
+            finderState.openDropdown = null;
+            rerenderFn(false);
+          } else if (act === 'toggle-cat') {
+            finderState.openDropdown = finderState.openDropdown === 'category' ? null : 'category';
+            rerenderFn(false);
+          } else if (act === 'reset-cat') {
+            finderState.category = 'Todas';
+            finderState.openDropdown = null;
+            rerenderFn(false);
+          } else if (act === 'reset-all') {
+            finderState.price = '0-100';
+            finderState.gender = 'Todos';
+            finderState.age = 'Todas';
+            finderState.category = 'Todas';
+            finderState.openDropdown = null;
+            rerenderFn(false);
+          } else if (act === 'close-dd') {
+            finderState.openDropdown = null;
+            rerenderFn(false);
+          } else if (act === 'close-finder') {
+            closeSheet();
+          } else if (act === 'select-custom') {
+            openProductDetailSheet({
+              id: 'custom',
+              title: finderState.searchTerm.trim(),
+              query: finderState.searchTerm.trim(),
+              priceRange: finderState.price,
+              priceNow: 'Ate R$ 100,00*',
+              priceOld: '',
+              likes: 'Amazon',
+              art: 'book-hope'
+            }, onSelectGift);
+          }
+        });
+      });
+
+      rootEl.querySelectorAll('[data-dn-price]').forEach((b) => {
+        b.addEventListener('click', () => {
+          finderState.price = b.getAttribute('data-dn-price');
+          finderState.openDropdown = null;
+          rerenderFn(false);
+        });
+      });
+      rootEl.querySelectorAll('[data-dn-gender]').forEach((b) => {
+        b.addEventListener('click', () => {
+          finderState.gender = b.getAttribute('data-dn-gender');
+          finderState.openDropdown = null;
+          rerenderFn(false);
+        });
+      });
+      rootEl.querySelectorAll('[data-dn-age]').forEach((b) => {
+        b.addEventListener('click', () => {
+          finderState.age = b.getAttribute('data-dn-age');
+          finderState.openDropdown = null;
+          rerenderFn(false);
+        });
+      });
+      rootEl.querySelectorAll('[data-dn-cat]').forEach((b) => {
+        b.addEventListener('click', () => {
+          finderState.category = b.getAttribute('data-dn-cat');
+          finderState.openDropdown = null;
+          rerenderFn(false);
+        });
+      });
+
+      rootEl.querySelectorAll('[data-dn-card]').forEach((card) => {
+        card.addEventListener('click', () => {
+          const id = card.getAttribute('data-dn-card');
+          const found = AMAZON_CATALOG.find((c) => c.id === id);
+          if (found) {
+            openProductDetailSheet(found, onSelectGift);
+          }
+        });
+      });
+    }
+
+    function openProductDetailSheet(product, onSelectGift) {
+      const defaultLink = buildAmazonUrl(product.query || product.title, product.priceRange || finderState.price);
+
+      openSheet(`
+        <div style="display:flex; gap:12px; align-items:center; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border);">
+          <div style="width:76px; height:84px; background:#FFFFFF; border:1px solid var(--border); border-radius:10px; padding:6px; flex-shrink:0; display:flex; align-items:center; justify-content:center;">
+            ${getStudioProductSVG(product.art)}
+          </div>
+          <div style="min-width:0; flex:1;">
+            <div style="font-size:15px; font-weight:700; color:var(--text-primary); line-height:1.3; margin-bottom:4px;">${escapeHTML(product.title)}</div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-size:15px; font-weight:700; color:#2563EB;">${escapeHTML(product.priceNow)}</span>
+              ${product.priceOld ? `<span style="font-size:12px; color:var(--text-muted); text-decoration:line-through;">${escapeHTML(product.priceOld)}</span>` : ''}
+            </div>
+            <span class="badge badge-green" style="margin-top:5px;">Limite: ate R$ 100,00</span>
+          </div>
+        </div>
+
+        <form id="dn-detail-form">
+          <div class="btn-row" style="margin-bottom:12px;">
+            <div>
+              <label class="form-label" for="dn-spec-size">Tamanho / Voltagem</label>
+              <input class="form-input" type="text" id="dn-spec-size" placeholder="Ex: M, 40, 110V" />
+            </div>
+            <div>
+              <label class="form-label" for="dn-spec-color">Cor / Modelo</label>
+              <input class="form-input" type="text" id="dn-spec-color" placeholder="Ex: Preto, Azul" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="dn-spec-notes">Observacao para seu amigo oculto</label>
+            <input class="form-input" type="text" id="dn-spec-notes" placeholder="Ex: Preferencia pela edicao capa dura..." />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="dn-spec-link">Link Amazon.com.br (ate R$ 100)</label>
+            <input class="form-input" type="url" id="dn-spec-link" value="${escapeHTML(defaultLink)}" required />
+          </div>
+
+          <div style="display:grid; gap:9px;">
+            <button type="submit" class="btn btn-dn-blue">Adicionar a minha Lista de Desejos</button>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline" id="dn-detail-cancel">Voltar</button>
+              <a href="${escapeHTML(defaultLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="dn-detail-amz-btn">Abrir Amazon</a>
+            </div>
+          </div>
+        </form>
+      `);
+
+      const updateLink = () => {
+        const s = document.getElementById('dn-spec-size').value.trim();
+        const c = document.getElementById('dn-spec-color').value.trim();
+        const combined = [product.query || product.title, c, s].filter(Boolean).join(' ');
+        const url = buildAmazonUrl(combined, product.priceRange || finderState.price);
+        document.getElementById('dn-spec-link').value = url;
+        document.getElementById('dn-detail-amz-btn').href = url;
+      };
+
+      document.getElementById('dn-spec-size').addEventListener('input', updateLink);
+      document.getElementById('dn-spec-color').addEventListener('input', updateLink);
+      document.getElementById('dn-detail-cancel').addEventListener('click', closeSheet);
+
+      document.getElementById('dn-detail-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const size = document.getElementById('dn-spec-size').value.trim();
+        const color = document.getElementById('dn-spec-color').value.trim();
+        const specs = document.getElementById('dn-spec-notes').value.trim();
+        const link = document.getElementById('dn-spec-link').value.trim();
+
+        onSelectGift({
+          title: product.title,
+          size,
+          color,
+          specs,
+          priceRange: product.priceRange || '0-100',
+          link
+        });
+      });
+    }
+
+    function openAmazonGiftFinderSheet(onSaveGift) {
+      function renderModalFinder(keepFocus = false) {
+        openSheet(buildDrawNamesHTML({ showCloseBtn: true }));
+        if (keepFocus) {
+          const inp = sheetBodyEl.querySelector('#dn-search-field');
+          if (inp) {
+            inp.focus();
+            inp.setSelectionRange(inp.value.length, inp.value.length);
+          }
+        }
+        bindDrawNamesEvents(sheetBodyEl, renderModalFinder, (gift) => {
+          onSaveGift(gift);
+        });
+      }
+      renderModalFinder(false);
+    }
+
+    /* =====================================================================
+       RENDERIZACAO DE ITEM DA LISTA DE DESEJOS
        ===================================================================== */
     function renderWishlistCardHTML(item, removeIndex = null) {
       const specs = [];
       if (item.size) specs.push(`Tamanho: ${escapeHTML(item.size)}`);
       if (item.color) specs.push(`Cor: ${escapeHTML(item.color)}`);
-      if (item.priceRange) specs.push(formatPriceLabel(item.priceRange));
+      specs.push(formatPriceLabel(item.priceRange));
 
       const linkUrl = item.link
         ? (item.link.startsWith('http') ? item.link : 'https://' + item.link)
@@ -1562,11 +2073,9 @@
         <div class="wish-item">
           <div style="flex:1; min-width:0;">
             <div class="wish-title">${escapeHTML(item.title)}</div>
-            ${specs.length ? `
-              <div class="wish-specs-row">
-                ${specs.map((s) => `<span class="spec-pill">${s}</span>`).join('')}
-              </div>
-            ` : ''}
+            <div class="wish-specs-row">
+              ${specs.map((s) => `<span class="spec-pill">${s}</span>`).join('')}
+            </div>
             ${item.specs ? `<div class="wish-notes">${escapeHTML(item.specs)}</div>` : ''}
             ${linkUrl ? `
               <a class="amazon-cta" href="${escapeHTML(linkUrl)}" target="_blank" rel="noopener noreferrer">
@@ -1575,7 +2084,7 @@
                   <polyline points="15 3 21 3 21 9"></polyline>
                   <line x1="10" y1="14" x2="21" y2="3"></line>
                 </svg>
-                <span>Comprar na Amazon.com.br</span>
+                <span>Ver na Amazon.com.br</span>
               </a>
             ` : ''}
           </div>
@@ -1589,421 +2098,6 @@
           ` : ''}
         </div>
       `;
-    }
-
-    /* =====================================================================
-       LOCALIZADOR DE PRESENTES (LAYOUT DRAW NAMES - LIMITE MAXIMO R$ 100)
-       ===================================================================== */
-    function openAmazonGiftFinderSheet(onSaveGift) {
-      let searchTerm = '';
-      let filterPrice = 'Todos';
-      let filterGender = 'Todos';
-      let filterAge = 'Todas';
-      let filterCategory = 'Todas';
-      let openPopover = null;
-
-      function getActiveFilterCount() {
-        let count = 0;
-        if (filterPrice !== 'Todos') count++;
-        if (filterGender !== 'Todos') count++;
-        if (filterAge !== 'Todas') count++;
-        if (filterCategory !== 'Todas') count++;
-        return count;
-      }
-
-      function renderCatalogStep() {
-        const termLower = searchTerm.trim().toLowerCase();
-        const activeCount = getActiveFilterCount();
-
-        const filtered = AMAZON_CATALOG.filter((item) => {
-          const matchText = !termLower ||
-            item.title.toLowerCase().includes(termLower) ||
-            item.category.toLowerCase().includes(termLower) ||
-            item.query.toLowerCase().includes(termLower);
-          const matchPrice = filterPrice === 'Todos' || item.priceRange === filterPrice;
-          const matchGender = filterGender === 'Todos' || item.gender === filterGender || item.gender === 'Unissex';
-          const matchAge = filterAge === 'Todas' || item.age === filterAge;
-          const matchCat = filterCategory === 'Todas' || item.category === filterCategory;
-          return matchText && matchPrice && matchGender && matchAge && matchCat;
-        });
-
-        let popoverHTML = '';
-        if (openPopover === 'price') {
-          const opts = [
-            { val: 'Todos', label: 'Todos (ate R$ 100)' },
-            { val: '0-50', label: 'R$ 0 - R$ 50' },
-            { val: '50-100', label: 'R$ 50 - R$ 100' }
-          ];
-          popoverHTML = `
-            <div class="dn-popover">
-              <div class="dn-popover-title"><span>Faixa de Preco (Limite R$ 100)</span><button type="button" class="dn-clear-all" id="close-pop">Fechar</button></div>
-              <div class="dn-option-grid">
-                ${opts.map((o) => `<button type="button" class="dn-opt-chip ${filterPrice === o.val ? 'selected' : ''}" data-set-price="${o.val}">${o.label}</button>`).join('')}
-              </div>
-            </div>
-          `;
-        } else if (openPopover === 'gender') {
-          const opts = ['Todos', 'Feminino', 'Masculino', 'Unissex'];
-          popoverHTML = `
-            <div class="dn-popover">
-              <div class="dn-popover-title"><span>Genero</span><button type="button" class="dn-clear-all" id="close-pop">Fechar</button></div>
-              <div class="dn-option-grid">
-                ${opts.map((o) => `<button type="button" class="dn-opt-chip ${filterGender === o ? 'selected' : ''}" data-set-gender="${o}">${o}</button>`).join('')}
-              </div>
-            </div>
-          `;
-        } else if (openPopover === 'age') {
-          const opts = [
-            { val: 'Todas', label: 'Todas as idades' },
-            { val: 'Infantil', label: 'Infantil' },
-            { val: 'Jovem', label: 'Jovem' },
-            { val: 'Adulto', label: 'Adulto' },
-            { val: 'Idoso', label: 'Idoso' }
-          ];
-          popoverHTML = `
-            <div class="dn-popover">
-              <div class="dn-popover-title"><span>Faixa Etaria</span><button type="button" class="dn-clear-all" id="close-pop">Fechar</button></div>
-              <div class="dn-option-grid">
-                ${opts.map((o) => `<button type="button" class="dn-opt-chip ${filterAge === o.val ? 'selected' : ''}" data-set-age="${o.val}">${o.label}</button>`).join('')}
-              </div>
-            </div>
-          `;
-        } else if (openPopover === 'category') {
-          const opts = ['Todas', 'Livros', 'Eletronicos', 'Beleza', 'Moda e Acessorios', 'Casa e Cozinha', 'Esporte e Lazer', 'Brinquedos e Jogos'];
-          popoverHTML = `
-            <div class="dn-popover">
-              <div class="dn-popover-title"><span>Categoria</span><button type="button" class="dn-clear-all" id="close-pop">Fechar</button></div>
-              <div class="dn-option-grid">
-                ${opts.map((o) => `<button type="button" class="dn-opt-chip ${filterCategory === o ? 'selected' : ''}" data-set-cat="${o}">${o}</button>`).join('')}
-              </div>
-            </div>
-          `;
-        }
-
-        const customBannerHTML = termLower ? `
-          <div class="dn-custom-banner">
-            <div style="font-size:13px; font-weight:700; margin-bottom:4px;">Buscar "${escapeHTML(searchTerm.trim())}" na Amazon.com.br</div>
-            <div style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">A busca ja abre filtrada para produtos de ate R$ 100,00 no site oficial.</div>
-            <div class="btn-row">
-              <a href="${escapeHTML(buildAmazonUrl(searchTerm, filterPrice))}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="width:100%;">Abrir site</a>
-              <button type="button" class="btn btn-primary btn-sm" style="width:100%;" id="btn-pick-custom">Selecionar este</button>
-            </div>
-          </div>
-        ` : '';
-
-        const cardsGridHTML = filtered.length
-          ? `<div class="dn-grid">
-              ${filtered.map((item) => `
-                <div class="dn-card" data-pick-id="${item.id}">
-                  <div class="dn-card-media">
-                    ${getProductArtSVG(item.art)}
-                    ${item.promo ? `<span class="dn-promo-tag">${escapeHTML(item.promo)}</span>` : ''}
-                    <div class="dn-fab-arrow" aria-hidden="true">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="9 18 15 12 9 6"></polyline>
-                      </svg>
-                    </div>
-                  </div>
-                  <div class="dn-card-body">
-                    <div class="dn-price-row">
-                      <span class="dn-price-now">${escapeHTML(item.priceNow)}</span>
-                    </div>
-                    <div class="dn-meta-row">
-                      <span class="dn-price-old">${escapeHTML(item.priceOld)}</span>
-                      <span class="dn-likes">
-                        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="none">
-                          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                        </svg>
-                        <span>${escapeHTML(item.likes)}</span>
-                      </span>
-                    </div>
-                    <div class="dn-card-title">${escapeHTML(item.title)}</div>
-                  </div>
-                </div>
-              `).join('')}
-            </div>`
-          : `<div class="alert alert-neutral">Nenhum item encontrado com esses filtros. Use o botao acima para pesquisar direto na Amazon.com.br (limite de R$ 100,00).</div>`;
-
-        openSheet(`
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
-            <div>
-              <h3 class="section-heading" style="margin-bottom:2px;">Localizador de Presentes</h3>
-              <span class="badge badge-green">Limite maximo: ate R$ 100,00</span>
-            </div>
-            <button type="button" class="btn btn-outline btn-sm" id="btn-close-finder">Fechar</button>
-          </div>
-
-          <div class="dn-search-box">
-            <input class="dn-search-input" type="text" id="finder-search-input" value="${escapeHTML(searchTerm)}" placeholder="Pesquisar ate R$ 100 na Amazon.com.br..." />
-            ${searchTerm ? `
-              <button type="button" class="dn-clear-btn" id="btn-clear-search" aria-label="Limpar pesquisa">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="18" y1="6" x2="6" y2="18"></line>
-                  <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-              </button>
-            ` : ''}
-            <button type="button" class="dn-submit-btn" id="btn-run-search" aria-label="Buscar">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-            </button>
-          </div>
-
-          <div class="dn-filter-strip">
-            <button type="button" class="dn-pill ${activeCount > 0 ? 'count-active' : ''}" id="pill-sliders">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="4" y1="21" x2="4" y2="14"></line>
-                <line x1="4" y1="10" x2="4" y2="3"></line>
-                <line x1="12" y1="21" x2="12" y2="12"></line>
-                <line x1="12" y1="8" x2="12" y2="3"></line>
-                <line x1="20" y1="21" x2="20" y2="16"></line>
-                <line x1="20" y1="12" x2="20" y2="3"></line>
-                <line x1="1" y1="14" x2="7" y2="14"></line>
-                <line x1="9" y1="8" x2="15" y2="8"></line>
-                <line x1="17" y1="16" x2="23" y2="16"></line>
-              </svg>
-              ${activeCount > 0 ? `<span>(${activeCount})</span>` : ''}
-            </button>
-
-            ${filterPrice !== 'Todos' ? `
-              <button type="button" class="dn-pill active" id="pill-price-clear">
-                <span>${formatPriceLabel(filterPrice)}</span>
-                <span>&times;</span>
-              </button>
-            ` : `
-              <button type="button" class="dn-pill" id="pill-price">
-                <span>R$ 0 - R$ 100</span>
-                <span>&#9662;</span>
-              </button>
-            `}
-
-            ${filterGender !== 'Todos' ? `
-              <button type="button" class="dn-pill active" id="pill-gender-clear">
-                <span>${escapeHTML(filterGender)}</span>
-                <span>&times;</span>
-              </button>
-            ` : `
-              <button type="button" class="dn-pill" id="pill-gender">
-                <span>Genero</span>
-                <span>&#9662;</span>
-              </button>
-            `}
-
-            ${filterAge !== 'Todas' ? `
-              <button type="button" class="dn-pill active" id="pill-age-clear">
-                <span>${escapeHTML(filterAge)}</span>
-                <span>&times;</span>
-              </button>
-            ` : `
-              <button type="button" class="dn-pill" id="pill-age">
-                <span>Idade</span>
-                <span>&#9662;</span>
-              </button>
-            `}
-
-            ${filterCategory !== 'Todas' ? `
-              <button type="button" class="dn-pill active" id="pill-cat-clear">
-                <span>${escapeHTML(filterCategory)}</span>
-                <span>&times;</span>
-              </button>
-            ` : `
-              <button type="button" class="dn-pill" id="pill-cat">
-                <span>Categoria</span>
-                <span>&#9662;</span>
-              </button>
-            `}
-
-            ${activeCount > 0 ? `<button type="button" class="dn-clear-all" id="btn-reset-filters">Limpar todos os filtros</button>` : ''}
-          </div>
-
-          ${popoverHTML}
-
-          <div class="dn-disclaimer">*Todos os links da Amazon.com.br sao filtrados automaticamente para o limite maximo de R$ 100,00.</div>
-
-          ${customBannerHTML}
-          ${cardsGridHTML}
-        `);
-
-        const searchInput = document.getElementById('finder-search-input');
-        searchInput.focus();
-        searchInput.setSelectionRange(searchInput.value.length, searchInput.value.length);
-
-        searchInput.addEventListener('input', (e) => {
-          searchTerm = e.target.value;
-          renderCatalogStep();
-        });
-
-        const clearSearchBtn = document.getElementById('btn-clear-search');
-        if (clearSearchBtn) {
-          clearSearchBtn.addEventListener('click', () => {
-            searchTerm = '';
-            renderCatalogStep();
-          });
-        }
-
-        document.getElementById('btn-run-search').addEventListener('click', () => {
-          renderCatalogStep();
-        });
-
-        document.getElementById('pill-sliders').addEventListener('click', () => {
-          openPopover = openPopover ? null : 'price';
-          renderCatalogStep();
-        });
-
-        const pPrice = document.getElementById('pill-price');
-        if (pPrice) pPrice.addEventListener('click', () => { openPopover = openPopover === 'price' ? null : 'price'; renderCatalogStep(); });
-        const pPriceClear = document.getElementById('pill-price-clear');
-        if (pPriceClear) pPriceClear.addEventListener('click', () => { filterPrice = 'Todos'; openPopover = null; renderCatalogStep(); });
-
-        const pGender = document.getElementById('pill-gender');
-        if (pGender) pGender.addEventListener('click', () => { openPopover = openPopover === 'gender' ? null : 'gender'; renderCatalogStep(); });
-        const pGenderClear = document.getElementById('pill-gender-clear');
-        if (pGenderClear) pGenderClear.addEventListener('click', () => { filterGender = 'Todos'; openPopover = null; renderCatalogStep(); });
-
-        const pAge = document.getElementById('pill-age');
-        if (pAge) pAge.addEventListener('click', () => { openPopover = openPopover === 'age' ? null : 'age'; renderCatalogStep(); });
-        const pAgeClear = document.getElementById('pill-age-clear');
-        if (pAgeClear) pAgeClear.addEventListener('click', () => { filterAge = 'Todas'; openPopover = null; renderCatalogStep(); });
-
-        const pCat = document.getElementById('pill-cat');
-        if (pCat) pCat.addEventListener('click', () => { openPopover = openPopover === 'category' ? null : 'category'; renderCatalogStep(); });
-        const pCatClear = document.getElementById('pill-cat-clear');
-        if (pCatClear) pCatClear.addEventListener('click', () => { filterCategory = 'Todas'; openPopover = null; renderCatalogStep(); });
-
-        const resetAllBtn = document.getElementById('btn-reset-filters');
-        if (resetAllBtn) {
-          resetAllBtn.addEventListener('click', () => {
-            filterPrice = 'Todos';
-            filterGender = 'Todos';
-            filterAge = 'Todas';
-            filterCategory = 'Todas';
-            openPopover = null;
-            renderCatalogStep();
-          });
-        }
-
-        const closePopBtn = document.getElementById('close-pop');
-        if (closePopBtn) closePopBtn.addEventListener('click', () => { openPopover = null; renderCatalogStep(); });
-
-        sheetBodyEl.querySelectorAll('[data-set-price]').forEach((b) => {
-          b.addEventListener('click', () => { filterPrice = b.getAttribute('data-set-price'); openPopover = null; renderCatalogStep(); });
-        });
-        sheetBodyEl.querySelectorAll('[data-set-gender]').forEach((b) => {
-          b.addEventListener('click', () => { filterGender = b.getAttribute('data-set-gender'); openPopover = null; renderCatalogStep(); });
-        });
-        sheetBodyEl.querySelectorAll('[data-set-age]').forEach((b) => {
-          b.addEventListener('click', () => { filterAge = b.getAttribute('data-set-age'); openPopover = null; renderCatalogStep(); });
-        });
-        sheetBodyEl.querySelectorAll('[data-set-cat]').forEach((b) => {
-          b.addEventListener('click', () => { filterCategory = b.getAttribute('data-set-cat'); openPopover = null; renderCatalogStep(); });
-        });
-
-        document.getElementById('btn-close-finder').addEventListener('click', closeSheet);
-
-        const pickCustomBtn = document.getElementById('btn-pick-custom');
-        if (pickCustomBtn) {
-          pickCustomBtn.addEventListener('click', () => {
-            renderConfigureGiftStep({
-              title: searchTerm.trim(),
-              query: searchTerm.trim(),
-              priceRange: filterPrice !== 'Todos' ? filterPrice : '0-100'
-            });
-          });
-        }
-
-        sheetBodyEl.querySelectorAll('[data-pick-id]').forEach((card) => {
-          card.addEventListener('click', () => {
-            const id = card.getAttribute('data-pick-id');
-            const found = AMAZON_CATALOG.find((c) => c.id === id);
-            if (found) {
-              renderConfigureGiftStep({
-                title: found.title,
-                query: found.query,
-                priceRange: filterPrice !== 'Todos' ? filterPrice : found.priceRange
-              });
-            }
-          });
-        });
-      }
-
-      function renderConfigureGiftStep(selected) {
-        const defaultLink = buildAmazonUrl(selected.query || selected.title, selected.priceRange);
-
-        openSheet(`
-          <h3 class="section-heading">Especificacoes do Presente</h3>
-          <p class="section-desc">Defina tamanho, cor e observacoes. O valor limite combinado da familia e de ate <strong>R$ 100,00</strong>.</p>
-
-          <form id="spec-gift-form">
-            <div class="form-group">
-              <label class="form-label" for="spec-title">Nome do presente</label>
-              <input class="form-input" type="text" id="spec-title" value="${escapeHTML(selected.title)}" required />
-            </div>
-
-            <div class="btn-row" style="margin-bottom:13px;">
-              <div>
-                <label class="form-label" for="spec-size">Tamanho / Voltagem</label>
-                <input class="form-input" type="text" id="spec-size" placeholder="Ex: M, 40, 110V" />
-              </div>
-              <div>
-                <label class="form-label" for="spec-color">Cor / Modelo</label>
-                <input class="form-input" type="text" id="spec-color" placeholder="Ex: Preto, Azul, Inox" />
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="spec-notes">O que voce quer / Detalhes</label>
-              <textarea class="form-textarea" id="spec-notes" placeholder="Ex: Preferencia pela edicao capa dura ou modelo sem fio..."></textarea>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="spec-link">Link oficial Amazon.com.br (ate R$ 100)</label>
-              <input class="form-input" type="url" id="spec-link" value="${escapeHTML(defaultLink)}" required />
-            </div>
-
-            <div class="btn-row">
-              <button type="button" class="btn btn-outline" id="btn-back-catalog">Voltar a busca</button>
-              <button type="submit" class="btn btn-red">Adicionar a Lista</button>
-            </div>
-          </form>
-        `);
-
-        const updateAutoLink = () => {
-          const t = document.getElementById('spec-title').value.trim();
-          const s = document.getElementById('spec-size').value.trim();
-          const c = document.getElementById('spec-color').value.trim();
-          const combined = [t, c, s].filter(Boolean).join(' ');
-          document.getElementById('spec-link').value = buildAmazonUrl(combined || selected.title, selected.priceRange);
-        };
-
-        document.getElementById('spec-size').addEventListener('input', updateAutoLink);
-        document.getElementById('spec-color').addEventListener('input', updateAutoLink);
-
-        document.getElementById('btn-back-catalog').addEventListener('click', renderCatalogStep);
-
-        document.getElementById('spec-gift-form').addEventListener('submit', (e) => {
-          e.preventDefault();
-          const title = document.getElementById('spec-title').value.trim();
-          const size = document.getElementById('spec-size').value.trim();
-          const color = document.getElementById('spec-color').value.trim();
-          const specs = document.getElementById('spec-notes').value.trim();
-          const link = document.getElementById('spec-link').value.trim();
-
-          if (!title) return;
-
-          onSaveGift({
-            title,
-            size,
-            color,
-            specs,
-            priceRange: selected.priceRange || '0-100',
-            link
-          });
-        });
-      }
-
-      renderCatalogStep();
     }
 
     /* =====================================================================
@@ -2156,7 +2250,7 @@
       if (onboardingStep === 2) {
         const listHTML = tempWishlist.length
           ? tempWishlist.map((item, idx) => renderWishlistCardHTML(item, idx)).join('')
-          : `<div class="alert alert-neutral">Nenhum presente adicionado ainda. Abra o Localizador de Presentes abaixo ou escreva um item de ate R$ 100,00.</div>`;
+          : `<div class="alert alert-neutral">Nenhum presente adicionado ainda. Use o Localizador de Presentes abaixo ou escreva um item de ate R$ 100,00.</div>`;
 
         container.innerHTML = `
           <div class="stepper">
@@ -2167,14 +2261,14 @@
           <div class="card card-accent-red">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px;">
               <h2 class="section-heading" style="margin-bottom:0;">Sua Lista de Presentes</h2>
-              <span class="badge badge-green">Ate R$ 100</span>
+              <span class="badge badge-blue">Ate R$ 100</span>
             </div>
-            <p class="section-desc">Pesquise presentes da Amazon.com.br no valor maximo de R$ 100,00 ou escreva manualmente o item desejado.</p>
+            <p class="section-desc">Escolha presentes no Localizador (estilo DrawNames) com valor maximo de R$ 100,00 ou adicione manualmente.</p>
 
             <div id="wish-error" class="alert alert-error hidden"></div>
 
-            <button type="button" class="btn btn-red" id="btn-open-amazon-finder" style="margin-bottom:14px;">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <button type="button" class="btn btn-dn-blue" id="btn-open-amazon-finder" style="margin-bottom:14px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
@@ -2319,7 +2413,7 @@
     }
 
     /* =====================================================================
-       BARRA DE NAVEGACAO INFERIOR
+       BARRA DE NAVEGACAO INFERIOR (COM ABA LOCALIZADOR DE PRESENTES)
        ===================================================================== */
     function renderBottomNav(navEl, user) {
       const showWheelBadge = state.drawReleased && user.participatesSecretSanta && !user.hasSpun;
@@ -2333,6 +2427,14 @@
           <span>Mural</span>
         </button>
 
+        <button type="button" class="nav-item ${activeTab === 'presentes' ? 'active' : ''}" data-tab="presentes">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Presentes</span>
+        </button>
+
         <button type="button" class="nav-item ${activeTab === 'amigo' ? 'active' : ''}" data-tab="amigo">
           ${showWheelBadge ? '<span class="nav-badge"></span>' : ''}
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2342,7 +2444,7 @@
             <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
             <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
           </svg>
-          <span>Amigo Oculto</span>
+          <span>Sorteio</span>
         </button>
 
         <button type="button" class="nav-item ${activeTab === 'ceia' ? 'active' : ''}" data-tab="ceia">
@@ -2375,6 +2477,33 @@
           renderApp();
         });
       });
+    }
+
+    /* =====================================================================
+       ABA DEDICADA: LOCALIZADOR DE PRESENTES (DRAWNAMES.COM.BR)
+       ===================================================================== */
+    function renderPresentesTab(container, user) {
+      const userKey = user.name.toLowerCase();
+
+      function renderScreen(keepFocus = false) {
+        container.innerHTML = buildDrawNamesHTML({ showCloseBtn: false });
+        if (keepFocus) {
+          const inp = container.querySelector('#dn-search-field');
+          if (inp) {
+            inp.focus();
+            inp.setSelectionRange(inp.value.length, inp.value.length);
+          }
+        }
+        bindDrawNamesEvents(container, renderScreen, (newGift) => {
+          if (!state.users[userKey].wishlist) state.users[userKey].wishlist = [];
+          state.users[userKey].wishlist.push(newGift);
+          state.users[userKey].participatesSecretSanta = true;
+          closeSheet();
+          saveState();
+        });
+      }
+
+      renderScreen(false);
     }
 
     /* =====================================================================
@@ -2582,7 +2711,7 @@
     }
 
     /* =====================================================================
-       ABA 2: AMIGO OCULTO, LOCALIZADOR AMAZON E ROLETA
+       ABA 2: AMIGO OCULTO E ROLETA
        ===================================================================== */
     function renderAmigoTab(container, user) {
       const userKey = user.name.toLowerCase();
@@ -2618,7 +2747,7 @@
           <div class="card card-accent-red">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
               <span class="badge badge-red">Aguardando liberacao</span>
-              <span class="badge badge-green">Limite: ate R$ 100</span>
+              <span class="badge badge-blue">Limite: ate R$ 100</span>
             </div>
             <h2 class="section-heading">Sala de Espera do Sorteio</h2>
             <p class="section-desc">Assim que todos da familia se cadastrarem, o administrador vai liberar a roleta para voce realizar o seu sorteio.</p>
@@ -2634,19 +2763,15 @@
             </div>
 
             <div style="display:grid; gap:10px;">
-              <button type="button" class="btn btn-red" id="btn-open-finder-tab">Localizador de Presentes (ate R$ 100)</button>
+              <button type="button" class="btn btn-dn-blue" id="btn-open-finder-tab">Localizador de Presentes (ate R$ 100)</button>
               <button type="button" class="btn btn-outline" id="btn-edit-my-wishlist">Ver ou editar minha lista (${(user.wishlist || []).length})</button>
             </div>
           </div>
         `;
 
         document.getElementById('btn-open-finder-tab').addEventListener('click', () => {
-          openAmazonGiftFinderSheet((newGift) => {
-            if (!state.users[userKey].wishlist) state.users[userKey].wishlist = [];
-            state.users[userKey].wishlist.push(newGift);
-            closeSheet();
-            saveState();
-          });
+          activeTab = 'presentes';
+          renderApp();
         });
 
         document.getElementById('btn-edit-my-wishlist').addEventListener('click', () => {
@@ -2669,7 +2794,7 @@
           <div class="card card-accent-green">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px;">
               <h3 class="section-heading" style="margin-bottom:0;">Lista de ${escapeHTML(targetName)}</h3>
-              <span class="badge badge-green">Ate R$ 100</span>
+              <span class="badge badge-blue">Ate R$ 100</span>
             </div>
             <p class="section-desc">Apenas voce tem acesso a estas sugestoes. Clique no botao abaixo de cada item para abrir na Amazon.com.br.</p>
 
@@ -2679,18 +2804,14 @@
           </div>
 
           <div style="display:grid; gap:10px;">
-            <button type="button" class="btn btn-red" id="btn-open-finder-tab">Abrir Localizador de Presentes</button>
+            <button type="button" class="btn btn-dn-blue" id="btn-open-finder-tab">Abrir Localizador de Presentes</button>
             <button type="button" class="btn btn-outline" id="btn-edit-my-wishlist">Atualizar minha propria lista de desejos</button>
           </div>
         `;
 
         document.getElementById('btn-open-finder-tab').addEventListener('click', () => {
-          openAmazonGiftFinderSheet((newGift) => {
-            if (!state.users[userKey].wishlist) state.users[userKey].wishlist = [];
-            state.users[userKey].wishlist.push(newGift);
-            closeSheet();
-            saveState();
-          });
+          activeTab = 'presentes';
+          renderApp();
         });
 
         document.getElementById('btn-edit-my-wishlist').addEventListener('click', () => {
@@ -2832,11 +2953,11 @@
         openSheet(`
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px;">
             <h3 class="section-heading" style="margin-bottom:0;">Minha Lista de Presentes</h3>
-            <span class="badge badge-green">Ate R$ 100</span>
+            <span class="badge badge-blue">Ate R$ 100</span>
           </div>
           <p class="section-desc">Use o Localizador de Presentes ou adicione itens de ate R$ 100,00 manualmente para quem tirou voce.</p>
 
-          <button type="button" class="btn btn-red" id="sheet-open-amazon" style="margin-bottom:14px;">Abrir Localizador de Presentes</button>
+          <button type="button" class="btn btn-dn-blue" id="sheet-open-amazon" style="margin-bottom:14px;">Abrir Localizador de Presentes</button>
 
           <form id="sheet-wish-form" style="margin-bottom:14px; padding-top:12px; border-top:1px solid var(--border);">
             <div class="form-group">
@@ -3003,7 +3124,7 @@
           ${!state.drawReleased ? `
             <button type="button" class="btn btn-red" id="btn-release-wheel">Liberar Roleta para Todos (${santaParticipants.length} inscritos)</button>
           ` : `
-            <div class="alert alert-success">A roleta esta liberada. Cada participante ja pode acessar a aba Amigo Oculto e girar para descobrir quem tirou.</div>
+            <div class="alert alert-success">A roleta esta liberada. Cada participante ja pode acessar a aba Sorteio e girar para descobrir quem tirou.</div>
             <button type="button" class="btn btn-outline" id="btn-reset-wheel">Reiniciar Sorteio</button>
           `}
         </div>
